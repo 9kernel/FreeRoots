@@ -503,4 +503,5 @@ internal val EventKind.label get() = when (this) {
     EventKind.REMOVAL -> R.string.event_removal
     EventKind.NOTE -> R.string.event_note
     EventKind.RAIN -> R.string.event_rain
+    EventKind.CUSTOM -> R.string.event_custom
 }

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Odstrániť tento fotobod? Jeho fotografie zostanú vo všeobecnej galérii.</string>
     <string name="export_report">Správa o exporte</string>
     <string name="report_help">Správy obsahujú záznamy a históriu opráv bez médií. Vyberte, či chcete zahrnúť súradnice a poznámky.</string>
+    <string name="activity_title">Názov aktivity (voliteľné)</string>
+    <string name="repeat_days">Opakovať každých N dní (voliteľné)</string>
+    <string name="care_duration">Čas starostlivosti (minúty)</string>
+    <string name="repeat_help">Ďalšia aktivita nasleduje po naplánovanom intervale, pričom dátumy, ktoré už uplynuli, sa preskočia.</string>
+    <string name="event_custom">Vlastná aktivita</string>
 </resources>

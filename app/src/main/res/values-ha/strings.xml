@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Shin kana son a share wannan wurin hoto? Za\'a bar hotunansa a cikin ɗakin hotunan gabaɗaya.</string>
     <string name="export_report">@ action</string>
     <string name="report_help">Rahoton yana da rikodi da tarihi na gyara ba tare da kafofin watsa labarai ba. Zaɓi ko za\'a haɗa haɗin gwiwa da takamaiman bayanai.</string>
+    <string name="activity_title">QDialogButtonBox</string>
+    <string name="repeat_days">@ option: check</string>
+    <string name="care_duration">Lokacin kulawa (dakika)</string>
+    <string name="repeat_help">@ action</string>
+    <string name="event_custom">Aiki na ɗabi\'a</string>
 </resources>

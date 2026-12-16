@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Бу фото нуқтани ўчириб ташлайсизми? Унинг фотосуратлари умумий галереяда қолади.</string>
     <string name="export_report">Экспорт ҳисоботи</string>
     <string name="report_help">Хабарномалар ёзувлар ва тўғрилаш тарихини медиасиз сақлайди. Координатлар ва ёдгорликларни киритиш ёки киритмасликни танланг.</string>
+    <string name="activity_title">Фаолият сарлавҳаси (истак бўйича)</string>
+    <string name="repeat_days">Ҳар N кунда такрорлаш (истак бўйича)</string>
+    <string name="care_duration">Кўриб чиқиш вақти (дақиқаларда)</string>
+    <string name="repeat_help">Кейинги ҳаракат режалаштирилган интервалдан кейин бўлади. Уни тугатганингизда ўтган саналар ўчирилади.</string>
+    <string name="event_custom">Бошқа фаолият</string>
 </resources>

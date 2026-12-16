@@ -340,4 +340,9 @@
     <string name="photo_station_delete">این نقطه عکس را حذف کنم؟ عکسهای آن در گالری عمومی باقی می‌مانند.</string>
     <string name="export_report">گزارش صادرات</string>
     <string name="report_help">گزارشها حاوی رکوردها و تاریخچه تصحیح بدون رسانه هستند. انتخاب کنید که آیا مختصات و یادداشتها شامل شوند یا خیر.</string>
+    <string name="activity_title">عنوان فعالیت) اختیاری (</string>
+    <string name="repeat_days">تکرار هر N روز) اختیاری (</string>
+    <string name="care_duration">زمان مراقبت (دقیقه)</string>
+    <string name="repeat_help">فعالیت بعدی پس از بازه زمان‌بندی شده انجام می‌شود. تاریخ‌هایی که قبلاً گذشته‌اند هنگامی که آن را تکمیل می‌کنید، پرش می‌شوند.</string>
+    <string name="event_custom">فعالیت سفارشی</string>
 </resources>

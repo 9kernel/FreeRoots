@@ -34,7 +34,7 @@ import javax.crypto.spec.SecretKeySpec
 
 @Serializable
 data class InventorySnapshot(
-    val version: Int = 2, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
+    val version: Int = 3, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
     val batches: List<PlantingBatch>, val species: List<Species>, val events: List<CareEvent>,
     val plans: List<ActivityPlan>, val photos: List<Photo>, val routePoints: List<RoutePoint> = emptyList(),
     val audio: List<AudioNote> = emptyList(), val stations: List<PhotoStation> = emptyList(),
@@ -163,8 +163,10 @@ class PortableData(private val context: Context, private val database: Inventory
     }
 
     private suspend fun merge(data: InventorySnapshot, entries: Map<String, File>): Pair<Int, Int> {
-        require(data.version in 1..2)
+        require(data.version in 1..3)
         require(data.version != 1 || data.stations.isEmpty() && data.stationPhotos.isEmpty())
+        require(data.version >= 3 || data.events.all { it.title.isEmpty() && it.durationMinutes == null } &&
+            data.plans.all { it.title.isEmpty() && it.repeatDays == null && it.seriesId == null })
         val ids = listOf(data.trees.map(Tree::id), data.projects.map(Project::id), data.areas.map(PlantingArea::id),
             data.batches.map(PlantingBatch::id), data.species.map(Species::id), data.events.map(CareEvent::id),
             data.plans.map(ActivityPlan::id), data.photos.map(Photo::id), data.routePoints.map(RoutePoint::id),
@@ -174,11 +176,16 @@ class PortableData(private val context: Context, private val database: Inventory
             list.forEach { require(UUID.fromString(it).toString() == it) }
         }
         data.trees.forEach(::validate)
-        data.plans.forEach { LocalDate.parse(it.date) }
+        data.plans.forEach {
+            LocalDate.parse(it.date)
+            require(it.title.length <= 500 && (it.repeatDays == null || it.repeatDays in 1..3650))
+            it.seriesId?.let { id -> require(UUID.fromString(id).toString() == id) }
+        }
         data.events.forEach { event ->
             require((event.latitude == null) == (event.longitude == null))
             if (event.latitude != null) Point(event.latitude, requireNotNull(event.longitude))
-            require(listOfNotNull(event.amount, event.heightCm, event.diameterCm).all { it.isFinite() && it >= 0 })
+            require(event.title.length <= 500)
+            require(listOfNotNull(event.amount, event.heightCm, event.diameterCm, event.durationMinutes).all { it.isFinite() && it >= 0 })
         }
         data.routePoints.forEach { it.point(); require(it.label.isNotBlank()) }
         data.stations.forEach { station ->
@@ -285,7 +292,8 @@ class PortableData(private val context: Context, private val database: Inventory
                 ExportFormat.JSON -> {
                     val events = data.events.filter { treeIds == null || it.treeId in treeIds }.map {
                         it.copy(latitude = it.latitude.takeIf { _ -> includeLocation }, longitude = it.longitude.takeIf { _ -> includeLocation },
-                            notes = it.notes.takeIf { _ -> includeNotes }.orEmpty())
+                            notes = it.notes.takeIf { _ -> includeNotes }.orEmpty(),
+                            title = it.title.takeIf { _ -> includeNotes }.orEmpty())
                     }
                     writer.write(json.encodeToString(data.copy(trees = if (treeIds == null) trees else trees.map { it.copy(areaId = null, batchId = null) },
                         events = if (treeIds == null) events else events.map { it.copy(areaId = null) },
@@ -294,7 +302,8 @@ class PortableData(private val context: Context, private val database: Inventory
                         areas = data.areas.filter { treeIds == null }.map { it.copy(geometry = it.geometry.takeIf { _ -> includeLocation }.orEmpty(),
                             notes = it.notes.takeIf { _ -> includeNotes }.orEmpty()) },
                         plans = data.plans.filter { treeIds == null || it.treeId in treeIds }
-                            .map { it.copy(notes = it.notes.takeIf { _ -> includeNotes }.orEmpty()) },
+                            .map { it.copy(notes = it.notes.takeIf { _ -> includeNotes }.orEmpty(),
+                                title = it.title.takeIf { _ -> includeNotes }.orEmpty()) },
                         species = data.species.filter { treeIds == null }, batches = data.batches.filter { treeIds == null },
                         routePoints = if (treeIds != null || !includeLocation) emptyList() else data.routePoints.map {
                             it.copy(notes = it.notes.takeIf { _ -> includeNotes }.orEmpty())

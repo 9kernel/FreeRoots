@@ -340,4 +340,9 @@
     <string name="photo_station_delete">¿Eliminar este punto de fotos? Sus fotografías permanecerán en la galería general.</string>
     <string name="export_report">Informe de exportación</string>
     <string name="report_help">Los informes contienen registros y el historial de corrección sin medios. Elija si desea incluir coordenadas y notas.</string>
+    <string name="activity_title">Título de la actividad (opcional)</string>
+    <string name="repeat_days">Repita cada N días (opcional)</string>
+    <string name="care_duration">Tiempo de cuidado (minutos)</string>
+    <string name="repeat_help">La siguiente actividad sigue el intervalo programado, y las fechas que ya hayan pasado cuando la complete se omiten.</string>
+    <string name="event_custom">Actividad personalizada</string>
 </resources>

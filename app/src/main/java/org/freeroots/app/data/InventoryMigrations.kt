@@ -27,3 +27,13 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_StationPhoto_stationId` ON `StationPhoto` (`stationId`)")
     }
 }
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `CareEvent` ADD COLUMN `title` TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE `CareEvent` ADD COLUMN `durationMinutes` REAL")
+        db.execSQL("ALTER TABLE `ActivityPlan` ADD COLUMN `title` TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE `ActivityPlan` ADD COLUMN `repeatDays` INTEGER")
+        db.execSQL("ALTER TABLE `ActivityPlan` ADD COLUMN `seriesId` TEXT")
+    }
+}

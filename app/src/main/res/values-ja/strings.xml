@@ -340,4 +340,9 @@
     <string name="photo_station_delete">この写真ポイントを削除しますか？その写真は一般ギャラリーに残ります。</string>
     <string name="export_report">エクスポートレポート</string>
     <string name="report_help">レポートはメディアなしで記録と修正履歴を含みます。座標とノートを含むかどうかを選択します。</string>
+    <string name="activity_title">アクティビティのタイトル (オプション)</string>
+    <string name="repeat_days">N 日ごとに繰り返す(N) (オプション)</string>
+    <string name="care_duration">ケア時間（分）</string>
+    <string name="repeat_help">次のアクティビティはスケジュールされた間隔に従います。完了するときに既に過ぎた日付はスキップされます。</string>
+    <string name="event_custom">カスタムアクティビティ</string>
 </resources>

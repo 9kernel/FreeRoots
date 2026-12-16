@@ -66,3 +66,9 @@ Os testes atuais cobrem a abertura dos primeiros passos pela ajuda. O acionament
 - Relatórios JSON e CSV preservam os UUIDs e as correções. A exportação usa paginação por identificador e data, com escopo de área incluindo descendentes.
 - Os testes instrumentados verificam escopo, privacidade, proteção de células CSV e paginação de eventos com o mesmo horário. Os 83 catálogos passaram na validação.
 - `scripts/test.sh --connected` passou com 13 testes instrumentados e 12 testes JVM no Android 16 de 4 KiB. A análise estática, geração e verificação dos artefatos passaram em uma sequência de 43 s com cache local.
+
+## Continuidade — atividades e tempo de cuidado
+
+- A versão 3 acrescenta títulos, intervalos de repetição e minutos de cuidado. As migrações desde as versões 1 e 2 foram testadas com esquemas exportados.
+- Os testes verificam a próxima ocorrência, a rejeição de conclusão duplicada, a duração corrigida e a restauração dos dados.
+- Os 83 catálogos passaram na validação. No Android 16 de 4 KiB, `scripts/test.sh --connected` passou com 15 testes instrumentados e 13 testes JVM. Análise estática e geração e verificação dos artefatos passaram em 45 s com cache local.

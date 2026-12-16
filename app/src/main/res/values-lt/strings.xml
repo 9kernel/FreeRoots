@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Ištrinti šį nuotraukų tašką? Jo nuotraukos liks bendroje galerijoje.</string>
     <string name="export_report">Eksporto ataskaita</string>
     <string name="report_help">Ataskaitose yra įrašai ir korekcijų istorija be medijos. Pasirinkite, ar įtraukti koordinates ir pastabas.</string>
+    <string name="activity_title">Veiklos pavadinimas (neprivaloma)</string>
+    <string name="repeat_days">Kartoti kas N dienų (pasirinktinai)</string>
+    <string name="care_duration">Priežiūros laikas (minutės)</string>
+    <string name="repeat_help">Kita veikla vykdoma po suplanuoto intervalo. Datos, kurios jau praėjo, kai ją užbaigėte, yra praleidžiamos.</string>
+    <string name="event_custom">Pasirinktinė veikla</string>
 </resources>

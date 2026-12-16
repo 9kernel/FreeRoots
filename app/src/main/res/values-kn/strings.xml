@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ಈ ಫೋಟೋ ಅಂಶವನ್ನು ಅಳಿಸಿಹಾಕಬೇಕೆ? ಇದರ ಫೋಟೋಗಳು ಸಾಮಾನ್ಯ ಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
     <string name="export_report">ರಫ್ತು ವರದಿ</string>
     <string name="report_help">ವರದಿಗಳು ಮಾಧ್ಯಮವಿಲ್ಲದೆ ದಾಖಲೆಗಳನ್ನು ಮತ್ತು ಸರಿಪಡಿಸುವಿಕೆ ಇತಿಹಾಸವನ್ನು ಹೊಂದಿವೆ. ಸ್ಥಾನಸೂಚಿಗಳು ಮತ್ತು ಸೂಚನೆಗಳನ್ನು ಒಳಗೊಂಡಿರಬೇಕೆ ಎಂದು ಆಯ್ಕೆ ಮಾಡಿ.</string>
+    <string name="activity_title">ಚಟುವಟಿಕೆ ಶೀರ್ಷಿಕೆ (ಆಯ್ಕೆಯ)</string>
+    <string name="repeat_days">ಪ್ರತಿ N ದಿನಗಳಿಗೊಮ್ಮೆ ಪುನರಾವರ್ತಿಸು (ಆಯ್ಕೆಯ)</string>
+    <string name="care_duration">ಕಾಳಜಿಯ ಸಮಯ (ನಿಮಿಷಗಳು)</string>
+    <string name="repeat_help">ಮುಂದಿನ ಚಟುವಟಿಕೆಯು ನಿಗದಿಗೊಳಿಸಲಾದ ಅಂತರವನ್ನು ಅನುಸರಿಸಲಿದೆ. ನೀವು ಅದನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ ನಂತರ ಕಳೆದುಹೋದ ದಿನಾಂಕಗಳನ್ನು ತ್ಯಜಿಸಲಾಗುವುದು.</string>
+    <string name="event_custom">ಗ್ರಾಹಕೀಯ ಚಟುವಟಿಕೆ</string>
 </resources>

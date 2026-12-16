@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Elemino këtë pikë fotografike? Fotografitë e saj do të mbeten në galerinë e përgjithshme.</string>
     <string name="export_report">Eksporto raportin</string>
     <string name="report_help">Raportet përmbajnë regjistrime dhe historinë e korrigjimit pa media. Zgjidh nëse duhet përfshirë koordinatat dhe shënimet.</string>
+    <string name="activity_title">Titulli i aktivitetit (opcional)</string>
+    <string name="repeat_days">Përsërit çdo N ditë (opsional)</string>
+    <string name="care_duration">Koha e kujdesit (minuta)</string>
+    <string name="repeat_help">Aktiviteti i ardhshëm ndjek intervalin e planifikuar. Datat që kanë kaluar kur e përfundoni atë do të kalojnë.</string>
+    <string name="event_custom">Aktiviteti i personalizuar</string>
 </resources>

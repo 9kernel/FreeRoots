@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Kufuta hii picha pointi? picha zake zitabaki katika galleri ya jumla.</string>
     <string name="export_report">Kuagiza ripoti</string>
     <string name="report_help">Ripoti zina rekodi na historia ya kurekebisha bila vyombo vya habari. Chagua kama ni pamoja na mhimili na maelezo.</string>
+    <string name="activity_title">Kichwa cha shughuli (ya hiari)</string>
+    <string name="repeat_days">Kurudia kila siku N (ya hiari)</string>
+    <string name="care_duration">Care muda (dakika)</string>
+    <string name="repeat_help">shughuli ijayo inafuata muda uliopangwa. Tarehe tayari zamani wakati kukamilisha ni skipped.</string>
+    <string name="event_custom">shughuli</string>
 </resources>

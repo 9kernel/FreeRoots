@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Дали сакате да ја избришете оваа точка за фотографии? Нејзините фотографии ќе останат во општата галерија.</string>
     <string name="export_report">Изнеси извештај</string>
     <string name="report_help">Извештаите содржат записи и историја на корекции без медиум. Изберете дали да се вклучат координатите и белешки.</string>
+    <string name="activity_title">Насловот на активноста (неопределено)</string>
+    <string name="repeat_days">Повтори на секои N дена (неопределено)</string>
+    <string name="care_duration">Време на грижа (минути)</string>
+    <string name="repeat_help">Следната активност го следи закажаниот интервал. Датумите кои веќе поминале кога сте ја завршиле се прескокнуваат.</string>
+    <string name="event_custom">Прилагодена активност</string>
 </resources>

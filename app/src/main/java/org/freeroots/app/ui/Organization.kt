@@ -46,7 +46,7 @@ internal fun MainActivity.dashboard() {
         subheading(R.string.upcoming)
         val plans = dao.agenda(false, today(), LocalDate.now().plusDays(14).toString(), 0).take(4)
         if (plans.isEmpty()) paragraph(getString(R.string.empty_items))
-        for (plan in plans) button(getString(R.string.tree_summary, dates(plan.date), getString(plan.kind.label))) { agendaScreen() }
+        for (plan in plans) button(getString(R.string.tree_summary, dates(plan.date), plan.title.ifBlank { getString(plan.kind.label) })) { agendaScreen() }
         subheading(R.string.recent)
         val trees = dao.search("%", false, null, null, null, false, 4, 0)
         if (trees.isEmpty()) paragraph(getString(R.string.empty_trees))
@@ -67,6 +67,7 @@ internal fun MainActivity.statistics() {
     load {
         val totals = dao.totals(today())
         val water = dao.waterTotals()
+        rowValue(R.string.care_duration, count(dao.careMinutes()))
         listOf(R.string.total to totals.total, R.string.alive to totals.alive, R.string.dead to totals.dead,
             R.string.removed to totals.removed, R.string.missing to totals.missing, R.string.unknown to totals.unknown,
             R.string.different_species to totals.species, R.string.watering_count to water.count,
@@ -128,6 +129,7 @@ internal fun MainActivity.agendaScreen(index: Int = 0) {
                 val tree = plan.treeId?.let { dao.tree(it) }
                 if (index != 5 && tree?.point() != null) routeIds.add(tree.id)
                 heading(getString(R.string.tree_summary, getString(plan.kind.label), dates(plan.date)), rows, 18f)
+                if (plan.title.isNotBlank()) paragraph(plan.title, rows)
                 tree?.let { paragraph(it.name, rows) }
                 if (plan.notes.isNotBlank()) paragraph(plan.notes, rows)
                 if (!plan.done) {
@@ -174,10 +176,21 @@ private fun MainActivity.activityEditor(existing: ActivityPlan?, after: () -> Un
             trees.indexOfFirst { it.id == existing?.treeId } + 1, form)
         val type = choices(R.string.event_type, EventKind.entries.map { getString(it.label) }, existing?.kind?.ordinal ?: 0, form)
         val date = input(R.string.schedule_date, existing?.date ?: today(), form)
+        val title = input(R.string.activity_title, existing?.title, form)
+        val repeat = input(R.string.repeat_days, existing?.repeatDays, form, DECIMAL)
+        paragraph(getString(R.string.repeat_help), form)
         val notes = input(R.string.notes, existing?.notes, form, NOTES)
         formDialog(if (existing == null) R.string.agenda_add else R.string.edit, form) {
-            val candidate = ActivityPlan(id = existing?.id ?: newId(), treeId = trees.getOrNull(tree.selectedItemPosition - 1)?.id,
-                kind = EventKind.entries[type.selectedItemPosition], date = LocalDate.parse(date.value()).toString(), notes = notes.value())
+            val days = repeat.whole()
+            require(days == null || days in 1..3650)
+            require(title.value().length <= 500)
+            val id = existing?.id ?: newId()
+            val series = existing?.seriesId ?: id.takeIf { days != null }
+            val kind = EventKind.entries[type.selectedItemPosition]
+            require(kind != EventKind.CUSTOM || title.value().isNotBlank())
+            val candidate = ActivityPlan(id = id, treeId = trees.getOrNull(tree.selectedItemPosition - 1)?.id,
+                kind = kind, date = LocalDate.parse(date.value()).toString(), notes = notes.value(),
+                title = title.value(), repeatDays = days, seriesId = series)
             act { dao.save(candidate); after() }
             true
         }

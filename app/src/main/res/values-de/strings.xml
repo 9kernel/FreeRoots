@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Diesen Fotopunkt löschen? Die Fotos bleiben in der allgemeinen Galerie.</string>
     <string name="export_report">Exportbericht</string>
     <string name="report_help">Berichte enthalten Datensätze und Korrekturhistorie ohne Medien. Wählen Sie, ob Koordinaten und Notizen enthalten sein sollen.</string>
+    <string name="activity_title">Aktivitätstitel (optional)</string>
+    <string name="repeat_days">Alle N Tage wiederholen (optional)</string>
+    <string name="care_duration">Pflegezeit (Minuten)</string>
+    <string name="repeat_help">Die nächste Aktivität folgt dem geplanten Intervall, bereits vergangene Termine werden übersprungen.</string>
+    <string name="event_custom">Benutzerdefinierte Aktivität</string>
 </resources>

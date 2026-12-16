@@ -339,4 +339,9 @@
     <string name="photo_station_delete">Delete this photo point? Its photographs will remain in the general gallery.</string>
     <string name="export_report">Export report</string>
     <string name="report_help">Reports contain records and correction history without media. Choose whether to include coordinates and notes.</string>
+    <string name="activity_title">Activity title (optional)</string>
+    <string name="repeat_days">Repeat every N days (optional)</string>
+    <string name="care_duration">Care time (minutes)</string>
+    <string name="repeat_help">The next activity follows the scheduled interval. Dates already past when you complete it are skipped.</string>
+    <string name="event_custom">Custom activity</string>
 </resources>

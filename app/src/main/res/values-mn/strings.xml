@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Энэ зурагны цэгийг устгая уу? Энэ зураг нь нийт галерейд үлдэнэ.</string>
     <string name="export_report">Тодорхойгүй</string>
     <string name="report_help">Тодорхойлолт нь мэдээллийн хэрэгслийг агуулаагүй тэмдэглэл болон засварлах түүхийг агуулдаг. Координат болон тэмдэглэлүүдийг багтаах эсэхийг сонгоно уу.</string>
+    <string name="activity_title">Ажиллах сэдэв (боломжтой)</string>
+    <string name="repeat_days">Н хоног тутамд давтах (боломжтой)</string>
+    <string name="care_duration">Хяналтын хугацаа (минут)</string>
+    <string name="repeat_help">Дараагийн үйлдэл нь төлөвлөгөөт хугацааны дараа явагдана. Та үүнийг дуусгахын өмнөх хугацааг хасна.</string>
+    <string name="event_custom">Өөрийн үйлдэл</string>
 </resources>

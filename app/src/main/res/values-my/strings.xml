@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ဒီဓာတ်ပုံကိုပယ်ဖျက်ပါ? ၎င်း၏ဓာတ်ပုံများအများပြည်သူဓာတ်ပုံပြခန်းတွင်ကျန်ရစ်လိမ့်မည်။</string>
     <string name="export_report">ထုတ်ပို့မှု အစီရင်ခံစာ</string>
     <string name="report_help">မှတ်တမ်းများနှင့်မီဒီယာမရှိဘဲပြင်ဆင်ခြင်းသမိုင်းပါဝင်သည်. တည်နေရာနှင့်မှတ်စုများပါဝင်သည်မဟုတ်ပါရွေးချယ်ပါ။</string>
+    <string name="activity_title">လုပ်ဆောင်ချက်ခေါင်းစဉ် (ရွေးချယ်နိုင်သည်)</string>
+    <string name="repeat_days">N ရက်တိုင်း ထပ်လုပ်ပါ (ရွေးစရာ)</string>
+    <string name="care_duration">စောင့်ရှောက်မှုအချိန် (မိနစ်)</string>
+    <string name="repeat_help">နောက်ထပ်လုပ်ဆောင်ချက်သည် စီစဉ်ထားသောအချိန်အကြားကာလကိုလိုက်နာသည်။ သင်ပြီးစီးသောအခါ ပြီးခဲ့သောရက်စွဲများမှာ ဖြတ်ကျော်သွားသည်။</string>
+    <string name="event_custom">ကိုယ်ပိုင်လုပ်ဆောင်ချက်</string>
 </resources>

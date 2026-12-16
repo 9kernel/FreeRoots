@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Törli ezt a fotópontot? A fotói az általános galériában maradnak.</string>
     <string name="export_report">Export jelentés készítése</string>
     <string name="report_help">A jelentések rekordokat és javítási előzményeket tartalmaznak média nélkül. Válassza ki, hogy tartalmaz-e koordinátákat és megjegyzéseket.</string>
+    <string name="activity_title">Tevékenység címe (nem kötelező)</string>
+    <string name="repeat_days">Ismétlés N naponta (nem kötelező)</string>
+    <string name="care_duration">Ápolási idő (perc)</string>
+    <string name="repeat_help">A következő tevékenység az ütemezett időközt követi, és a befejezéskor már eltelt dátumokat kihagyja.</string>
+    <string name="event_custom">Egyéni tevékenység</string>
 </resources>

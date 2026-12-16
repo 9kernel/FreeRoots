@@ -340,4 +340,9 @@
     <string name="photo_station_delete">מחק את נקודה זו?</string>
     <string name="export_report">ייצוא דו\"ח</string>
     <string name="report_help">דו\"חות מכילים רשומות והיסטוריית תיקונים ללא מדיה. בחר אם להוסיף קואורדינטות והערות.</string>
+    <string name="activity_title">כותרת הפעילות (בחירה)</string>
+    <string name="repeat_days">חזור כל N ימים (אפשרי)</string>
+    <string name="care_duration">זמן טיפול (דקות)</string>
+    <string name="repeat_help">הפעילות הבאה עוקבת אחר התקופה המתוכננת. תאריך שעבר כבר כשהשלמת אותה נדחה.</string>
+    <string name="event_custom">פעילות מותאמת אישית</string>
 </resources>

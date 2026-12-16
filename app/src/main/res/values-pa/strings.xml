@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ਕੀ ਇਹ ਫੋਟੋ ਬਿੰਦੂ ਹਟਾਉਣਾ ਹੈ? ਇਸ ਦੀਆਂ ਫੋਟੋਆਂ ਆਮ ਗੈਲਰੀ ਵਿੱਚ ਰਹਿਣਗੀਆਂ ।</string>
     <string name="export_report">ਰਿਪੋਰਟ ਐਕਸਪੋਰਟ</string>
     <string name="report_help">ਰਿਪੋਰਟ ਵਿੱਚ ਮੀਡਿਆ ਤੋਂ ਬਿਨਾਂ ਰਿਕਾਰਡ ਅਤੇ ਸੋਧ ਅਤੀਤ ਸ਼ਾਮਲ ਹੈ । ਚੁਣੋ ਕਿ ਕੀ ਕੋਆਰਡੀਨੇਟ ਅਤੇ ਨੋਟ ਸ਼ਾਮਲ ਕਰਨੇ ਹਨ ।</string>
+    <string name="activity_title">ਐਕਟਵਿਟੀ ਟਾਈਟਲ (ਚੋਣਵਾਂ)</string>
+    <string name="repeat_days">ਹਰ N ਦਿਨਾਂ ਵਿੱਚ ਦੁਹਰਾਓ (ਚੋਣਵਾਂ)</string>
+    <string name="care_duration">ਦੇਖਭਾਲ ਸਮਾਂ (ਮਿੰਟ)</string>
+    <string name="repeat_help">ਅਗਲੀ ਐਕਟਵਿਟੀ ਸ਼ੈਡਿਊਲ ਇੰਟਰਵਲ ਦੇ ਬਾਅਦ ਹੁੰਦੀ ਹੈ । ਜਦੋਂ ਤੁਸੀਂ ਇਹ ਪੂਰਾ ਕਰੋਗੇ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਬੀਤੀਆਂ ਮਿਤੀਆਂ ਛੱਡੀਆਂ ਜਾਣਗੀਆਂ ।</string>
+    <string name="event_custom">ਕਸਟਮ ਐਕਟਵਿਟੀ</string>
 </resources>

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Ĉu forigi tiun fotopunkton? Ĝiaj fotoj restos en la ĝenerala galerio.</string>
     <string name="export_report">Eksporti raporton</string>
     <string name="report_help">Raportoj enhavas registrojn kaj korektohistorion sen datumoj. Elektu ĉu inkludi koordinatojn kaj notojn.</string>
+    <string name="activity_title">Activity title (optional)</string>
+    <string name="repeat_days">@ option: check</string>
+    <string name="care_duration">@ label</string>
+    <string name="repeat_help">@ info: status</string>
+    <string name="event_custom">Propra aktiveco</string>
 </resources>

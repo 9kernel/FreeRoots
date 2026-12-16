@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ເອົາ​ຮູບ​ຖ່າຍ​ນີ້​ອອກ​ຈາກ​ແຖບ​ຮູບ​ຖ່າຍ​ບໍ? ຮູບ​ຖ່າຍ​ຂອງ​ມັນ​ຈະ​ຍັງ​ເຫຼືອ​ຢູ່​ໃນ​ແຄມ​ເປນ​ທົ່ວໄປ.</string>
     <string name="export_report">ສົ່ງອອກ​ບົດ​ລາຍ​ງານ</string>
     <string name="report_help">ລາຍງານ​ມີ​ບັນທຶກ ແລະ ​ປະຫວັດ​ການ​ແກ້​ໄຂ​ທີ່​ບໍ່​ມີ​ສື່​. ເລືອກ​ວ່າ​ຈະ​ລວມ​ເອົາ​ໂຄນິດ ແລະ ຂໍ້​ມູນ​ຫຼື​ບໍ່.</string>
+    <string name="activity_title">ຊື່​ກິດຈະກໍາ (ເລືອກໄດ້)</string>
+    <string name="repeat_days">ເຮັດ​ຄືນ​ທຸກໆ N ວັນ (ເປັນ​ທາງເລືອກ)</string>
+    <string name="care_duration">ເວລາ​ເບິ່ງແຍງ (ນາທີ)</string>
+    <string name="repeat_help">ກິດຈະກຳ​ຕໍ່ໄປ​ຈະ​ປະຕິບັດ​ຕາມ​ໄລຍະເວລາ​ທີ່​ໄດ້​ກຳນົດ​ໄວ້ &amp; # 160; ។ ວັນ​ທີ່​ຜ່ານ​ໄປ​ເມື່ອ​ທ່ານ​ເຮັດ​ໃຫ້​ມັນ​ສຳເລັດ ຈະ​ຖືກ​ຂ້າມ​ໄປ &amp; # 160; ។</string>
+    <string name="event_custom">ກິດຈະກໍາ​ផ្ទាល់ខ្លួន</string>
 </resources>

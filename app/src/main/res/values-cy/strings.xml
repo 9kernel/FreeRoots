@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Dileu\'r pwynt ffotograffau yma? Bydd ei luniau yn aros yn y galleri cyffredinol.</string>
     <string name="export_report">Adroddiad Allforio</string>
     <string name="report_help">Mae\'r adroddiadau yn cynnwys cofnodion ac hanes cywiro heb gyfrwng. Dewis a ddylid cynnwys cydweddiadau a nodiadau.</string>
+    <string name="activity_title">Teitl y weithred (dewisol)</string>
+    <string name="repeat_days">Ailadrodd bob N diwrnod (dewisol)</string>
+    <string name="care_duration">Amser gofal (munud)</string>
+    <string name="repeat_help">Mae\'r weithred nesaf yn dilyn yr amserlen. Mae dyddiadau sydd wedi mynd heibio pan fyddwch yn ei chwblhau yn cael eu hepgor.</string>
+    <string name="event_custom">Gweithrediad Addasiedig</string>
 </resources>

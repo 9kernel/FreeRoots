@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Hichaa foto a? Foto ya ga-adị na galeriị ahụ.</string>
     <string name="export_report">Wepụ ozi</string>
     <string name="report_help">Ndesịta ozi ahụ nwere ndesịta ozi na akụkọ ihe mere eme ngbanwe na-enweghị mbido. Họrọ ma ọ bụrụ na a ga-ekewapụta kọordinates na ntọala.</string>
+    <string name="activity_title">Aha ọrụ (n\'aka ekpe)</string>
+    <string name="repeat_days">Megharịa oge ọbụla ụbọchị N (n\'aka ekpe)</string>
+    <string name="care_duration">Oge nlekọta (minuite)</string>
+    <string name="repeat_help">Ọrụ nke ọzọ na-eso oge n\'etiti nke a họọrọ. Ụbọchị ndị ahụ gachara mgbe ị mechara ya a ga-ewepụ ha.</string>
+    <string name="event_custom">Ọrụ emeredịkachọrọ</string>
 </resources>

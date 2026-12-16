@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Առաջարկվում է ջնջել այս լուսանկարը: Այն կմնա նկարների ընդհանուր պատկերասրահում:</string>
     <string name="export_report">Արտադրել զեկույցը</string>
     <string name="report_help">Տեղեկատվությունը պարունակում է գրանցումներ և ճշգրտման պատմություն առանց լսարանի։ Ստուգեք, թե արդյոք ներառել կոորդինատները և նշումները։</string>
+    <string name="activity_title">Ընթացիկ ակտիվության վերնագիր (անհրաժեշտ չէ)</string>
+    <string name="repeat_days">Պարբերել ամեն N օր (առաջարկվում է)</string>
+    <string name="care_duration">Ժամանակ (րոպեներ)</string>
+    <string name="repeat_help">Հաջորդ գործողությունը կհետևի ծրագրված ժամանակահատվածին։ Այն օրերը, որոնք արդեն անցել են, երբ դուք ավարտել եք այն, կանցկացվեն։</string>
+    <string name="event_custom">Ընտրյալ գործունեություն</string>
 </resources>

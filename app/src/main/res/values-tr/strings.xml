@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Bu fotoğraf noktasını silmek ister misiniz? Fotoğrafları genel galeride kalacak.</string>
     <string name="export_report">Raporu İhraç Et</string>
     <string name="report_help">Raporlar kayıtları ve düzeltme geçmişini içerir. Koordinatları ve notları dahil edip etmediğinizi seçin.</string>
+    <string name="activity_title">Etkinlik başlığı (isteğe bağlı)</string>
+    <string name="repeat_days">Her N günde tekrarla (isteğe bağlı)</string>
+    <string name="care_duration">Bakma zamanı (dakika)</string>
+    <string name="repeat_help">Bir sonraki aktivite planlanan aralığı takip eder. Onu tamamladığınızda geçmiş olan tarihler atlatılacaktır.</string>
+    <string name="event_custom">Özel Etkinlik</string>
 </resources>

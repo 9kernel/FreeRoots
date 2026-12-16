@@ -338,3 +338,8 @@ remove_photo_station	Delete photo point	Excluir ponto fotográfico
 photo_station_delete	Delete this photo point? Its photographs will remain in the general gallery.	Excluir este ponto fotográfico? As fotografias continuarão na galeria geral.
 export_report	Export report	Exportar relatório
 report_help	Reports contain records and correction history without media. Choose whether to include coordinates and notes.	Os relatórios contêm registros e histórico de correções sem mídias. Escolha se deseja incluir coordenadas e observações.
+activity_title	Activity title (optional)	Título da atividade (opcional)
+repeat_days	Repeat every N days (optional)	Repetir a cada N dias (opcional)
+care_duration	Care time (minutes)	Tempo de cuidado (minutos)
+repeat_help	The next activity follows the scheduled interval. Dates already past when you complete it are skipped.	A próxima atividade segue o intervalo agendado. Datas já passadas ao concluir são puladas.
+event_custom	Custom activity	Atividade personalizada

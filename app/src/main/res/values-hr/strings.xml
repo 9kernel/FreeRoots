@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Izbriši ovu foto točku? Fotografije će ostati u općoj galeriji.</string>
     <string name="export_report">Izvješće o izvozu</string>
     <string name="report_help">Izvješća sadrže zapise i povijest ispravaka bez medija. Odaberite želite li uključiti koordinate i bilješke.</string>
+    <string name="activity_title">Naziv aktivnosti (neobavezno)</string>
+    <string name="repeat_days">Ponovi svakih N dana (neobavezno)</string>
+    <string name="care_duration">Vrijeme njege (minute)</string>
+    <string name="repeat_help">Sljedeća aktivnost slijedi zakazani interval, a datumi koji su već prošli kada je završite preskaču se.</string>
+    <string name="event_custom">Prilagođena aktivnost</string>
 </resources>

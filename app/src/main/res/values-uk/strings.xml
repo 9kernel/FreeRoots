@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Вилучити цю точку фотографування? Фотографії залишаться у загальній галереї.</string>
     <string name="export_report">Експортувати звіт</string>
     <string name="report_help">Звіти містять записи і історію виправлень без носія. Виберіть, чи слід включати координати і нотатки.</string>
+    <string name="activity_title">Заголовок завдання (необов\' язковий)</string>
+    <string name="repeat_days">Повторювати кожні N днів (необов\' язкове)</string>
+    <string name="care_duration">Час догляду (хвилини)</string>
+    <string name="repeat_help">Наступна дія буде виконано за запланованим інтервалом. Дата, яка вже минула, коли ви завершили цю дію, буде пропущено.</string>
+    <string name="event_custom">Нетипова діяльність</string>
 </resources>

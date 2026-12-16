@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Бұл фотосурет өшірілсін бе? Фотосуреттер жалпы галереяда қалады.</string>
     <string name="export_report">Есеп беруді экспорттау</string>
     <string name="report_help">Есеп берулер жазбаларды және түзету журналын, бірақ медианы қамтиды. Координаттар мен ескертулер қосылсын ба, жоқ па, таңдаңыз.</string>
+    <string name="activity_title">Белсенділіктің атауы (келтірмеу де болады)</string>
+    <string name="repeat_days">Әрбір N күн сайын қайталау (келтірмеу де болады)</string>
+    <string name="care_duration">Күту уақыты (минут)</string>
+    <string name="repeat_help">Келесі іс- әрекет жоспарланған аралығы бойынша орындалады. Оны орындаған кезде өткен күндер еленбейді.</string>
+    <string name="event_custom">Өзінің белсенділігі</string>
 </resources>

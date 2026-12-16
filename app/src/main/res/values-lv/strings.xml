@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Dzēst šo fotopunktu? Tā fotogrāfijas paliks vispārējā galerijā.</string>
     <string name="export_report">Eksportēšanas pārskats</string>
     <string name="report_help">Atskaitēs ir ieraksti un labojumu vēsture bez multivides. Izvēlieties, vai iekļaut koordinātas un piezīmes.</string>
+    <string name="activity_title">Darbības nosaukums (pēc izvēles)</string>
+    <string name="repeat_days">Atkārtot ik pēc N dienām (pēc izvēles)</string>
+    <string name="care_duration">Aprūpes laiks (minūtes)</string>
+    <string name="repeat_help">Nākamā darbība seko ieplānotajam intervālam. Datumi, kas jau ir pagājuši, kad jūs to pabeidzat, tiek izlaisti.</string>
+    <string name="event_custom">Pielāgota darbība</string>
 </resources>

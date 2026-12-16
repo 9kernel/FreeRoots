@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Bu foto nöqtəsi silinsinmi? Onun fotoları ümumi qalereyada qalacaq.</string>
     <string name="export_report">İxrac Et</string>
     <string name="report_help">Hesabatlar mediasız qeydlər və düzəliş keçmişini ehtiva edir. Koordinatları və qeydləri daxil edib etməməyi seçin.</string>
+    <string name="activity_title">Fəaliyyət başlığı (seçilən)</string>
+    <string name="repeat_days">Hər N gündə təkrarla</string>
+    <string name="care_duration">Baxış vaxtı (dəqiqə)</string>
+    <string name="repeat_help">Sonrakı fəaliyyət planlaşdırılmış aralığı izləyəcəkdir. Onu tamamladığınız zaman artıq keçən tarixlər keçiləcəkdir.</string>
+    <string name="event_custom">Xüsusi fəaliyyət</string>
 </resources>

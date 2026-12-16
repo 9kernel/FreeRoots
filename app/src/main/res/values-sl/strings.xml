@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Izbriši to foto točko? Fotografije bodo ostale v splošni galeriji.</string>
     <string name="export_report">Poročilo o izvozu</string>
     <string name="report_help">Poročila vsebujejo zapise in zgodovino popravkov brez medijev. Izberite, ali želite vključiti koordinate in opombe.</string>
+    <string name="activity_title">Naslov dejavnosti (neobvezno)</string>
+    <string name="repeat_days">Ponovitev vsakih N dni (izbirno)</string>
+    <string name="care_duration">Čas nege (minute)</string>
+    <string name="repeat_help">Naslednja dejavnost sledi načrtovanemu intervalu, datumi, ki so že pretekli, ko jo dokončate, pa se preskočijo.</string>
+    <string name="event_custom">Dejavnost po meri</string>
 </resources>

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Бул фотону өчүрүү керекпи? Анын сүрөттөрү жалпы галереяда калат.</string>
     <string name="export_report">Экспорттоо отчету</string>
     <string name="report_help">Отчеттордо маалыматтар жана түзөтүүлөрдүн тарыхы медиасыз берилет. Координаттар жана эскертмелер кошулуу керекпи же жокпу, тандаңыз.</string>
+    <string name="activity_title">Активдүүлүктүн аталышы (жеке тандоо)</string>
+    <string name="repeat_days">Ар бир N күндө кайталоо (жеке тандоо)</string>
+    <string name="care_duration">Көлөм (мүнөттөр)</string>
+    <string name="repeat_help">Келишим боюнча кийинки иш-аракет белгиленген убакыттын ичинде аткарылат. Иш-аракет аяктаганда өткөн даталар өткөрүлүп жиберилет.</string>
+    <string name="event_custom">Өзгөчө иш-аракет</string>
 </resources>

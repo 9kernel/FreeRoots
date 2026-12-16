@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Cima le ndawo yefoto? Iifoto zayo ziya kuhlala kwigalari yomfanekiso jikelele.</string>
     <string name="export_report">Rhweba ngaphandle ingxelo</string>
     <string name="report_help">Iinkcukacha ziquka iirekhodi kunye nembali yokulungisa ngaphandle kwemidiya. Khetha ukuba ufuna ukudibanisa iikhowudi kunye neengcambu.</string>
+    <string name="activity_title">Isihloko semisebenzi (ekungakhethiyo)</string>
+    <string name="repeat_days">Phinda yonke imihla N (ekhethiweyo)</string>
+    <string name="care_duration">Ixesha lokukhathalela (imizuzu)</string>
+    <string name="repeat_help">Umsebenzi olandelayo ulandela ixesha elicwangcisiweyo. Amaxesha adluleyo xa ugqiba umsebenzi ulahleka.</string>
+    <string name="event_custom">Umsebenzi wesiko</string>
 </resources>

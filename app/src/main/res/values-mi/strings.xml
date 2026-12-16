@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Whakahōu tēnei ira whakaahua? Ka noho tonu ōna whakaahua i roto i te whare whakaahua ahuwhānui.</string>
     <string name="export_report">Ka tukuna te pūrongo</string>
     <string name="report_help">Kei roto i ngā pūkete me te hītori tika i ngā pūrongo kāore i te pāpāho. Hiko mēnā he whakauru i ngā taururuku me ngā tuhipoka.</string>
+    <string name="activity_title">Te taitara ngohe (whāiti)</string>
+    <string name="repeat_days">Whakahou i ia N rā (whakahaere)</string>
+    <string name="care_duration">Wā whakahauhau (meneti)</string>
+    <string name="repeat_help">Ka whai te ngohe e whai ake nei i te wā i whakaritea. Kua whakakoretia ngā rā i mua i te otitanga o te mahi.</string>
+    <string name="event_custom">He mahi ā-ringa</string>
 </resources>

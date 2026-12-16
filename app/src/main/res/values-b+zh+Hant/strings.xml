@@ -340,4 +340,9 @@
     <string name="photo_station_delete">要刪除這個照片點嗎？ 它的照片將保留在一般的相簿中。</string>
     <string name="export_report">輸出報告</string>
     <string name="report_help">報告包含記錄和修正歷史，不包含媒體。 選擇是否包含坐標和注釋。</string>
+    <string name="activity_title">活動標題</string>
+    <string name="repeat_days">每隔 N 天重複一次 (可選)</string>
+    <string name="care_duration">照顧時間</string>
+    <string name="repeat_help">下一個活動會在排定的時間間隔內完成。 完成時已過去的日期會被跳過。</string>
+    <string name="event_custom">自定義活動</string>
 </resources>

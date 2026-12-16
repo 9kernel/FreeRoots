@@ -19,7 +19,7 @@ enum class Health { UNKNOWN, ALIVE, STRESSED, DEAD, REMOVED, MISSING }
 enum class EventKind {
     PLANTING, WATERING, FERTILIZING, PRUNING, MEASUREMENT, INSPECTION, PHOTO,
     FLOWERING, FRUITING, GERMINATION, PROTECTION, PROTECTION_REMOVAL, PEST_CONTROL,
-    BIODIVERSITY, DAMAGE, TRANSPLANT, RELOCATION, REPLANTING, DEATH, REMOVAL, NOTE, RAIN
+    BIODIVERSITY, DAMAGE, TRANSPLANT, RELOCATION, REPLANTING, DEATH, REMOVAL, NOTE, RAIN, CUSTOM
 }
 
 @Serializable
@@ -96,7 +96,8 @@ data class CareEvent(
     @PrimaryKey val id: String = newId(), val treeId: String? = null, val areaId: String? = null,
     val kind: EventKind, val timestamp: Long = Instant.now().toEpochMilli(), val notes: String = "",
     val amount: Double? = null, val heightCm: Double? = null, val diameterCm: Double? = null,
-    val latitude: Double? = null, val longitude: Double? = null, val corrects: String? = null
+    val latitude: Double? = null, val longitude: Double? = null, val corrects: String? = null,
+    @ColumnInfo(defaultValue = "''") val title: String = "", val durationMinutes: Double? = null
 )
 
 @Serializable
@@ -150,7 +151,8 @@ data class AudioNote(@PrimaryKey val id: String = newId(), val eventId: String, 
 ], indices = [Index("treeId"), Index(value = ["done", "date"])])
 data class ActivityPlan(
     @PrimaryKey val id: String = newId(), val treeId: String? = null, val kind: EventKind,
-    val date: String, val notes: String = "", val done: Boolean = false
+    val date: String, val notes: String = "", val done: Boolean = false,
+    @ColumnInfo(defaultValue = "''") val title: String = "", val repeatDays: Long? = null, val seriesId: String? = null
 )
 
 @Serializable
@@ -279,6 +281,12 @@ interface InventoryDao {
 
     @Query("SELECT * FROM ActivityPlan WHERE done = :done AND (:from IS NULL OR date >= :from) AND (:until IS NULL OR date <= :until) ORDER BY date, id LIMIT 100 OFFSET :offset")
     suspend fun agenda(done: Boolean, from: String?, until: String?, offset: Int): List<ActivityPlan>
+
+    @Query("SELECT * FROM ActivityPlan WHERE id = :id")
+    suspend fun plan(id: String): ActivityPlan?
+
+    @Query("SELECT COALESCE(SUM(durationMinutes), 0.0) FROM CareEvent WHERE id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
+    suspend fun careMinutes(): Double
 
     @Query("SELECT * FROM Tree WHERE archived = 0 AND ((nextWater IS NOT NULL AND (:from IS NULL OR nextWater >= :from) AND (:until IS NULL OR nextWater <= :until)) OR (maintenance IS NOT NULL AND (:from IS NULL OR maintenance >= :from) AND (:until IS NULL OR maintenance <= :until))) ORDER BY COALESCE(nextWater, maintenance), id LIMIT :limit")
     suspend fun scheduled(from: String?, until: String?, limit: Int): List<Tree>
@@ -454,7 +462,7 @@ interface InventoryDao {
 @Database(
     entities = [Tree::class, Project::class, PlantingArea::class, PlantingBatch::class, Species::class,
         CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class,
-        PhotoStation::class, StationPhoto::class], version = 2
+        PhotoStation::class, StationPhoto::class], version = 3
 )
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun inventory(): InventoryDao
@@ -464,7 +472,7 @@ abstract class InventoryDatabase : RoomDatabase() {
 
         fun get(context: Context): InventoryDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, InventoryDatabase::class.java, "inventory.db")
-                .addMigrations(MIGRATION_1_2).build().also { instance = it }
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
         }
     }
 }

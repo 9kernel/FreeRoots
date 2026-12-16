@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Pa àwọn àwòrán yìí kù? Àwọn àwòrán náà á fi kù nínú àwọn àwọn àwòrán ìpele.</string>
     <string name="export_report">Àkọ́lé</string>
     <string name="report_help">Àwọn ìtàn àwọn àkọlé ní àwọn àkọlé àti àwọn ìtàn ìṣàfarawé àwọn àkọlé. Yan láti fàyè gba àwọn àkọlé àti àwọn àkọlé.</string>
+    <string name="activity_title">Àwọn àwọn àkọlé àwọn iṣẹ́</string>
+    <string name="repeat_days">Ṣẹ̀dà gbogbo àwọn ọjọ́ N (̀yàn)</string>
+    <string name="care_duration">Àwọn àkókò ìṣàfarawé àwọn ààyè-iṣẹ́</string>
+    <string name="repeat_help">Àtòjọ-ẹ̀yàn tókàn láti láti ìgbà ìtàn àwọn ààyè-iṣẹ́. Àwọn àwọn ààyè-iṣẹ́ tí tí kọjà láti àwọn ààyè-iṣẹ́ tí o tí fi kùnà nígbà tí o bá parí àwọn ààyè-iṣẹ́ náà.</string>
+    <string name="event_custom">Àwọn ìṣàmúlò-ètò àkànṣe</string>
 </resources>

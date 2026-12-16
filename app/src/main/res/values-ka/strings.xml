@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ნამდვილად გსურთ ამ ფოტოს წაშლა? მისი ფოტოები დარჩება საერთო გალერეაში.</string>
     <string name="export_report">ანგარიშის ექსპორტი</string>
     <string name="report_help">ანგარიშები შეიცავს ჩანაწერებს და კორექციების ისტორიას მედია ფაილების გარეშე. აირჩიეთ მდებარეობისა და შენიშვნების ჩათვლით.</string>
+    <string name="activity_title">აქტიურობის სახელწოდება (სასურველია)</string>
+    <string name="repeat_days">განმეორება ყოველ N დღეში (სასურველია)</string>
+    <string name="care_duration">დრო (წუთებში)</string>
+    <string name="repeat_help">შემდეგი მოქმედება მომდევნო დაგეგმილ ინტერვალს მოჰყვება. თარიღები, რომლებიც უკვე გავიდა მისი დასრულების დროს, გადავარდნილი იქნება.</string>
+    <string name="event_custom">ინდივიდუალური აქტიურობა</string>
 </resources>

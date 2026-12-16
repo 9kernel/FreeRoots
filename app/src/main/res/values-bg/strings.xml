@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Изтриване на тази фото точка? Нейните снимки ще останат в общата галерия.</string>
     <string name="export_report">Отчет за експорт</string>
     <string name="report_help">Отчетите съдържат записи и история на корекциите без да съдържат информация за данните.</string>
+    <string name="activity_title">Заглавие на дейността (по избор)</string>
+    <string name="repeat_days">Повторете на всеки дни (по желание)</string>
+    <string name="care_duration">Време за грижа (минути)</string>
+    <string name="repeat_help">Следващата дейност следва планирания интервал, като датите, които вече са минали, когато я завършите, се пропускат.</string>
+    <string name="event_custom">Дейност по избор</string>
 </resources>

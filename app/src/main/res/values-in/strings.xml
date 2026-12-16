@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Hapus titik foto ini? Fotonya akan tetap ada di galeri umum.</string>
     <string name="export_report">Ekspor laporan</string>
     <string name="report_help">Laporan berisi catatan dan sejarah koreksi tanpa media. Pilih apakah ingin termasuk koordinat dan catatan.</string>
+    <string name="activity_title">Judul aktivitas (opsional)</string>
+    <string name="repeat_days">Ulangi setiap N hari (opsional)</string>
+    <string name="care_duration">Waktu perawatan (menit)</string>
+    <string name="repeat_help">Aktivitas berikutnya mengikuti interval yang telah dijadwalkan. Tanggal yang sudah berlalu saat Anda menyelesaikannya akan dilewatkan.</string>
+    <string name="event_custom">Aktivitas Ubah</string>
 </resources>

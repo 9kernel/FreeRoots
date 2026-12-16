@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Xoá điểm chụp ảnh này? Các bức ảnh của nó sẽ được giữ trong phòng trưng bày chung.</string>
     <string name="export_report">Báo cáo xuất</string>
     <string name="report_help">Báo cáo chứa các ghi chép và lịch sử sửa chữa không có phương tiện. Chọn liệu có nên bao gồm tọa độ và ghi chú hay không.</string>
+    <string name="activity_title">Tiêu đề hoạt động (tự chọn)</string>
+    <string name="repeat_days">Lặp lại mỗi N ngày (tùy chọn)</string>
+    <string name="care_duration">Thời gian chăm sóc (phút)</string>
+    <string name="repeat_help">Hoạt động tiếp theo sẽ theo khoảng thời gian đã lên lịch. Các ngày đã qua khi bạn hoàn thành nó sẽ bị bỏ qua.</string>
+    <string name="event_custom">Hoạt động tùy chỉnh</string>
 </resources>

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Skrap hierdie foto punt? Sy foto\'s sal bly in die algemene galery.</string>
     <string name="export_report">Voer uit verslag</string>
     <string name="report_help">Verslag bevat rekords en regstelling geskiedenis sonder media. Kies of om te sluit in koördinate en notas.</string>
+    <string name="activity_title">Aktiwiteit titel (opsioneel)</string>
+    <string name="repeat_days">Herhaal elke N dae (opsionele)</string>
+    <string name="care_duration">Versorging tyd (minute)</string>
+    <string name="repeat_help">Die volgende aktiwiteit volg die geplaasde interval. Datums wat reeds verby is wanneer jy dit voltooi word oorgeslaan.</string>
+    <string name="event_custom">Pasmaak aktiwiteit</string>
 </resources>

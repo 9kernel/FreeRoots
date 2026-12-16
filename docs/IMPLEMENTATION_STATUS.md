@@ -18,6 +18,7 @@
 | Mapas locais, on-line e regiões | Testada | Base OpenFreeMap renderizada; região salva em MBTiles e reaberta em modo avião. Importação raster independente implementada e pendente de teste visual com outros arquivos. |
 | Rotas e manutenção em campo | Testada parcialmente | Planejamento local e busca opcional por distância viária com até 24 cálculos do provedor. BRouter e endpoint HTTPS exigem configuração e validação em campo. |
 | Regas e agenda | Implementada | Recorrência individual e diário. Seleções de árvores recebem programação em lote ou registros individuais de rega em uma transação. A validação da versão atual está no relatório de validação. |
+| Atividades recorrentes | Implementada | Títulos personalizados, intervalos em dias e tempo de cuidado. A conclusão cria a próxima ocorrência em uma transação e preserva o histórico. |
 | Catálogo de espécies | Implementada | Dados manuais e busca GBIF sob demanda. Revisão taxonômica multilíngue pendente. |
 | Estatísticas | Implementada | Sobrevivência confirmada, totais, regas, estimativas, séries de plantio e médias mensais de altura e diâmetro por espécie e árvore. A árvore permite comparar duas medições em ordem cronológica. As séries excluem medições corrigidas. |
 | Backup e restauração | Testada | Restauração criptografada com mídia, senha incorreta, preservação de registros, duplicidade e rejeição de arquivo adverso. |

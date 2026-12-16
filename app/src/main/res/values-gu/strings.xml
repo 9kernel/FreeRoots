@@ -340,4 +340,9 @@
     <string name="photo_station_delete">આ ફોટો બિંદુ કાઢી નાંખો? તેના ફોટા સામાન્ય ગેલરીમાં રહેશે.</string>
     <string name="export_report">અહેવાલ નિકાસ કરો</string>
     <string name="report_help">અહેવાલો રેકોર્ડ અને મીડિયા વગર સુધારાનો ઇતિહાસ સમાવે છે. શું ક્ષેત્રફળો અને નોંધો સમાવે છે તે પસંદ કરો.</string>
+    <string name="activity_title">ક્રિયા શીર્ષક (વૈકલ્પિક)</string>
+    <string name="repeat_days">દરેક N દિવસો માટે પુનરાવર્તન કરો (વૈકલ્પિક)</string>
+    <string name="care_duration">કાળજી સમય (મિનિટ)</string>
+    <string name="repeat_help">આગળની ક્રિયા સુયોજિત અંતરાલને અનુસરે છે. તમે તેને પૂરુ કરી રહ્યા હોય ત્યારે પહેલાથી જ પસાર થયેલ તારીખો છોડી દેવામાં આવે છે.</string>
+    <string name="event_custom">વૈવિધ્યપૂર્ણ ક્રિયા</string>
 </resources>

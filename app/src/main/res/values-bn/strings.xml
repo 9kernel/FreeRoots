@@ -340,4 +340,9 @@
     <string name="photo_station_delete">এই ফোটো পয়েন্টটি মুছে ফেলতে চান? এর ফটো সাধারণ গ্যালারিতে থাকবে।</string>
     <string name="export_report">রপ্তানি প্রতিবেদন</string>
     <string name="report_help">রিপোর্টে রেকর্ড এবং মিডিয়া ছাড়া সংশোধন ইতিহাস অন্তর্ভুক্ত করা হবে। স্থানাংক এবং নোট অন্তর্ভুক্ত করা হবে কিনা তা নির্বাচন করুন।</string>
+    <string name="activity_title">কার্যক্রমের শিরোনাম (বৈকল্পিক)</string>
+    <string name="repeat_days">প্রতি N দিনে পুনরাবৃত্তি (আইচ্যুয়াল)</string>
+    <string name="care_duration">যত্ন নেওয়ার সময় (মিনিট)</string>
+    <string name="repeat_help">পরবর্তী কার্যক্রম নির্ধারিত সময়ের মধ্যে সম্পন্ন হবে। আপনি যখন কার্যক্রমটি সম্পন্ন করবেন তখন যে সময়ের আগেই তা সম্পন্ন হয়েছে তা উপেক্ষা করা হবে।</string>
+    <string name="event_custom">স্বনির্বাচিত কার্যকলাপ</string>
 </resources>

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ఈ ఫొటో పాయింట్‌ను తొలగించుము? దాని ఫొటోలు సాధారణ గాలరీలో ఉండిపోతాయి.</string>
     <string name="export_report">నివేదికను ఎగుమతిచేయి</string>
     <string name="report_help">నివేదికలు రికార్డులను మరియు మాధ్యమం లేకుండా సరిచేసిన చరిత్రను కలిగివుంటాయి. కోఆర్డినేట్లు మరియు సూచనలను చేర్చాలా వద్దా అని ఎంచుకోండి.</string>
+    <string name="activity_title">క్రియాశీలత శీర్షిక (ఐచ్ఛికము)</string>
+    <string name="repeat_days">ప్రతి N రోజులకు పునరావృతంచేయి (ఐచ్ఛికం)</string>
+    <string name="care_duration">సంరక్షణ సమయం (నిమిషాలు)</string>
+    <string name="repeat_help">తరువాతి కార్యము షెడ్యూల్ చేయబడిన అంతరం తరువాత వస్తుంది. మీరు దానిని పూర్తిచేసినప్పుడు ముందే గడిచిన తేదీలు వదిలివేయబడతాయి.</string>
+    <string name="event_custom">మలచుకొనిన క్రియ</string>
 </resources>

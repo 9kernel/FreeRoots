@@ -328,6 +328,8 @@ internal fun MainActivity.eventEditor(
     val type = choices(R.string.event_type, EventKind.entries.map { getString(it.label) }, (correction?.kind ?: kind).ordinal, form)
     val originalTime = correction?.timestamp?.let { java.time.Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDateTime() }
     val time = input(R.string.event_time, eventInputFormat.format(originalTime ?: LocalDateTime.now()), form)
+    val title = input(R.string.activity_title, correction?.title ?: plan?.title, form)
+    val duration = input(R.string.care_duration, correction?.durationMinutes, form, DECIMAL)
     val note = input(R.string.notes, correction?.notes ?: plan?.notes, form, NOTES)
     val units = units()
     val waterEvent = (correction?.kind ?: kind) == EventKind.WATERING
@@ -340,7 +342,11 @@ internal fun MainActivity.eventEditor(
         labelUnit(R.string.diameter_label, units.height))
     val health = choices(R.string.health, listOf(getString(R.string.none)) + Health.entries.map { getString(it.label) }, parent = form)
     formDialog(if (correction == null) R.string.add_event else R.string.correct, form) {
+        require(title.value().length <= 500)
+        val minutes = duration.decimal()
+        require(minutes == null || minutes.isFinite() && minutes >= 0)
         val selected = EventKind.entries[type.selectedItemPosition]
+        require(selected != EventKind.CUSTOM || title.value().isNotBlank())
         val changed = Health.entries.getOrNull(health.selectedItemPosition - 1) ?: when (selected) {
             EventKind.DEATH -> Health.DEAD
             EventKind.REMOVAL -> Health.REMOVED
@@ -349,7 +355,8 @@ internal fun MainActivity.eventEditor(
         val timestamp = LocalDateTime.parse(time.value(), eventInputFormat).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val record = CareEvent(treeId = correction?.treeId ?: tree?.id, areaId = correction?.areaId ?: area?.id ?: tree?.areaId,
             kind = selected, timestamp = timestamp, notes = note.value(), amount = if (selected == EventKind.WATERING && waterEvent) units.volume.read(amount.decimal()) else amount.decimal(),
-            heightCm = units.height.read(height.decimal()), diameterCm = units.height.read(diameter.decimal()), corrects = correction?.id)
+            heightCm = units.height.read(height.decimal()), diameterCm = units.height.read(diameter.decimal()), corrects = correction?.id,
+            title = title.value(), durationMinutes = minutes)
         act {
             model.record(record, changed, plan, clearMaintenance)
             message(R.string.record_saved)
@@ -382,6 +389,8 @@ internal fun MainActivity.journalScreen(tree: Tree? = null, area: PlantingArea? 
             if (offset == 0 && events.isEmpty()) paragraph(getString(R.string.empty_items), rows)
             for (entry in events) {
                 heading(getString(entry.kind.label), rows, 19f)
+                if (entry.title.isNotBlank()) paragraph(entry.title, rows)
+                entry.durationMinutes?.let { paragraph(getString(R.string.stat_line, getString(R.string.care_duration), count(it)), rows) }
                 paragraph(datetime(entry.timestamp), rows)
                 if (entry.corrects != null) paragraph(getString(R.string.correction), rows)
                 if (tree == null) entry.treeId?.let { dao.tree(it)?.name }?.let { paragraph(it, rows) }

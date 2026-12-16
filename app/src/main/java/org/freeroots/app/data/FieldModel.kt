@@ -74,27 +74,8 @@ class FieldModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    suspend fun record(event: CareEvent, health: Health? = null, plan: ActivityPlan? = null, clearMaintenance: Boolean = false) {
-        require(listOfNotNull(event.amount, event.heightCm, event.diameterCm).all { it.isFinite() && it >= 0 })
-        database.withTransaction {
-            dao.add(event)
-            val tree = event.treeId?.let { dao.tree(it) }
-            if (tree != null) {
-                var updated = tree
-                if (event.kind == EventKind.WATERING || event.corrects != null) {
-                    val latest = dao.latestWatering(tree.id)
-                    if (latest != null) {
-                        val date = Instant.ofEpochMilli(latest).atZone(ZoneId.systemDefault()).toLocalDate()
-                        updated = updated.copy(nextWater = tree.rule()?.nextAfter(date)?.toString())
-                    }
-                }
-                if (health != null) updated = updated.copy(health = health)
-                if (clearMaintenance) updated = updated.copy(maintenance = null)
-                if (updated != tree) dao.save(updated)
-            }
-            if (plan != null) dao.save(plan.copy(done = true))
-        }
-    }
+    suspend fun record(event: CareEvent, health: Health? = null, plan: ActivityPlan? = null, clearMaintenance: Boolean = false) =
+        database.recordCare(event, health, plan, clearMaintenance)
 
     suspend fun nearby(center: Point, radius: Double): List<Pair<Tree, Double>> = withContext(Dispatchers.Default) {
         val bounds = center.bounds(radius)

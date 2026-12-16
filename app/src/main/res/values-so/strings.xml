@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Deji sawirkan? Sawiradeeda waxay ku jiri doonaan galbeedka guud.</string>
     <string name="export_report">Warbixinta dhoofinta</string>
     <string name="report_help">Warbixinta waxaa ku jira diiwaanada iyo taariikhda sax ah aan warbaahinta. Dooro haddii ay ku jiraan coordinates iyo qoraalada.</string>
+    <string name="activity_title">Magaca hawlgalka (wax dooran)</string>
+    <string name="repeat_days">Ku soo celi maalin kasta N (wax doorasho ah)</string>
+    <string name="care_duration">Waqtiga daryeel (daqiiqado)</string>
+    <string name="repeat_help">Shaqsiga soo socda wuxuu raacaa waqtiga la qorsheeyay. Maalinta hore ee ka horeysay markaad dhamaystirto waa la iskaga tagayaa.</string>
+    <string name="event_custom">Shaqadaada</string>
 </resources>

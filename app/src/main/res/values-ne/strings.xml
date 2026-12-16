@@ -340,4 +340,9 @@
     <string name="photo_station_delete">यो फोटो बिन्दु मेट्नुहुन्छ? यसको फोटोहरू सामान्य ग्यालरीमा रहनेछन् ।</string>
     <string name="export_report">प्रतिवेदन निर्यात गर्नुहोस्</string>
     <string name="report_help">प्रतिवेदनले मिडिया बिना रेकर्ड र सुधार इतिहास समावेश गर्दछ । समकक्ष र द्रष्टब्य समावेश गर्ने या नगर्ने चयन गर्नुहोस् ।</string>
+    <string name="activity_title">क्रियाकलाप शीर्षक (वैकल्पिक)</string>
+    <string name="repeat_days">प्रत्येक N दिनमा दोहोर्याउनुहोस् (वैकल्पिक)</string>
+    <string name="care_duration">हेरचाह समय (मिनेट)</string>
+    <string name="repeat_help">पछिल्लो क्रियाकलापले तालिकाबद्ध अन्तराल पालना गर्दछ । तपाईँले यसलाई पूरा गर्दा पहिले नै बितेका मितिहरू फड्किएका हुन्छन् ।</string>
+    <string name="event_custom">अनुकूल क्रियाकलाप</string>
 </resources>

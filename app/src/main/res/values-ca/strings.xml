@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Esborro aquest punt de fotografia? Les seves fotografies romandran a la galeria general.</string>
     <string name="export_report">Exporta l\' informe</string>
     <string name="report_help">Els informes contenen registres i l\' historial de correcció sense suports. Escolliu si incloure coordenades i notes.</string>
+    <string name="activity_title">Títol de l\' activitat (opcional)</string>
+    <string name="repeat_days">Repeteix cada N dies (opcional)</string>
+    <string name="care_duration">Temps de cura (minuts)</string>
+    <string name="repeat_help">La següent activitat segueix l\' interval planificat. Les dates que ja han passat quan la completeu se salten.</string>
+    <string name="event_custom">Activitat personalitzada</string>
 </resources>

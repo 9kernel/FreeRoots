@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Ezabatu argazki-puntua? Bere argazkiak galeria orokorrean geratuko dira.</string>
     <string name="export_report">Esportatu txostena</string>
     <string name="report_help">Txostenek erregistroak eta zuzenketa-historia edukiko dute euskarririk gabe. Aukeratu koordenatuak eta oharrak sartuko diren ala ez.</string>
+    <string name="activity_title">Jardueraren titulua (aukerakoa)</string>
+    <string name="repeat_days">Errepikatu N egunez behin (aukerakoa)</string>
+    <string name="care_duration">Zaintzeko denbora (minutuak)</string>
+    <string name="repeat_help">Hurrengo jarduerak programatutako tartea jarraituko du. Amaitzen duzunean jadanik igarotako datak saltatu egingo dira.</string>
+    <string name="event_custom">Jarduera pertsonalizatua</string>
 </resources>

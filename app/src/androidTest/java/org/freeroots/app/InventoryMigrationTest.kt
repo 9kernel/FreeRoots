@@ -8,21 +8,22 @@ import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
 import org.freeroots.app.data.InventoryDatabase
 import org.freeroots.app.data.MIGRATION_1_2
+import org.freeroots.app.data.MIGRATION_2_3
 import org.freeroots.app.data.PhotoStation
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class InventoryMigrationTest {
-    @Test fun migratesVersionOneWithoutLosingRecords() = runBlocking {
+    private fun createLegacy(name: String, version: Int) {
         val context = ApplicationProvider.getApplicationContext<android.app.Application>()
-        val name = "migration-test.db"
         context.deleteDatabase(name)
         val file = context.getDatabasePath(name).apply { parentFile?.mkdirs() }
         val schema = InstrumentationRegistry.getInstrumentation().context.assets
-            .open("org.freeroots.app.data.InventoryDatabase/1.json").bufferedReader().use {
+            .open("org.freeroots.app.data.InventoryDatabase/$version.json").bufferedReader().use {
             JSONObject(it.readText()).getJSONObject("database")
         }
         SQLiteDatabase.openOrCreateDatabase(file, null).use { legacy ->
@@ -39,15 +40,42 @@ class InventoryMigrationTest {
             val setup = schema.getJSONArray("setupQueries")
             for (index in 0 until setup.length()) legacy.execSQL(setup.getString(index))
             legacy.execSQL("INSERT INTO Project (id, name, description, start) VALUES ('legacy', 'Existing', '', '2026-01-01')")
-            legacy.version = 1
+            legacy.version = version
         }
-        val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name).addMigrations(MIGRATION_1_2).build()
+    }
+
+    @Test fun migratesVersionOneWithoutLosingRecords() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val name = "migration-test.db"
+        createLegacy(name, 1)
+        val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
         try {
             val dao = database.inventory()
             assertEquals("Existing", dao.projects().single().name)
             val station = PhotoStation(name = "View", projectId = "legacy")
             dao.save(station)
             assertEquals(station, dao.photoStation(station.id))
+        } finally {
+            database.close()
+            context.deleteDatabase(name)
+        }
+        Unit
+    }
+
+    @Test fun migratesVersionTwoPreservingPlans() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val name = "migration-v2-test.db"
+        createLegacy(name, 2)
+        SQLiteDatabase.openDatabase(context.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READWRITE).use {
+            it.execSQL("INSERT INTO ActivityPlan (id, kind, date, notes, done) VALUES ('legacy-plan', 'NOTE', '2026-01-01', 'Existing', 0)")
+        }
+        val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name).addMigrations(MIGRATION_2_3).build()
+        try {
+            val plan = requireNotNull(database.inventory().plan("legacy-plan"))
+            assertEquals("Existing", plan.notes)
+            assertEquals("", plan.title)
+            assertNull(plan.repeatDays)
         } finally {
             database.close()
             context.deleteDatabase(name)

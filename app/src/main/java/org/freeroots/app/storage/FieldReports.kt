@@ -38,7 +38,7 @@ data class ReportSelection(
 
 @Serializable
 data class ReportStatistics(
-    val trees: Long, val species: Int, val waterLitres: Double, val measurements: Long,
+    val trees: Long, val species: Int, val waterLitres: Double, val measurements: Long, val careMinutes: Double,
     val health: Map<String, Long>, val plantingMonths: Map<String, Long>, val care: Map<String, Long>
 )
 
@@ -72,7 +72,7 @@ class FieldReports(private val context: Context, private val database: Inventory
 
     private fun clean(event: CareEvent, location: Boolean, notes: Boolean) = event.copy(
         latitude = event.latitude.takeIf { location }, longitude = event.longitude.takeIf { location },
-        notes = event.notes.takeIf { notes }.orEmpty())
+        notes = event.notes.takeIf { notes }.orEmpty(), title = event.title.takeIf { notes }.orEmpty())
 
     private suspend fun writeJson(writer: Writer, selection: ReportSelection, location: Boolean, notes: Boolean) {
         writer.write("{\"format\":\"freeroots-report\",\"version\":1,\"kind\":")
@@ -126,7 +126,7 @@ class FieldReports(private val context: Context, private val database: Inventory
         writePages<ActivityPlan>(writer, { last ->
             dao.reportPlans(selection.project, selection.area, selection.tree, last?.date, last?.id)
         }) {
-            it.copy(notes = it.notes.takeIf { notes }.orEmpty())
+            it.copy(notes = it.notes.takeIf { notes }.orEmpty(), title = it.title.takeIf { notes }.orEmpty())
         }
     }
 
@@ -189,6 +189,7 @@ class FieldReports(private val context: Context, private val database: Inventory
             lastTree = page.last()
         }
         var water = 0.0
+        var careMinutes = 0.0
         var measurements = 0L
         var lastEvent: CareEvent? = null
         while (true) {
@@ -196,12 +197,13 @@ class FieldReports(private val context: Context, private val database: Inventory
             for (event in page) {
                 care.increment(event.kind.name)
                 if (event.kind == EventKind.WATERING) water += event.amount ?: 0.0
+                careMinutes += event.durationMinutes ?: 0.0
                 if (event.heightCm != null || event.diameterCm != null) measurements++
             }
             if (page.size < 250) break
             lastEvent = page.last()
         }
-        return ReportStatistics(count, species.size, water, measurements, health.toSortedMap(), months.toSortedMap(), care.toSortedMap())
+        return ReportStatistics(count, species.size, water, measurements, careMinutes, health.toSortedMap(), months.toSortedMap(), care.toSortedMap())
     }
 
     private suspend fun writeCsv(writer: Writer, selection: ReportSelection, location: Boolean, notes: Boolean) {
@@ -213,19 +215,21 @@ class FieldReports(private val context: Context, private val database: Inventory
             row("total", "species", stats.species)
             row("total", "water_litres", stats.waterLitres)
             row("total", "measurements", stats.measurements)
+            row("total", "care_minutes", stats.careMinutes)
             stats.health.forEach { (label, value) -> row("health", label, value) }
             stats.plantingMonths.forEach { (label, value) -> row("planting_month", label, value) }
             stats.care.forEach { (label, value) -> row("care", label, value) }
             return
         }
-        writer.write("id,treeId,areaId,kind,timestamp,amount,heightCm,diameterCm,corrects,latitude,longitude,notes\n")
+        writer.write("id,treeId,areaId,kind,timestamp,amount,heightCm,diameterCm,corrects,latitude,longitude,notes,title,durationMinutes\n")
         var last: CareEvent? = null
         while (true) {
             val page = events(selection, last)
             page.forEach { event ->
                 val item = clean(event, location, notes)
                 csvRow(writer, listOf(item.id, item.treeId, item.areaId, item.kind.name, Instant.ofEpochMilli(item.timestamp).toString(),
-                    item.amount, item.heightCm, item.diameterCm, item.corrects, item.latitude, item.longitude, item.notes))
+                    item.amount, item.heightCm, item.diameterCm, item.corrects, item.latitude, item.longitude, item.notes,
+                    item.title, item.durationMinutes))
             }
             if (page.size < 250) break
             last = page.last()

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">இந்த புகைப்பட புள்ளியை நீக்கவா? அதன் புகைப்படங்கள் பொதுவான கலைப்பொருள் களஞ்சியத்தில் இருக்கும்.</string>
     <string name="export_report">ஏற்றுமதி அறிக்கை</string>
     <string name="report_help">தகவல்கள் பதிவுகளைக் கொண்டுள்ளன மற்றும் ஊடகம் இல்லாமல் சரிசெய்தல் வரலாறு. ஒருங்கிணைப்புகள் மற்றும் குறிப்புகளை சேர்க்க வேண்டுமா என்பதை தேர்ந்தெடு.</string>
+    <string name="activity_title">செயல் தலைப்பு (விருப்பமானது)</string>
+    <string name="repeat_days">ஒவ்வொரு N நாட்களிலும் திரும்பச் செய் (தேர்வு)</string>
+    <string name="care_duration">கவனிப்பு நேரம் (நிமிடங்கள்)</string>
+    <string name="repeat_help">அடுத்த செயல் திட்டமிடப்பட்ட இடைவெளியை பின்பற்றுகிறது. நீங்கள் முடித்த பிறகு ஏற்கனவே முடிந்த தேதிகள் தவிர்க்கப்படும்.</string>
+    <string name="event_custom">தனிப்பயன் செயல்பாடு</string>
 </resources>

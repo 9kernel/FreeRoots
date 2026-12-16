@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Διαγραφή αυτού του σημείου φωτογραφιών; Οι φωτογραφίες του θα παραμείνουν στη γενική συλλογή.</string>
     <string name="export_report">Έκθεση εξαγωγής</string>
     <string name="report_help">Οι αναφορές περιέχουν εγγραφές και ιστορικό διορθώσεων χωρίς Επιλέξτε εάν θέλετε να συμπεριλάβετε συντεταγμένες και σημειώσεις.</string>
+    <string name="activity_title">Τίτλος δραστηριότητας (προαιρετικό)</string>
+    <string name="repeat_days">Επαναλάβετε κάθε ημέρες (προαιρετικά)</string>
+    <string name="care_duration">Χρόνος φροντίδας (λεπτά)</string>
+    <string name="repeat_help">Η επόμενη δραστηριότητα ακολουθεί το προγραμματισμένο διάστημα.Ημερομηνίες που έχουν ήδη παρέλθει όταν την ολοκληρώσετε παραλείπονται.</string>
+    <string name="event_custom">Προσαρμοσμένη δραστηριότητα</string>
 </resources>

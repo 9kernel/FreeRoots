@@ -340,4 +340,9 @@
     <string name="photo_station_delete">이 사진 포인트를 삭제하시겠습니까? 이 포인트의 사진은 일반 갤러리에 남아 있습니다.</string>
     <string name="export_report">보고서 내보내기</string>
     <string name="report_help">보고서는 미디어 없이 기록과 수정 기록을 포함합니다. 좌표와 메모를 포함할지 여부를 선택합니다.</string>
+    <string name="activity_title">활동 제목 (선택 사항)</string>
+    <string name="repeat_days">N일마다 반복( 선택 사항)</string>
+    <string name="care_duration">케어 시간(분)</string>
+    <string name="repeat_help">다음 활동은 예약된 간격을 따릅니다. 완료할 때 이미 지나간 날짜는 건너뜁니다.</string>
+    <string name="event_custom">사용자 정의 활동</string>
 </resources>

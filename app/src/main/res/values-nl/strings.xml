@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Dit fotopunt verwijderen? De foto\'s blijven in de algemene galerij staan.</string>
     <string name="export_report">Export rapport 2016</string>
     <string name="report_help">Rapporten bevatten records en correctiegeschiedenis zonder media. Kies of u coördinaten en opmerkingen wilt opnemen.</string>
+    <string name="activity_title">Titel van de activiteit (optioneel)</string>
+    <string name="repeat_days">Herhaal elke N dagen (optioneel)</string>
+    <string name="care_duration">Verzorgingstijd (minuten)</string>
+    <string name="repeat_help">De volgende activiteit volgt het geplande interval, maar datums die al voorbij zijn wanneer u de activiteit voltooit, worden overgeslagen.</string>
+    <string name="event_custom">Aangepaste activiteit</string>
 </resources>

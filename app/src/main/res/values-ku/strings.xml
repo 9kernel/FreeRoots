@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ئەم شوێنە وێنەییە هەڵدەوەشێنیت؟ وێنەکان لە گالری گشتیدا دەمێننەوە</string>
     <string name="export_report">ڕاپۆرت بنێرێت</string>
     <string name="report_help">ڕاپۆرتەکان تۆمار و مێژووی چاکسازیان تێدایە بەبێ میدیا. هەڵبژێرە ئایا کۆردێکات و ئامۆژگاریەکان بخەیتە ناوەوە.</string>
+    <string name="activity_title">ناوى چالاکى (ناویستە)</string>
+    <string name="repeat_days">دووبارەکردنەوە لەهەر N ڕۆژێکدا (هەوڵبدە)</string>
+    <string name="care_duration">کاتی چاودێریکردن (خولەک)</string>
+    <string name="repeat_help">چالاکیی داهاتوو دوای کاتی دیاریکراو دێت. کاتێک ئەنجامی دەدەیت، ئەو ڕۆژانەی کە تێپەڕیوون پشتگوێ دەخرێن</string>
+    <string name="event_custom">چالاکییەکانی خۆت</string>
 </resources>

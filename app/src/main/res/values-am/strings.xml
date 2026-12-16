@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ይህ የፎቶግራፍ ነጥብ አጥፉ? ፎቶግራፎቹ በታላቁ ግምጃ ቤት ውስጥ ይቀራሉ</string>
     <string name="export_report">ላኪ</string>
     <string name="report_help">ሪፖርቶች መዝገቦችን እና የመጠባበቂያ ታሪክን ያለ ሚዲያ ይዘው ይመጣሉ. ኮርዲኔቶችን እና ማስታወሻዎችን ማካተት እንዳለብዎት ይምረጡ</string>
+    <string name="activity_title">የስራ አርእስት (የምርጫው)</string>
+    <string name="repeat_days">በየN ቀናት ውስጥ ይደገም (የምርጫው)</string>
+    <string name="care_duration">የጊዜ ገደብ (ሚኒቶች)</string>
+    <string name="repeat_help">የሚቀጥለው እንቅስቃሴ የተቀመጠውን ጊዜያዊ ክፍተት ይከተላል. ሙሉ በሙሉ ከተሞላ በኋላ ያለፉት ቀኖች ይቀንሳሉ</string>
+    <string name="event_custom">የተለመደው እንቅስቃሴ</string>
 </resources>

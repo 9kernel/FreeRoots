@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Ștergeți acest punct foto? Fotografiile sale vor rămâne în galeria generală.</string>
     <string name="export_report">Raport de export</string>
     <string name="report_help">Rapoartele conțin înregistrări și istoricul de corectare fără media.Alegeți dacă să includeți coordonate și note.</string>
+    <string name="activity_title">Titlul activității (opțional)</string>
+    <string name="repeat_days">Repetați la fiecare N zile (opțional)</string>
+    <string name="care_duration">Timp de îngrijire (minute)</string>
+    <string name="repeat_help">Următoarea activitate urmează intervalul programat, iar datele care au trecut deja când ați finalizat-o sunt ignorate.</string>
+    <string name="event_custom">Activitate personalizată</string>
 </resources>

@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Cisha lesi sithombe? Izithombe zayo zizohlala kwi-gallery jikelele.</string>
     <string name="export_report">Rhweba ngaphandle ingxelo</string>
     <string name="report_help">Izinhlolovo ziqukethe izingeniso kanye nembali yokulungisa ngaphandle kwemidiya. Khetha ukuthi ngabe kufaka ikhoordinates neziphawulo.</string>
+    <string name="activity_title">Isihloko semisebenzi (sikhethiwe)</string>
+    <string name="repeat_days">Phinda wonke amasonto N (okukhethwa kukho)</string>
+    <string name="care_duration">Isikhathi sokuphatha (imizuzu)</string>
+    <string name="repeat_help">Umsebenzi olandelayo ulandela isikhashana esicwangcisiwe. Amahora adlule lapho uqedela khona adlula.</string>
+    <string name="event_custom">Umsebenzi ojwayelekile</string>
 </resources>

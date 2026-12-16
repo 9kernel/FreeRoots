@@ -340,4 +340,9 @@
     <string name="photo_station_delete">ลบจุดถ่ายภาพนี้หรือไม่? ภาพถ่ายของมันจะยังคงอยู่ในแกลเลอรีภาพทั่วไป</string>
     <string name="export_report">ส่งออกรายงาน</string>
     <string name="report_help">รายงานนี้มีบันทึกและประวัติการแก้ไขโดยไม่มีข้อมูลสื่อมวลชน เลือกว่าจะให้รวมพิกัดและข้อความหรือไม่</string>
+    <string name="activity_title">ชื่อกิจกรรม (เลือกได้)</string>
+    <string name="repeat_days">ทำซ้ำทุก ๆ N วัน (เลือกได้)</string>
+    <string name="care_duration">เวลาดูแล (นาที)</string>
+    <string name="repeat_help">กิจกรรมถัดไปจะทำตามช่วงเวลาที่กำหนดไว้ หากวันนั้นผ่านไปแล้ว เมื่อคุณทำเสร็จแล้ว จะถูกข้ามไป</string>
+    <string name="event_custom">กิจกรรมที่กำหนดเอง</string>
 </resources>

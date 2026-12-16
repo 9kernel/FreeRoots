@@ -3,7 +3,7 @@
 - Translation catalogs need native-speaker review, especially terminology and plural grammar for less tested locales.
 - Removable demo projects remain open. Fixed photo points support local galleries and revisit reminders.
 - Primary field photos use Android's native camera app through a content URI. CameraX preview is outside this build.
-- Group watering applies schedules to selected trees and records each watering separately. Linked inventory groups, configurable seasonal rules, a flexible care recurrence engine, and individual maintenance-time recording remain incomplete.
+- Group watering applies schedules to selected trees and records each watering separately. Care activities support repeat intervals in days and individual duration. Linked inventory groups, configurable seasonal rules and weekday patterns for general care remain incomplete.
 - SQLite backup/export materializes inventory JSON in memory. Large encrypted backups have a 64 MB policy limit and require ample disk for staging.
 - Map rendering limits tree overlays, offline basemaps use simplified road/water/landcover styling, and imported map support covers raster MBTiles. The native map source needs continued verification with varied packages and low-memory devices.
 - Road-distance ordering is opt-in and uses a bounded search of at most 24 provider route calculations. It may return a partial improvement. Physical route quality and real provider performance still require field verification. Transport times are illustrative.

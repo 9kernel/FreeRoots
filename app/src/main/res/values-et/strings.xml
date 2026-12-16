@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Kas kustutada see fotopunkt? Selle fotod jäävad üldisesse galeriisse.</string>
     <string name="export_report">Ekspordi aruanne</string>
     <string name="report_help">Aruanded sisaldavad andmeid ja paranduste ajalugu ilma meediumita. Vali, kas kaasata koordinaadid ja märkmed.</string>
+    <string name="activity_title">Tegevuse pealkiri (valikuline)</string>
+    <string name="repeat_days">Korda iga N päeva järel (valikuline)</string>
+    <string name="care_duration">Hooldusaeg (minutit)</string>
+    <string name="repeat_help">Järgmine tegevus järgneb plaanitud intervallile. Kuupäevad, mis on selle tegevuse lõpuleviimise ajal juba möödas, jäetakse vahele.</string>
+    <string name="event_custom">Kohandatud tegevus</string>
 </resources>

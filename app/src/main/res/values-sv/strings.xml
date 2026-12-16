@@ -340,4 +340,9 @@
     <string name="photo_station_delete">Ta bort denna fotopunkt? Dess fotografier kommer att finnas kvar i det allmänna galleriet.</string>
     <string name="export_report">Exportrapport</string>
     <string name="report_help">Rapporterna innehåller poster och korrigeringshistorik utan media. Välj om du vill inkludera koordinater och anteckningar.</string>
+    <string name="activity_title">Aktivitetens titel (valfritt)</string>
+    <string name="repeat_days">Upprepa var N dagar (valfritt)</string>
+    <string name="care_duration">Skötseltid (minuter)</string>
+    <string name="repeat_help">Nästa aktivitet följer det schemalagda intervallet, datum som redan har passerat när du slutför den hoppas över.</string>
+    <string name="event_custom">Anpassad aktivitet</string>
 </resources>
