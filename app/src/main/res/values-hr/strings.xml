@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Svaki mjesec se prosjekuje zabilježena mjerenja za ovu vrstu, a izmjerena stabla mogu se razlikovati između mjeseci.</string>
     <string name="growth_counts">%1$d Mjerenje visine · %2$d Mjerenja promjera</string>
     <string name="getting_started">Početak rada</string>
+    <string name="road_costs">Poboljšajte redoslijed zaustavljanja pomoću cestovnih udaljenosti</string>
+    <string name="road_costs_permission">Pošaljite polazište i zaustavljanja konfiguriranoj usluzi za do 24 izračuna rute?</string>
+    <string name="road_costs_progress">Usporedba ruta pomoću stroja za usmjeravanje…</string>
 </resources>

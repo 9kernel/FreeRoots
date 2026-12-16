@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ഈ സസ്യവര്‍ഗ്ഗത്തിനായി രേഖപ്പെടുത്തിയിട്ടുള്ള തോതുകള്‍ ഓരോ മാസവും ശരാശരിയായി കാണിക്കുന്നു. തോതുകള്‍ വ്യത്യസ്തമാവാം.</string>
     <string name="growth_counts">%1$d ഉയരം അളക്കുക %2$d ദ്രവ്യം</string>
     <string name="getting_started">തുടങ്ങുന്നു</string>
+    <string name="road_costs">റോഡ് ദൂരം ഉപയോഗിച്ച് നിര്‍ത്തല്‍ ക്രമം മെച്ചപ്പെടുത്തുക</string>
+    <string name="road_costs_permission">24 വരെ വഴി കണക്കുകൂട്ടലുകള്‍ക്കു് ക്രമീകരിച്ച സേവനത്തിലേക്ക് തുടക്കവും താവളങ്ങളും അയയ്ക്കണമോ?</string>
+    <string name="road_costs_progress">റോട്ടിംഗ് എഞ്ചിന്‍ ഉപയോഗിച്ച് റോട്ടുകള്‍ താരതമ്യം ചെയ്യുന്നു...</string>
 </resources>

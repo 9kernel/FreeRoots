@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">각 월은 이 종에 대한 기록된 측정치의 평균값입니다. 측정된 나무는 월간으로 다를 수 있습니다.</string>
     <string name="growth_counts">%1$d 높이 측정 · %2$d 직경 측정</string>
     <string name="getting_started">시작하기</string>
+    <string name="road_costs">도로 거리를 사용하여 정지 순서 개선</string>
+    <string name="road_costs_permission">최대 24개의 경로 계산을 위해 구성된 서비스에 출발지와 정차지를 보내야 하나요?</string>
+    <string name="road_costs_progress">라우팅 엔진을 사용하여 경로 비교 중...</string>
 </resources>

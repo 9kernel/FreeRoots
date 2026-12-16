@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">प्रत्येक महिन्यात या प्रजातीसाठी नोंदविलेले मोजणीचे सरासरी असते. मोजलेले वृक्ष महिन्यांमधे भिन्न असू शकतात.</string>
     <string name="growth_counts">%1$d उंची मोजणी · %2$d व्यास मोजणी</string>
     <string name="getting_started">सुरू करत आहे</string>
+    <string name="road_costs">रस्त्याच्या अंतराचा वापर करून थांबण्याची क्रमवारी सुधारा</string>
+    <string name="road_costs_permission">२४ मार्ग गणना करीता संयोजीत सेवा करीता ओरिजिन व थांबे पाठवायचे?</string>
+    <string name="road_costs_progress">मार्गांकन इंजिन वापरुन मार्गांची तुलना करत आहे...</string>
 </resources>

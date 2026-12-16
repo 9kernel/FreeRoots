@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Her ay bu tür için kaydedilen ölçümlerin ortalamasını gösterir. Ölçülen ağaçlar aylar arasında farklılık gösterebilir.</string>
     <string name="growth_counts">%1$d yükseklik ölçümleri · %2$d çap ölçümleri</string>
     <string name="getting_started">Başlamak</string>
+    <string name="road_costs">Yol mesafelerini kullanarak durma sırasını iyileştir</string>
+    <string name="road_costs_permission">24\'e kadar rota hesaplaması için başlangıç ve durakları yapılandırılmış servise gönderilsin mi?</string>
+    <string name="road_costs_progress">Rota motoru kullanılarak rotalar karşılaştırılıyor...</string>
 </resources>

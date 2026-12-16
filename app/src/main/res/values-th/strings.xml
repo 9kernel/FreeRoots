@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ทุกเดือนจะวัดค่าเฉลี่ยของการวัดที่บันทึกไว้สำหรับสายพันธุ์นี้ ต้นไม้ที่วัดได้อาจแตกต่างกันระหว่างเดือน</string>
     <string name="growth_counts">%1$d ค่าความสูง %2$d เส้นผ่าศูนย์กลาง</string>
     <string name="getting_started">เริ่มต้น</string>
+    <string name="road_costs">ปรับปรุงลำดับการหยุดโดยใช้ระยะทางทางหลวง</string>
+    <string name="road_costs_permission">ส่งจุดเริ่มต้นและจุดจบไปยังบริการที่ปรับแต่งไว้เพื่อคำนวณเส้นทางได้สูงสุด 24 เส้นทางหรือไม่?</string>
+    <string name="road_costs_progress">กำลังเปรียบเทียบเส้นทางโดยใช้กลไกเส้นทาง...</string>
 </resources>

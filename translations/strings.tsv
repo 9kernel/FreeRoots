@@ -321,3 +321,6 @@ growth_mean_diameter	Monthly mean diameter	Diâmetro médio mensal
 growth_mean_explain	Each month averages the recorded measurements for this species. The trees measured can differ between months.	Cada mês apresenta a média das medições registradas para esta espécie. As árvores medidas podem variar entre os meses.
 growth_counts	%1$d height measurements · %2$d diameter measurements	%1$d medições de altura · %2$d medições de diâmetro
 getting_started	Getting started	Primeiros passos
+road_costs	Improve stop order using road distances	Melhorar a ordem das paradas usando distâncias viárias
+road_costs_permission	Send the origin and stops to the configured service for up to 24 route calculations?	Enviar a origem e as paradas ao serviço configurado para até 24 cálculos de rota?
+road_costs_progress	Comparing routes using the routing engine…	Comparando rotas com o motor de roteamento…

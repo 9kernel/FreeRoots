@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Každý mesiac sa vypočíta priemer zaznamenaných meraní pre tento druh. Stromy sa môžu medzi mesiacmi líšiť.</string>
     <string name="growth_counts">%1$d Meranie výšky · %2$d Meranie priemeru</string>
     <string name="getting_started">Ako začať</string>
+    <string name="road_costs">Zlepšenie poradia zastávok pomocou vzdialeností ciest</string>
+    <string name="road_costs_permission">Odoslať pôvod a zastávky do nakonfigurovanej služby až pre 24 výpočtov trasy?</string>
+    <string name="road_costs_progress">Porovnanie trás pomocou smerovania…</string>
 </resources>

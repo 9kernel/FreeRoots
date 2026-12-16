@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Всеки месец се усредняват записаните измервания за този вид, като измерените дървета могат да се различават между месеците.</string>
     <string name="growth_counts">%1$d измервания на височината · %2$d Измервания на диаметъра</string>
     <string name="getting_started">Как да започнем</string>
+    <string name="road_costs">Подобряване на реда на спиране чрез използване на пътни разстояния</string>
+    <string name="road_costs_permission">Изпращане на произхода и спирките към конфигурираната услуга за до 24 изчисления на маршрута?</string>
+    <string name="road_costs_progress">Сравняване на маршрути с помощта на маршрутизиращия двигател…</string>
 </resources>

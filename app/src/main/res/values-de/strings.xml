@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Jeder Monat bildet den Mittelwert der gemessenen Messungen für diese Art. Die gemessenen Bäume können zwischen den Monaten variieren.</string>
     <string name="growth_counts">%1$d Höhenmessungen · %2$d Durchmessermessungen und -messung</string>
     <string name="getting_started">Erste Schritte</string>
+    <string name="road_costs">Verbesserung der Stoppfolge durch Straßendistanzen</string>
+    <string name="road_costs_permission">Abfahrt und Haltestellen an den konfigurierten Dienst für bis zu 24 Routenberechnungen senden?</string>
+    <string name="road_costs_progress">Routen mit der Routing-Engine vergleichen…</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Сар бүрийн хувьд энэ төрлийн хэмжээсүүдийн дундаж хэмжээг гаргана. Сар бүрийн хувьд хэмжээсүүд өөр байж болно.</string>
     <string name="growth_counts">%1$d өндөр %2$d диаметр</string>
     <string name="getting_started">Эхлэх</string>
+    <string name="road_costs">Замын зайг ашиглан зогсох эрэмбэлэх</string>
+    <string name="road_costs_permission">24 чиглэлийн тооцоололд тохируулсан үйлчилгээнд эх үүсвэр, зогсоолуудыг илгээнэ үү?</string>
+    <string name="road_costs_progress">Замын хөдөлгөөний хөдөлгүүрийг ашиглан замыг харьцуулж байна...</string>
 </resources>

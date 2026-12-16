@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Каждый месяц усредняются зарегистрированные измерения для этого вида. Измеренные деревья могут отличаться между месяцами.</string>
     <string name="growth_counts">%1$d измерения высоты · %2$d измерения диаметра</string>
     <string name="getting_started">Начало работы</string>
+    <string name="road_costs">Улучшение порядка остановки с использованием расстояний до дорог</string>
+    <string name="road_costs_permission">Отправка данных о начале и остановках в настроенную службу для расчета до 24 маршрутов?</string>
+    <string name="road_costs_progress">Сравнение маршрутов с помощью движка маршрутизации…</string>
 </resources>

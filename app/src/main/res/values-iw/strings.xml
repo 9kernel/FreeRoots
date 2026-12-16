@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">כל חודש ממוצע את המדדים הרשומים עבור המין הזה העצים שנמדדו יכולים להשתנות בין חודשים.</string>
     <string name="growth_counts">%1$d מדידות גובה %2$d מדידות קוטר</string>
     <string name="getting_started">התחלה</string>
+    <string name="road_costs">שיפור סדר עצירה באמצעות מרחקי כבישים</string>
+    <string name="road_costs_permission">לשלוח את המקור והעצירות לשירות המכוון לעד 24 חישובי נתיב?</string>
+    <string name="road_costs_progress">השוואת נתיבי שימוש במנוע הנתיב...</string>
 </resources>

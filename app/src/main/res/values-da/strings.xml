@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Hver måned er gennemsnittet af de registrerede målinger for denne art, og de målte træer kan variere fra måned til måned.</string>
     <string name="growth_counts">%1$d højdemålinger · %2$d Målinger af diameter</string>
     <string name="getting_started">Sådan kommer du i gang</string>
+    <string name="road_costs">Forbedre stoprækkefølgen ved hjælp af vejafstande</string>
+    <string name="road_costs_permission">Send start- og stopsteder til den konfigurerede tjeneste for op til 24 ruteberegninger?</string>
+    <string name="road_costs_progress">Sammenligning af ruter ved hjælp af rutemotoren…</string>
 </resources>

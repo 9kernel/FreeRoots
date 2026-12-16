@@ -15,7 +15,7 @@
 | GPS e proximidade | Testada | Geodesia, caixa espacial, azimute e raio testados. Localização injetada no emulador em modo avião. Precisão no campo pendente. |
 | Bússola e navegação externa | Implementada | Orientação por direção e distância, com alternativa textual. |
 | Mapas locais, on-line e regiões | Testada | Base OpenFreeMap renderizada; região salva em MBTiles e reaberta em modo avião. Importação raster independente implementada e pendente de teste visual com outros arquivos. |
-| Rotas e manutenção em campo | Testada | Algoritmos e planejamento local, agenda e navegação de UI. BRouter e endpoint HTTPS exigem configuração independente. |
+| Rotas e manutenção em campo | Testada parcialmente | Planejamento local e busca opcional por distância viária com até 24 cálculos do provedor. BRouter e endpoint HTTPS exigem configuração e validação em campo. |
 | Regas e agenda | Implementada | Recorrência individual e diário. Seleções de árvores recebem programação em lote ou registros individuais de rega em uma transação. A validação da versão atual está no relatório de validação. |
 | Catálogo de espécies | Implementada | Dados manuais e busca GBIF sob demanda. Revisão taxonômica multilíngue pendente. |
 | Estatísticas | Implementada | Sobrevivência confirmada, totais, regas, estimativas, séries de plantio e médias mensais de altura e diâmetro por espécie. As séries excluem medições corrigidas. |
@@ -27,6 +27,6 @@
 | CI, Play interno e GitHub Releases | Implementada, publicação pendente | Repositório remoto criado. A primeira execução do CI falhou na verificação de dependências e na criação do emulador, com correções locais. O envio ao Play exige os cinco segredos e o cadastro do app. A produção não é promovida automaticamente. |
 | Teste no Xiaomi Android 15 | Testada parcialmente | Câmera, microfone, tema, idioma, plantio sem GPS, seis testes instrumentados e navegação principal passaram. A posição GPS real não foi obtida; precisão no campo ainda depende de sinal e condições externas. Relatório físico em `dist/test-reports/physical-phone/REPORT.md`. |
 | Primeiros passos | Implementada | Orientação local no primeiro acesso sem inventário, reaberta pela ajuda. |
-| Alguns fluxos avançados | Pendente | Demonstração removível, séries fotográficas específicas, custo viário na ordenação e relatórios granulares. Veja [limitações](KNOWN_LIMITATIONS.md). |
+| Alguns fluxos avançados | Pendente | Demonstração removível, séries fotográficas específicas e relatórios granulares. Veja [limitações](KNOWN_LIMITATIONS.md). |
 
 A validação desta etapa está em [VALIDATION_2026-12-16.md](VALIDATION_2026-12-16.md). Os relatórios anteriores de teste e cobertura em `dist/` registram o que foi exercitado. Simulação de GPS e desempenho no emulador não substituem ensaios em campo.

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Kila mwezi wastani wa vipimo kumbukumbu kwa ajili ya aina hii. miti kupima inaweza kutofautiana kati ya miezi.</string>
     <string name="growth_counts">%1$d urefu vipimo · %2$d kipenyo vipimo</string>
     <string name="getting_started">Kuanza</string>
+    <string name="road_costs">Kuboresha kuacha amri kwa kutumia umbali barabara</string>
+    <string name="road_costs_permission">Kutuma asili na kuacha kwa huduma configured kwa mahesabu ya njia hadi 24?</string>
+    <string name="road_costs_progress">Kulinganisha njia kwa kutumia injini routing…</string>
 </resources>

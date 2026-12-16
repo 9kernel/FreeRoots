@@ -322,4 +322,7 @@
     <string name="growth_mean_explain">Each month averages the recorded measurements for this species. The trees measured can differ between months.</string>
     <string name="growth_counts">%1$d height measurements · %2$d diameter measurements</string>
     <string name="getting_started">Getting started</string>
+    <string name="road_costs">Improve stop order using road distances</string>
+    <string name="road_costs_permission">Send the origin and stops to the configured service for up to 24 route calculations?</string>
+    <string name="road_costs_progress">Comparing routes using the routing engine…</string>
 </resources>

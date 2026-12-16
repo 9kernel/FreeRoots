@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Hilabete bakoitzak espezie honetarako erregistratutako neurketak batez bestekatzen ditu. Neurtutako zuhaitzak hilabetez hilabete desberdinak izan daitezke.</string>
     <string name="growth_counts">%1$d altuera-neurketak · %2$d diametro-neurketak</string>
     <string name="getting_started">Hasiera</string>
+    <string name="road_costs">Hobetu geldialdi-ordena errepide-distantzia erabiliz</string>
+    <string name="road_costs_permission">Bidali jatorri eta geldialdiak konfiguratutako zerbitzura 24 ibilbide-kalkulu arte?</string>
+    <string name="road_costs_progress">Bide-motorra erabiliz bideak konparatzen...</string>
 </resources>

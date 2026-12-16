@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Setiap bulan rata-rata pengukuran yang tercatat untuk spesies ini. Pohon yang diukur dapat berbeda antara bulan.</string>
     <string name="growth_counts">%1$d pengukuran tinggi · %2$d diameter measurements</string>
     <string name="getting_started">Memulai</string>
+    <string name="road_costs">Meningkatkan urutan menghentikan menggunakan jarak jalan</string>
+    <string name="road_costs_permission">Kirim titik awal dan berhenti ke layanan yang dikonfigurasi untuk hingga 24 perhitungan rute?</string>
+    <string name="road_costs_progress">Membandingkan rute menggunakan mesin routing…</string>
 </resources>

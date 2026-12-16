@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ወርውሮ ለሚገኘው ዓይነት የተመዘገቡትን መጠንዎች መካከለኛ ያሳያል. የተመዘገቡ ዛፎች በወር መካከል ሊለያዩ ይችላሉ</string>
     <string name="growth_counts">%1$d የከፍታ መጠን %2$d ዲያሜትር</string>
     <string name="getting_started">መጀመሪያ</string>
+    <string name="road_costs">የመስመር ርቀቶችን በመጠቀም የቆም ትእዛዝን ማሻሻል</string>
+    <string name="road_costs_permission">መነሻ እና መቆሚያዎች ለ 24 ርቀት መቁጠሪያዎች የተስተካከለውን አገልግሎት መላክ?</string>
+    <string name="road_costs_progress">መተላለፊያውን በመጠቀም መተላለፊያዎችን በመነጻጸር ላይ...</string>
 </resources>

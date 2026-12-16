@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ແຕ່ລະເດືອນ​ແມ່ນ​ສະເລ່ຍ​ການ​ວັດແທກ​ທີ່​ບັນທຶກ​ໄວ້​ສຳລັບ​ຊະນິດ​ນີ້. ຕົ້ນໄມ້​ທີ່​ໄດ້​ວັດແທກ​ສາມາດ​ແຕກຕ່າງ​ກັນ​ລະຫວ່າງ​ເດືອນ​ໄດ້.</string>
     <string name="growth_counts">%1$d ການວັດແທກຄວາມສູງ · %2$d ເສັ້ນຜ່າສູນກາງ</string>
     <string name="getting_started">ເລີ່ມ</string>
+    <string name="road_costs">ປັບປຸງ​ລຳດັບ​ການ​ຢຸດ​ໂດຍ​ໃຊ້​ໄລຍະ​ທາງ​ທາງ</string>
+    <string name="road_costs_permission">ສົ່ງ​ຈຸດ​ເລີ່ມຕົ້ນ ແລະ ຈຸດຢຸດ​ໄປ​ຍັງ​ບໍລິການ​ທີ່​ໄດ້​ຕັ້ງຄ່າ​ໄວ້ ເພື່ອ​ການ​ຄິດໄລ່​ເສັ້ນທາງ​ເຖິງ 24 ຈຸດ?</string>
+    <string name="road_costs_progress">ກຳລັງປຽບທຽບ​ເສັ້ນທາງ​ໂດຍ​ໃຊ້​ເຄື່ອງຈັກ​ວາງ​ເສັ້ນທາງ...</string>
 </resources>

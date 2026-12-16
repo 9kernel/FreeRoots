@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Ҳар ойда бу тур учун ёзилган ўлчовлар ўртачаси. Ўлчов дарахтлари ойлар орасида фарқ қилиши мумкин.</string>
     <string name="growth_counts">%1$d баландлик ўлчовлари · %2$d диаметри ўлчашлар</string>
     <string name="getting_started">Бошлаш</string>
+    <string name="road_costs">Йўл масофаларини қўллаб тўхтатиш тартибини яхшилаш</string>
+    <string name="road_costs_permission">24 тагача йўл ҳисоблаш учун танланган хизматга келиб чиқиш ва тўхташни юбориш керакми?</string>
+    <string name="road_costs_progress">Йўллашиш мотори ёрдамида йўллар солиштирилмоқда…</string>
 </resources>

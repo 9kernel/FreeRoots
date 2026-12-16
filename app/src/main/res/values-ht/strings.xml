@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">chak mwa se mwayèn nan mezire ki te reyalize pou sa a espès. arbr yo mezire ka diferan ant mwa yo.</string>
     <string name="growth_counts">%1$d Mezire wotè · %2$d Diamètre</string>
     <string name="getting_started">Kòmanse</string>
+    <string name="road_costs">Pi bonè</string>
+    <string name="road_costs_permission">Envoye orijin ak depa nan sèvis konfigirasyon pou jiska 24 calculs wout?</string>
+    <string name="road_costs_progress">Konparezon wout ki itilize motè routage...</string>
 </resources>

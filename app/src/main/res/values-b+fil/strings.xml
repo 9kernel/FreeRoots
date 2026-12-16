@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Ang bawat buwan averages ang naitala pagsukat para sa species na ito. Ang mga puno sinusukat ay maaaring mag-iba sa pagitan ng buwan.</string>
     <string name="growth_counts">%1$d taas pagsukat · %2$d sukat ng diameter</string>
     <string name="getting_started">Pagsisimula</string>
+    <string name="road_costs">Pagbutihin ang stop order gamit ang mga distansya ng kalsada</string>
+    <string name="road_costs_permission">Ipadala ang pinagmulan at huminto sa mga naka-configure na serbisyo para sa hanggang sa 24 ruta kalkulasyon?</string>
+    <string name="road_costs_progress">Paghahambing ruta gamit ang routing engine…</string>
 </resources>

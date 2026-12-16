@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Ka whakawaengatia ia marama e ngā inenga e whakarārangitia ana mō tēnei momo. Ka rerekē pea ngā rākau i inetia i waenganui i ngā marama.</string>
     <string name="growth_counts">%1$d · ngā inenga tiketike %2$d ngā inenga rārangi</string>
     <string name="getting_started">Ka tīmata</string>
+    <string name="road_costs">Whakarei ake te raupapa whakatūnga mā te whakamahi i ngā tawhiti huarahi</string>
+    <string name="road_costs_permission">Ka tukuna te take me ngā tūnga ki te ratonga whakaritea ki ngā tātai huarahi e 24?</string>
+    <string name="road_costs_progress">E whakataurite ana i ngā ara mā te whakamahi i te mīhini whakaterenga...</string>
 </resources>

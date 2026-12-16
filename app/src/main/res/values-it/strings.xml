@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Ogni mese fa la media delle misure registrate per questa specie, gli alberi misurati possono variare da mese a mese.</string>
     <string name="growth_counts">%1$d Misure di altezza · %2$d Misure di diametro</string>
     <string name="getting_started">Come iniziare</string>
+    <string name="road_costs">Migliorare l\'ordine di arresto utilizzando le distanze stradali</string>
+    <string name="road_costs_permission">Inviare l\'origine e le fermate al servizio configurato per un massimo di 24 calcoli di percorso?</string>
+    <string name="road_costs_progress">Confronto dei percorsi utilizzando il motore di routing…</string>
 </resources>

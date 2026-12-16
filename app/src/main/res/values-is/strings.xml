@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Hver mánuður er meðaltal mælinga fyrir þessa tegund og geta trén verið mismunandi milli mánaða.</string>
     <string name="growth_counts">%1$d Hæð mælingar · %2$d Mælingar á þvermáli</string>
     <string name="getting_started">Byrjað</string>
+    <string name="road_costs">Bæta stöðva röð með því að nota vegalengdir</string>
+    <string name="road_costs_permission">Senda uppruna og hættir við stillta þjónustu fyrir allt að 24 leið útreikninga?</string>
+    <string name="road_costs_progress">Ber saman leiðir með því að nota leiðbeiningarvélina...</string>
 </resources>

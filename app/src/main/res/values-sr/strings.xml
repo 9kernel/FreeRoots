@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Сваки месец је просечан измерених мерења за ову врсту. Измерена стабла могу се разликовати између месеци.</string>
     <string name="growth_counts">%1$d Мерење висине · %2$d пречник</string>
     <string name="getting_started">Почетак</string>
+    <string name="road_costs">Побољашајте редослед заустављања користећи удаљености путева</string>
+    <string name="road_costs_permission">Да ли да пошаљем порекло и станице подешаваном сервису за до 24 прорачуна руте?</string>
+    <string name="road_costs_progress">Упоређујем руте користећи машину за рутирање…</string>
 </resources>

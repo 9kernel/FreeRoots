@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">প্রতি মাসে এই প্রজাতির জন্য রেকর্ডকৃত পরিমাপের গড় মান দেখানো হয়। মাসে মাপে নেওয়া গাছগুলো ভিন্ন হতে পারে।</string>
     <string name="growth_counts">%1$d উচ্চতা পরিমাপ · %2$d ব্যাস পরিমাপ</string>
     <string name="getting_started">শুরু করা হচ্ছে</string>
+    <string name="road_costs">রাস্তার দূরত্ব ব্যবহার করে থামানোর ক্রম উন্নত করুন</string>
+    <string name="road_costs_permission">২৪ টি পথ গণনার জন্য কনফিগার করা সার্ভিসে উত্‍স এবং থামা প্রেরণ করা হবে কি?</string>
+    <string name="road_costs_progress">রাউটিং ইঞ্জিন ব্যবহার করে রাউট তুলনা করা হচ্ছে...</string>
 </resources>

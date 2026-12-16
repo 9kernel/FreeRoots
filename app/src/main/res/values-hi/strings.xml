@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">प्रत्येक माह इस प्रजाति के लिए रिकॉर्ड किए गए मापों का औसत है. मापे गए पेड़ महीनों के बीच भिन्न हो सकते हैं.</string>
     <string name="growth_counts">%1$d ऊंचाई माप · %2$d व्यास माप</string>
     <string name="getting_started">प्रारंभ हो रहा है</string>
+    <string name="road_costs">सड़क दूरियों का उपयोग करके रोकने का अनुक्रम सुधारें</string>
+    <string name="road_costs_permission">24 मार्ग गणनाओं के लिए कॉन्फ़िगर किए गए सेवा में उत्पत्ति तथा ठहराव भेजें?</string>
+    <string name="road_costs_progress">रूटिंग इंजिन के उपयोग से मार्गों की तुलना कर रहा है...</string>
 </resources>

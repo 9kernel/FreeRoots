@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Elke maand wordt het gemiddelde van de gemeten bomen voor deze soort berekend.</string>
     <string name="growth_counts">%1$d Hoogtemetingen · %2$d Diametermetingen van de leidingen</string>
     <string name="getting_started">Aan de slag</string>
+    <string name="road_costs">Verbeter de stopvolgorde met behulp van wegafstanden</string>
+    <string name="road_costs_permission">De herkomst en de haltes naar de geconfigureerde service sturen voor maximaal 24 routeberekeningen?</string>
+    <string name="road_costs_progress">Routes vergelijken met de routing engine…</string>
 </resources>

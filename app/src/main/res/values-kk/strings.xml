@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Әрбір ай үшін осы түрдің өлшеулерінің орташасы есептеледі. Өлшенген ағаштар ай сайын өзгеруі мүмкін.</string>
     <string name="growth_counts">%1$d биіктік өлшемдері · %2$d диаметр өлшемдері</string>
     <string name="getting_started">Бастау</string>
+    <string name="road_costs">Жол аралығын пайдаланып, аялдамалардың ретін жақсарту</string>
+    <string name="road_costs_permission">Бастау және аялдамаларды 24 жолды есептеу үшін бапталған қызметке жіберілсін бе?</string>
+    <string name="road_costs_progress">Маршруттау тетігі арқылы маршруттарды салыстыру...</string>
 </resources>

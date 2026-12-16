@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Każdy miesiąc uśrednia pomiary dla tego gatunku. Drzewa mierzone mogą się różnić między miesiącami.</string>
     <string name="growth_counts">%1$d Pomiary wysokości · %2$d Pomiary średnicy płaszczyznowej</string>
     <string name="getting_started">Jak zacząć</string>
+    <string name="road_costs">Poprawa kolejności zatrzymania przy użyciu odległości drogowych</string>
+    <string name="road_costs_permission">Wysyłanie początku i przystanków do skonfigurowanej usługi do 24 obliczeń trasy?</string>
+    <string name="road_costs_progress">Porównanie tras przy użyciu silnika routingu…</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Κάθε μήνας υπολογίζει τον μέσο όρο των μετρήσεων που έχουν καταγραφεί για το συγκεκριμένο είδος.</string>
     <string name="growth_counts">%1$d μετρήσεις ύψους · %2$d Μετρήσεις διαμέτρου αγωγών</string>
     <string name="getting_started">Ξεκινώντας από τώρα</string>
+    <string name="road_costs">Βελτίωση της σειράς στάσεων με χρήση οδικών αποστάσεων</string>
+    <string name="road_costs_permission">Αποστολή της προέλευσης και των στάσεων στη διαμορφωμένη υπηρεσία για έως και 24 υπολογισμούς διαδρομής;</string>
+    <string name="road_costs_progress">Σύγκριση διαδρομών χρησιμοποιώντας τη μηχανή δρομολόγησης…</string>
 </resources>

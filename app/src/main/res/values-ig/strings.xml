@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Oge ọbụla na-emezigharị ihenhọrọ ndị ahụ echekwara maka ụdị a. Ụdị osisi ndị a na-emezigharị nwere ike ịdị iche n\'etiti ọnwa.</string>
     <string name="growth_counts">%1$d ·Nkebi nke elu %2$d Diamita</string>
     <string name="getting_started">N\'amalite</string>
+    <string name="road_costs">Melite usoroiheomume nkwụsị site n\'iji n\'ebe okporo ụzọ dị nso</string>
+    <string name="road_costs_permission">Ziga mmalite na nkwụsị na ọrụ ahaziela maka ihe karịrị 24 ụzọ ntụgharị?</string>
+    <string name="road_costs_progress">Na-enyocha ụzọ ụzọ site na iji ụzọ ụzọ engine...</string>
 </resources>

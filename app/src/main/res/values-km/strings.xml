@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">រាល់​ខែ​មាន​មធ្យម​ការ​វាស់​ដែល​បាន​ថត​សម្រាប់​ប្រភេទ​នេះ &amp; # 160; ។ ដើម​ដែល​បាន​វាស់​អាច​ខុស​គ្នា​រវាង​ខែ &amp; # 160; ។</string>
     <string name="growth_counts">%1$d ការវាស់វែងកម្ពស់ · %2$d ការ​វាស់​អង្កត់ផ្ចិត</string>
     <string name="getting_started">ចាប់ផ្ដើម</string>
+    <string name="road_costs">បង្កើន​លំដាប់​បញ្ឈប់​ដោយ​ប្រើ​ចម្ងាយ​ផ្លូវ</string>
+    <string name="road_costs_permission">ផ្ញើ​ប្រភព និង​ការ​បញ្ឈប់​ទៅ​សេវា​ដែល​បាន​កំណត់​រចនា​សម្ព័ន្ធ​សម្រាប់​ការ​គណនា​ផ្លូវ​រហូតដល់ ២៤ &amp; # 160;?</string>
+    <string name="road_costs_progress">កំពុង​ប្រៀបធៀប​ផ្លូវ​ដោយ​ប្រើ​ម៉ាស៊ីន​កំណត់​ផ្លូវ...</string>
 </resources>

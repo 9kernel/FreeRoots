@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Секој месец ги пресметува просечниот број на мерењата за овој вид. Измерените дрвја може да се разликуваат помеѓу месеците.</string>
     <string name="growth_counts">%1$d висина %2$d дијаметар</string>
     <string name="getting_started">Започнување</string>
+    <string name="road_costs">Подобрете го редоследот на застојот користејќи патни растојанија</string>
+    <string name="road_costs_permission">Дали да се испрати потеклото и застојот на конфигурираната услуга за до 24 пресметки на рутата?</string>
+    <string name="road_costs_progress">Споредувам рути со користење на машината за насочување...</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ويحسب متوسط كل شهر من القياسات المسجلة لهذا النوع، ويمكن أن تختلف الأشجار المقيسة من شهر إلى آخر.</string>
     <string name="growth_counts">%1$d :: قياسات الطول %2$d قياسات القطر</string>
     <string name="getting_started">البدء</string>
+    <string name="road_costs">تحسين ترتيب التوقف باستخدام المسافات على الطرق</string>
+    <string name="road_costs_permission">هل ترسل المنشأ والمواقف إلى الخدمة المشكّلة لحسابات الطريق التي تصل إلى 24؟</string>
+    <string name="road_costs_progress">مقارنة المسارات باستخدام محرك تحديد المسارات...</string>
 </resources>

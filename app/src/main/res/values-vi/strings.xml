@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Mỗi tháng tính trung bình các đo đạc ghi lại cho loài này. Các cây đo đạc có thể khác nhau giữa các tháng.</string>
     <string name="growth_counts">%1$d Đo chiều cao %2$d Đường kính đo</string>
     <string name="getting_started">Bắt đầu</string>
+    <string name="road_costs">Tăng tốc độ dừng bằng cách sử dụng khoảng cách đường</string>
+    <string name="road_costs_permission">Gửi điểm khởi đầu và điểm dừng đến dịch vụ cấu hình cho đến 24 tính toán tuyến đường?</string>
+    <string name="road_costs_progress">Đang so sánh đường dẫn dùng bộ định tuyến...</string>
 </resources>

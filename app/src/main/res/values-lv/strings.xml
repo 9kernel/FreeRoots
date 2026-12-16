@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Katrā mēnesī tiek aprēķināta šīs sugas reģistrēto mērījumu vidējā vērtība.</string>
     <string name="growth_counts">%1$d Augstuma mērījumi · %2$d Diametra mērījumi</string>
     <string name="getting_started">Darba sākšana</string>
+    <string name="road_costs">Uzlabojiet apstāšanās secību, izmantojot ceļa attālumus</string>
+    <string name="road_costs_permission">Vai vēlaties nosūtīt sākuma un pieturu datus konfigurētajam pakalpojumam līdz pat 24 maršruta aprēķiniem?</string>
+    <string name="road_costs_progress">Salīdzina maršrutus, izmantojot maršrutēšanas dzinēju...</string>
 </resources>

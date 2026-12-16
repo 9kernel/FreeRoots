@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Յուրաքանչյուր ամիս հաշվարկվում է այս տեսակի համար գրանցված չափումների միջինը։ Մոտավորապես հաշվարկված ծառերը կարող են տարբերվել ամիսների ընթացքում։</string>
     <string name="growth_counts">%1$d բարձրության չափումներ · %2$d Չափման ձև</string>
     <string name="getting_started">Առաջարկում</string>
+    <string name="road_costs">Լրացուցիչ կանգառների կարգը ճանապարհային հեռավորությունների օգտագործմամբ</string>
+    <string name="road_costs_permission">Առաջարկո՞ւմ եք ուղարկել սկիզբը և կանգառները 24-ից ավելի ուղիների հաշվարկների համար</string>
+    <string name="road_costs_progress">Համեմատում ուղիները՝ օգտագործելով ուղեցույցի սարքը…</string>
 </resources>

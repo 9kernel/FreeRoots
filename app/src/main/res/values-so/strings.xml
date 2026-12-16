@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Bilood kasta wuxuu dhexdhexaadiyaa miisaanka la diiwaangeliyey ee noocyadan. Geedaha la miisaamiyey waxay kala duwanaan karaan bilood dhexdooda.</string>
     <string name="growth_counts">%1$d dhererka tirakoobyada · %2$d Miisaanka dhererka</string>
     <string name="getting_started">Bilow</string>
+    <string name="road_costs">Kor u qaadista amarka joojinta iyadoo la adeegsanayo masaafada waddooyinka</string>
+    <string name="road_costs_permission">Soo dir asalka iyo joojinta adeegga loo qaabeeyey ilaa iyo 24 xisaabaadka jidka?</string>
+    <string name="road_costs_progress">La barbardhigo jidka isticmaalaya mashiinka gudbinta…</string>
 </resources>

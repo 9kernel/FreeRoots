@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Elke maand gee \'n gemiddelde van die opgetekende metings vir hierdie spesie. Die gemete bome kan tussen maande verskil.</string>
     <string name="growth_counts">%1$d hoogtemetings · %2$d Diameter</string>
     <string name="getting_started">Begin</string>
+    <string name="road_costs">Verbeter stop volgorde met behulp van pad afstande</string>
+    <string name="road_costs_permission">Stuur die oorsprong en stops na die gekonfigureerde diens vir tot 24 roete berekenings?</string>
+    <string name="road_costs_progress">Vergelyking van roete gebruik die roete-enjin…</string>
 </resources>

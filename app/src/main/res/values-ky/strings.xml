@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Ар бир ай үчүн бул түр үчүн катталган өлчөөлөр орточо эсептелет. Өлчөнгөн дарак айлардын ортосунда айырмаланып турушу мүмкүн.</string>
     <string name="growth_counts">%1$d бийиктик өлчөмү · %2$d диаметри</string>
     <string name="getting_started">Баштоо</string>
+    <string name="road_costs">Жол аралыктарын колдонуу менен токтоо тартибин жакшыртуу</string>
+    <string name="road_costs_permission">24 маршруттун эсептөөлөрү үчүн конфигурацияланган кызматка башталышы жана токтоочу жайларын жөнөтүү керекпи?</string>
+    <string name="road_costs_progress">Маршрутташтыруу тутуму аркылуу маршруттарды салыштыруу...</string>
 </resources>

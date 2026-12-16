@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Iga kuu keskmine on selle liigi registreeritud mõõtmiste keskmine, kuid mõõdetud puud võivad kuude lõikes erineda.</string>
     <string name="growth_counts">%1$d Kõrguse mõõtmised · %2$d Diameetrite mõõtmised</string>
     <string name="getting_started">Alustamine</string>
+    <string name="road_costs">Parandage peatumisjärjekorda tee kauguste abil</string>
+    <string name="road_costs_permission">Saada lähtepunkt ja peatused konfigureeritud teenusele kuni 24 marsruudi arvutamiseks?</string>
+    <string name="road_costs_progress">Marsruutide võrdlemine marsruutimismootori abil…</string>
 </resources>

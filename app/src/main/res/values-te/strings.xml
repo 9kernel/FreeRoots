@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ప్రతి నెల ఈ జాతి కొరకు రికార్డుచేసిన కొలతలను సగటుగా చేస్తుంది. కొలత వేసిన వృక్షాలు నెలల మధ్యలో వేరుగా ఉండవచ్చు.</string>
     <string name="growth_counts">%1$d ఎత్తు లెక్కింపు %2$d పరిమాణము</string>
     <string name="getting_started">మొదలుపెట్టు</string>
+    <string name="road_costs">రోడ్డు దూరాలను ఉపయోగించి ఆపడానికి క్రమాన్ని మెరుగుపరచండి</string>
+    <string name="road_costs_permission">24 వరకు మార్గ గణనల కొరకు ఆకృతీకరించబడిన సేవకు ఆరంభము మరియు ఆపదలను పంపవలెనా?</string>
+    <string name="road_costs_progress">రూటింగ్ ఇంజన్ వుపయోగించి మార్గాలను పోల్చుచున్నది...</string>
 </resources>

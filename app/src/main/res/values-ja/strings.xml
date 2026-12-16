@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">各月はこの種の記録された測定値の平均値です。測定された木は月ごとに異なる可能性があります。</string>
     <string name="growth_counts">%1$d 身長測定 %2$d 直径の測定</string>
     <string name="getting_started">始める</string>
+    <string name="road_costs">道路距離を用いた停止順序の改善</string>
+    <string name="road_costs_permission">設定したサービスに起点と停止点を送信しますか？最多24回のルート計算を行います。</string>
+    <string name="road_costs_progress">ルーティングエンジンを使ってルートを比較中...</string>
 </resources>

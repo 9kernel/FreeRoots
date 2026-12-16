@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Cada mes promedia las mediciones registradas para esta especie, los árboles medidos pueden diferir entre meses.</string>
     <string name="growth_counts">%1$d Mediciones de altura · %2$d Mediciones de diámetro</string>
     <string name="getting_started">Cómo empezar</string>
+    <string name="road_costs">Mejora el orden de parada utilizando distancias de carretera</string>
+    <string name="road_costs_permission">¿Enviar el origen y las paradas al servicio configurado para un máximo de 24 cálculos de ruta?</string>
+    <string name="road_costs_progress">Comparación de rutas utilizando el motor de enrutamiento…</string>
 </resources>

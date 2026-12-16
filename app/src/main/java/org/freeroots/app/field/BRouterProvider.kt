@@ -103,6 +103,10 @@ internal fun decodeRoute(text: String): List<Point> {
         val feature = item.jsonObject
         val geometry = feature.getValue("geometry").jsonObject
         if (geometry["type"]?.jsonPrimitive?.content != "LineString") emptyList()
-        else geometry.getValue("coordinates").jsonArray.map { it.jsonArray.let { c -> Point(c[1].jsonPrimitive.double, c[0].jsonPrimitive.double) } }
+        else geometry.getValue("coordinates").jsonArray.map {
+            val coordinate = it.jsonArray
+            require(coordinate.size >= 2)
+            Point(coordinate[1].jsonPrimitive.double, coordinate[0].jsonPrimitive.double)
+        }
     }.also { require(it.size in 2..80_000) }
 }

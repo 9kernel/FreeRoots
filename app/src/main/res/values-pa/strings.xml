@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ਹਰ ਮਹੀਨੇ ਇਸ ਕਿਸਮ ਲਈ ਰਿਕਾਰਡ ਕੀਤੇ ਮਾਪ ਦਾ ਔਸਤ ਹੈ । ਮਾਪਿਆ ਦਰੱਖਤ ਮਹੀਨਿਆਂ ਵਿੱਚ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ ।</string>
     <string name="growth_counts">%1$d ਉਚਾਈ ਮਾਪਣ %2$d ਡਾਇਮੰਡ ਮਾਪ</string>
     <string name="getting_started">ਸ਼ੁਰੂਆਤ</string>
+    <string name="road_costs">ਸੜਕ ਦੂਰੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਰੋਕਣ ਦਾ ਕ੍ਰਮ ਸੁਧਾਰੋ</string>
+    <string name="road_costs_permission">ਕੀ 24 ਮਾਰਗ ਗਣਨਾ ਲਈ ਸੰਰਚਿਤ ਸਰਵਿਸ ਨੂੰ ਸਰੋਤ ਅਤੇ ਸਟਾਪ ਭੇਜਣੇ ਹਨ?</string>
+    <string name="road_costs_progress">ਰੂਟਿੰਗ ਇੰਜਣ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਰੂਟਾਂ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Vsak mesec je povprečje zabeleženih meritev za to vrsto, izmerjena drevesa pa se lahko med meseci razlikujejo.</string>
     <string name="growth_counts">%1$d Meritve višine · %2$d Meritve premera</string>
     <string name="getting_started">Kako začeti</string>
+    <string name="road_costs">Izboljšajte vrstni red postankov z uporabo cestnih razdalj</string>
+    <string name="road_costs_permission">Pošljite začetek in postanki na konfigurirano storitev za do 24 izračunov poti?</string>
+    <string name="road_costs_progress">Primerjava poti z uporabo mehanizma za usmerjanje…</string>
 </resources>

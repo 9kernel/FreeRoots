@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Unyaka ngamunye ubeka umphakathi wokulinganisa okurekhodiwe kule zinhlobo. Imihlahla elinganiswe ingahluka phakathi kwezinyanga.</string>
     <string name="growth_counts">%1$d ukuphakama kokuhlolwa · %2$d ubukhulu be-diameter</string>
     <string name="getting_started">Ukuqagela</string>
+    <string name="road_costs">Ukulungisa isimiso sokuyeka usebenzisa ubude bendlela</string>
+    <string name="road_costs_permission">Thumela isizinda kanye nezimo ezihamba phambili kunkonzo emiselwe kahle ukulinganisa indlela engu-24?</string>
+    <string name="road_costs_progress">Ukuqhathaniswa kwendlela usebenzisa injini yokuqondisa…</string>
 </resources>

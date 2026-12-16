@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Çdo muaj mesatarisht mat matjet e regjistruara për këtë specie. Pemët e matur mund të ndryshojnë mes muajve.</string>
     <string name="growth_counts">%1$d Matjet e lartësisë · %2$d matje diametri</string>
     <string name="getting_started">Duke filluar</string>
+    <string name="road_costs">Përmirëso rendin e ndalesës duke përdorur distancat e rrugës</string>
+    <string name="road_costs_permission">Dërgo origjinën dhe ndalesa tek shërbimi i konfiguruar për deri në 24 llogaritje rute?</string>
+    <string name="road_costs_progress">Duke krahasuar rrugët duke përdorur motorin e rrugës...</string>
 </resources>

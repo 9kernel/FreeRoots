@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Kiekvienas mėnuo vidutiniškai matuojamas pagal šios rūšies išmatuotus duomenis, todėl išmatuoti medžiai gali skirtis.</string>
     <string name="growth_counts">%1$d aukščio matavimai · %2$d skersmens matavimai</string>
     <string name="getting_started">Pradedant darbą</string>
+    <string name="road_costs">Pagerinkite sustojimo tvarką naudodami kelio atstumus</string>
+    <string name="road_costs_permission">Siųsti pradžios ir sustojimo vietas sukonfigūruotam paslaugų teikėjui iki 24 maršruto apskaičiavimų?</string>
+    <string name="road_costs_progress">Lyginami maršrutai naudojant maršruto parinkimo variklį…</string>
 </resources>

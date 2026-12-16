@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Setiap bulan merata-ratakan pengukuran yang direkodkan untuk spesies ini. Pokok yang diukur boleh berbeza antara bulan.</string>
     <string name="growth_counts">%1$d pengukuran ketinggian · %2$d diameter measurements</string>
     <string name="getting_started">Memulakan</string>
+    <string name="road_costs">Meningkatkan arahan henti menggunakan jarak jalan</string>
+    <string name="road_costs_permission">Hantar asal dan henti ke perkhidmatan yang dikonfigur untuk sehingga 24 pengiraan laluan?</string>
+    <string name="road_costs_progress">Mengbandingkan laluan menggunakan enjin laluan...</string>
 </resources>

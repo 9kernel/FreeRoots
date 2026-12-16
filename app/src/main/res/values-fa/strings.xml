@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">هر ماه میانگین اندازه‌گیری‌های ثبت شده برای این گونه را نشان می‌دهد. درختان اندازه‌گیری شده ممکن است بین ماهها متفاوت باشند.</string>
     <string name="growth_counts">%1$d اندازه‌گیری‌های ارتفاع %2$d اندازه‌گیری‌های قطر</string>
     <string name="getting_started">شروع</string>
+    <string name="road_costs">با استفاده از فاصله جاده ها، ترتیب توقف را بهبود دهید</string>
+    <string name="road_costs_permission">فرستادن منشأ و توقفها به سرویس پیکربندی شده برای محاسبات مسیر تا ۲۴ ؟</string>
+    <string name="road_costs_progress">مقایسه مسیرها با استفاده از موتور مسیریابی...</string>
 </resources>

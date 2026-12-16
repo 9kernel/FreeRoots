@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">A kowace wata ana auna adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin ada</string>
     <string name="growth_counts">%1$d · %2$d diameter measurements</string>
     <string name="getting_started">@ action</string>
+    <string name="road_costs">@ action</string>
+    <string name="road_costs_permission">QDialogButtonBox</string>
+    <string name="road_costs_progress">Ana kwatanta hanyoyi ta amfani da injin hanyoyi...</string>
 </resources>

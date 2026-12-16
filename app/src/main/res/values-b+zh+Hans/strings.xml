@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">每个月的平均值是该物种的记录测量值。 测量的树木在不同月份可能有所不同。</string>
     <string name="growth_counts">%1$d 高度测量 · %2$d 直径测量</string>
     <string name="getting_started">开始使用</string>
+    <string name="road_costs">使用道路距离改善停车顺序</string>
+    <string name="road_costs_permission">将起点和停靠站发送到配置的服务,以进行多达 24 个路线计算?</string>
+    <string name="road_costs_progress">使用路由引擎比较路由 . . .</string>
 </resources>

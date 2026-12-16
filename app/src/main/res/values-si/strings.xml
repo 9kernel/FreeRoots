@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">සෑම මාසයකම මෙම විශේෂය සඳහා වාර්තා මිනුම් සාමාන්ය. මැන ගස් මාස අතර වෙනස් විය හැක.</string>
     <string name="growth_counts">%1$d උස මිනුම් · %2$d විෂ්කම්භය මිනුම්</string>
     <string name="getting_started">ආරම්භ කිරීම</string>
+    <string name="road_costs">මාර්ග දුර භාවිතා නවත්වන්න නියෝගය වැඩි දියුණු</string>
+    <string name="road_costs_permission">24 මාර්ග ගණනය කිරීම් දක්වා සකස් කළ සේවාව සඳහා මූලාශ්රය සහ නැවතුම් යැවීම?</string>
+    <string name="road_costs_progress">මාර්ගගත එන්ජිම භාවිතා මාර්ග සංසන්දනය…</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Кожен місяць показує середнє значення записаних вимірювань для цього виду. Виміряні дерева можуть відрізнятися між місяцями.</string>
     <string name="growth_counts">%1$d вимірювання висоти · %2$d вимірювання діаметра</string>
     <string name="getting_started">Почати</string>
+    <string name="road_costs">Покращити порядок зупинок за допомогою відстаней до доріг</string>
+    <string name="road_costs_permission">Надіслати дані про початок і кінець маршруту до налаштованої служби для обчислення до 24 маршрутів?</string>
+    <string name="road_costs_progress">Порівняння маршрутів за допомогою рушія маршрутизації...</string>
 </resources>

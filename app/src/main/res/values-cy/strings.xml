@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Mae pob mis yn cyfrifo\' r cyfartaledd o fesurau a gofnodwyd ar gyfer y rhywogaeth yma. Gall y coed a fesurir amrywio rhwng misoedd.</string>
     <string name="growth_counts">%1$d mesuriadau uchder · %2$d mesuriadau diamedr</string>
     <string name="getting_started">Dechrau</string>
+    <string name="road_costs">Cynyddu trefn aros gan ddefnyddio pellteroedd ffyrdd</string>
+    <string name="road_costs_permission">Anfon y ffynhonnell a\' r stopiau i\' r gwasanaeth ffurfweddedig am hyd at 24 cyfrifiad llwybr?</string>
+    <string name="road_costs_progress">Yn cymharu llwybrau gan ddefnyddio\'r peiriant llwybrau...</string>
 </resources>

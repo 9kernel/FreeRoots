@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Unyaka ngamnye ubeka umndilili wokulinganisa okushicilelweyo kwesi siqhamo. Imithi ekulinganiswa ingahluka phakathi kweenyanga.</string>
     <string name="growth_counts">%1$d Uvavanyo lobude · %2$d i-diameter measurements</string>
     <string name="getting_started">Ukuqalisa</string>
+    <string name="road_costs">Ukuphucula ulawulo lokuyeka usebenzisa umgama wendlela</string>
+    <string name="road_costs_permission">Thumela isiqendu kunye nemivalo kwinkonzo emiselweyo ukuya kuthi ga kwi 24 yobalo lwendlela?</string>
+    <string name="road_costs_progress">Ukuthelekiswa kweendlela usebenzisa i-enjini yolawulo…</string>
 </resources>

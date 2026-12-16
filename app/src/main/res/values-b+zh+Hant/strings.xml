@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">每個月的平均值是該物種的記錄測量值。 測量的樹木在不同月份可能有所不同。</string>
     <string name="growth_counts">%1$d 測量身高 。 %2$d 直徑的測量</string>
     <string name="getting_started">開始吧</string>
+    <string name="road_costs">利用路程來改善停車順序</string>
+    <string name="road_costs_permission">將起點和停止點發送到配置的服務，以便最多計算 24 條路線?</string>
+    <string name="road_costs_progress">使用路由引擎比較路徑 . . .</string>
 </resources>

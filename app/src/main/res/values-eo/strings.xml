@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Ĉiu monato averaĝas la registritajn mezurojn por tiu specio. La mezurita arbo povas diferenci inter monatoj.</string>
     <string name="growth_counts">%1$d alteco mezuroj · %2$d diametro</string>
     <string name="getting_started">Komenco</string>
+    <string name="road_costs">Plibonigi la halt-ordon uzante voj-distancojn</string>
+    <string name="road_costs_permission">Ĉu sendi la originon kaj haltojn al la agordita servo por ĝis 24 itineraj kalkuloj?</string>
+    <string name="road_costs_progress">Komparante itinerojn uzante la itineran motoron...</string>
 </resources>

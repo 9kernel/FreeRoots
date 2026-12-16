@@ -35,3 +35,14 @@ Os hashes estão em `dist/SHA256SUMS`. A versão do aplicativo permanece 0.1.0.
 A primeira execução remota do CI falhou antes dos testes. A resolução dos plugins foi verificada localmente com o repositório do Gradle Plugin Portal, e a criação do AVD foi testada localmente. O CI corrigido ainda depende de um novo envio ao GitHub para execução remota.
 
 Os testes atuais cobrem a abertura dos primeiros passos pela ajuda. O acionamento automático em uma instalação física nova, a precisão de GPS e bússola em campo, TalkBack e a publicação assinada no Google Play continuam pendentes. O aplicativo usa os campos existentes para programação em lote. Grupos persistentes vinculados continuam pendentes.
+
+## Continuidade — rotas viárias e CI
+
+- A ordenação por distância viária pode ser ativada ao escolher o menor percurso e um provedor BRouter. A busca avalia até 24 trajetos e conserva a melhor geometria obtida. O envio de coordenadas ao endpoint HTTPS exige confirmação.
+- `scripts/test.sh --connected` passou no emulador Android 16 de 4 KiB, com 10 testes instrumentados e 12 testes JVM. A rodada Gradle levou 20 s. O algoritmo foi testado com um provedor simulado.
+- `scripts/lint.sh` passou em 6 s após a validação das coordenadas da resposta do provedor. Os 83 catálogos passaram na validação.
+- `scripts/generate-release.sh` e `python3 scripts/verify-artifacts.py` passaram com cache local. Os artefatos são de depuração ou sem assinatura de publicação.
+- A resolução Gradle passou em um diretório de cache de metadados novo em 73 s. Os hashes acrescentados foram comparados com o Maven Central ou Google Maven. A compilação reutilizou as saídas locais.
+- A sequência completa levou 36 s com cache local. O comando do CI com `test lint detekt :app:runtimeDependencyInventory` também passou no cache de metadados novo.
+- A execução remota anterior falhou porque o emulador não encontrou o AVD. O CI agora define um diretório explícito, verifica o arquivo do AVD e encerra a espera se o processo falhar.
+- A qualidade de rotas reais e o desempenho do BRouter e de endpoints HTTPS seguem pendentes de teste com provedores configurados. O CI remoto precisa confirmar esta revisão.

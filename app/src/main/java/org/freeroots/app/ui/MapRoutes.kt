@@ -409,14 +409,24 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
     val endpoint = input(R.string.routing_url, getSharedPreferences("display", MODE_PRIVATE_VALUE).getString("routing_endpoint", ""))
     endpoint.visibility = android.view.View.GONE
     (endpoint.parent.parent as android.view.View).visibility = android.view.View.GONE
-    engine.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+    val strategy = choices(R.string.strategy, listOf(R.string.shortest, R.string.priority, R.string.custom_order).map(::getString))
+    val roadCosts = check(R.string.road_costs)
+    fun updateRoadOptions() {
+        val available = engine.selectedItemPosition != 0 && strategy.selectedItemPosition == 0
+        roadCosts.isEnabled = available
+        if (!available) roadCosts.isChecked = false
+        endpoint.visibility = if (engine.selectedItemPosition == 2) android.view.View.VISIBLE else android.view.View.GONE
+        (endpoint.parent.parent as android.view.View).visibility = endpoint.visibility
+    }
+    val optionListener = object : android.widget.AdapterView.OnItemSelectedListener {
         override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
         override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-            endpoint.visibility = if (position == 2) android.view.View.VISIBLE else android.view.View.GONE
-            (endpoint.parent.parent as android.view.View).visibility = endpoint.visibility
+            updateRoadOptions()
         }
     }
-    val strategy = choices(R.string.strategy, listOf(R.string.shortest, R.string.priority, R.string.custom_order).map(::getString))
+    engine.onItemSelectedListener = optionListener
+    strategy.onItemSelectedListener = optionListener
+    updateRoadOptions()
     val minutes = input(R.string.care_minutes, 5, mode = DECIMAL)
     val capacity = input(R.string.water_capacity, mode = DECIMAL)
     val selected = linkedSetOf<String>().apply { addAll(initial) }
@@ -449,7 +459,7 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
             val trees = selected.mapNotNull { dao.tree(it) }.associateBy(Tree::id)
             val stops = trees.values.mapNotNull { tree -> tree.point()?.let { Stop(tree.id, it) } }
             require(stops.isNotEmpty())
-            val ordered = when (strategy.selectedItemPosition) {
+            val initialOrder = when (strategy.selectedItemPosition) {
                 1 -> stops.sortedBy { stop ->
                     val tree = trees.getValue(stop.id)
                     minOf(tree.maintenance ?: "9999", tree.nextWater ?: "9999")
@@ -457,7 +467,6 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
                 2 -> stops
                 else -> withContext(Dispatchers.Default) { optimizeRoute(point, stops, round.isChecked) }
             }
-            val waypoints = listOf(point) + ordered.map(Stop::point) + if (round.isChecked) listOf(point) else emptyList()
             val provider = when (engine.selectedItemPosition) {
                 1 -> BRouterProvider(applicationContext)
                 2 -> HttpsBRouterProvider(endpoint.value()).also {
@@ -467,7 +476,11 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
                 else -> null
             }
             val travel = TravelMode.entries[mode.selectedItemPosition]
-            val real = if (provider == null) emptyList() else try {
+            val optimized = if (roadCosts.isChecked && provider != null)
+                roadOptimization(point, stops, round.isChecked, provider, travel) else null
+            val ordered = optimized?.stops ?: initialOrder
+            val waypoints = listOf(point) + ordered.map(Stop::point) + if (round.isChecked) listOf(point) else emptyList()
+            val real = if (roadCosts.isChecked) optimized?.shape.orEmpty() else if (provider == null) emptyList() else try {
                 provider.path(waypoints, travel)
             } catch (error: kotlinx.coroutines.TimeoutCancellationException) {
                 emptyList()
@@ -504,7 +517,9 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
     }
     binding.primaryActions.visibility = android.view.View.VISIBLE
     button(R.string.plan_route, binding.primaryActions, primary = true) {
-        if (engine.selectedItemPosition == 2) confirm(R.string.routing_permission, R.string.plan_route, ::plan) else plan()
+        if (engine.selectedItemPosition == 2)
+            confirm(if (roadCosts.isChecked) R.string.road_costs_permission else R.string.routing_permission, R.string.plan_route, ::plan)
+        else plan()
     }
 }
 

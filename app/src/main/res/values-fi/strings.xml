@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Jokainen kuukausi on keskiarvo tämän lajin mittauksista, ja mitatut puut voivat vaihdella kuukausien välillä.</string>
     <string name="growth_counts">%1$d Korkeusmittaukset · %2$d Halkaisijamittaukset</string>
     <string name="getting_started">Aloittaminen</string>
+    <string name="road_costs">Paranna pysähdysjärjestystä käyttämällä tieetäisyyksiä</string>
+    <string name="road_costs_permission">Lähetä lähtöpaikka ja pysäkit määritettyyn palveluun jopa 24 reittilaskennan ajaksi.</string>
+    <string name="road_costs_progress">Reitin vertailu reititysmoottorin avulla…</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">တစ်ခုချင်းစီကိုလအတွက်ဤမျိုးစိတ်များအတွက်မှတ်တမ်းတင်တိုင်းတာမှုပျမ်းမျှ. တိုင်းတာအပင်များလအကြားကွဲပြားခြားနားနိုင်ပါတယ်.</string>
     <string name="growth_counts">%1$d အမြင့်တိုင်းတာခြင်း · %2$d အချင်းတိုင်းတာ</string>
     <string name="getting_started">စတင်ခြင်း</string>
+    <string name="road_costs">လမ်းအကွာအဝေးကိုအသုံးပြုပြီးရပ်တန့်အမိန့်ကိုတိုးတက်ကောင်းမွန်</string>
+    <string name="road_costs_permission">24 လမ်းကြောင်းတွက်ချက်မှုအထိ configurated ဝန်ဆောင်မှုမှမူလနှင့်ရပ်တန့်ပို့?</string>
+    <string name="road_costs_progress">ခရီးစဉ်အင်ဂျင်ကိုအသုံးပြုခြင်းလမ်းကြောင်းများကိုနှိုင်းယှဉ်...</string>
 </resources>

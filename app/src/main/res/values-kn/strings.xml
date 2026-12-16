@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ಪ್ರತಿ ತಿಂಗಳು ಈ ಜಾತಿಯ ದಾಖಲಾದ ಅಳತೆಗಳನ್ನು ಸರಾಸರಿಗೊಳಿಸುತ್ತದೆ. ಅಳತೆ ಮಾಡಲಾದ ಮರಗಳು ತಿಂಗಳುಗಳ ನಡುವೆ ಭಿನ್ನವಾಗಿರಬಹುದು.</string>
     <string name="growth_counts">%1$d ಎತ್ತರ ಅಳತೆಗಳು · %2$d ಅಕ್ಷಾಂಶಗಳು:</string>
     <string name="getting_started">ಆರಂಭಿಸುತ್ತಿದೆ</string>
+    <string name="road_costs">ರಸ್ತೆ ದೂರಗಳನ್ನು ಬಳಸಿ ನಿಲುಗಡೆ ಕ್ರಮವನ್ನು ಸುಧಾರಿಸಿ</string>
+    <string name="road_costs_permission">24 ಮಾರ್ಗಗಳವರೆಗೆ ಗಣನೆಗೆ ಬಳಸಲು ಸಂರಚಿಸಿದ ಸೇವೆಗೆ ಮೂಲ ಮತ್ತು ನಿಲುಗಡೆಗಳನ್ನು ಕಳುಹಿಸಬೇಕು?</string>
+    <string name="road_costs_progress">ಮಾರ್ಗಸೂಚಿಯ ಎಂಜಿನ್ ಬಳಸಿ ಮಾರ್ಗಗಳನ್ನು ಹೋಲಿಸಲಾಗುತ್ತಿದೆ...</string>
 </resources>

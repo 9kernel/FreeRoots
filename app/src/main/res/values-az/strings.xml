@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Hər ay bu növ üçün qeyd edilmiş ölçülərin ortalamasını göstərir. Ölçülən ağaclar aylar arasında fərqli ola bilər.</string>
     <string name="growth_counts">%1$d hündürlük ölçüləri %2$d diametr ölçüləri</string>
     <string name="getting_started">Başla</string>
+    <string name="road_costs">Yol məsafələri istifadə edərək dayanma əmrini yaxşılaşdır</string>
+    <string name="road_costs_permission">24-ə qədər marşrut hesablamaları üçün başlanğıc və dayanacaqları qurulmuş xidmətə göndərmək istəyirsən?</string>
+    <string name="road_costs_progress">Yol göstərmə motoru istifadə edilərək yollar müqayisə edilir...</string>
 </resources>

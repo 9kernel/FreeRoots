@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ہر ميں اس قسم کے ليے رکا ڑ کيے گئے ميں نے کا اوسط ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں مي</string>
     <string name="growth_counts">%1$d بلندي %2$d قطر</string>
     <string name="getting_started">شروع</string>
+    <string name="road_costs">سڑک فاصلے کے استعمال سے بند کر نے کے ترتيب کو بہتر کريں</string>
+    <string name="road_costs_permission">24 راستہ حسابات تک کی ترتیب دی گئی سروس کو اصل اور ٹھکانے بھیجیں؟</string>
+    <string name="road_costs_progress">روٹینگ انجن استعمال کر کے روٹس کا موازنہ کیا جارہا ہے...</string>
 </resources>

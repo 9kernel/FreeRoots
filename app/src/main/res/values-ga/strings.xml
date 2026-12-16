@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Déantar meán de na tomhais a thaifeadtar don speiceas seo gach mí. Is féidir leis na crainn a thomhaistear a bheith éagsúil ó mhí go mí.</string>
     <string name="growth_counts">%1$d tomhais airde · %2$d tomhais trastomhas</string>
     <string name="getting_started">Ag tosú</string>
+    <string name="road_costs">Feabhas a chur ar ordú stad ag baint úsáide as achair bóthair</string>
+    <string name="road_costs_permission">Seol an tionscnamh agus stadanna leis an tseirbhís chumraithe le haghaidh suas le 24 ríomhaireachtaí bealach?</string>
+    <string name="road_costs_progress">Ag comparáid bealaí ag baint úsáide as an inneall ródaithe...</string>
 </resources>

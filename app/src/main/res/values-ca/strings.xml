@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Cada mes fa la mitjana de les mesures registrades per a aquesta espècie. Els arbres mesurats poden diferir entre mesos.</string>
     <string name="growth_counts">%1$d mesures d\' alçada · %2$d mesuraments de diàmetre</string>
     <string name="getting_started">Com començar</string>
+    <string name="road_costs">Millora l\' ordre de parada usant les distàncies de carretera</string>
+    <string name="road_costs_permission">Envio l\' origen i les parades al servei configurat per a fins a 24 càlculs de ruta?</string>
+    <string name="road_costs_progress">S\' estan comparant les rutes usant el motor d\' enrutament...</string>
 </resources>

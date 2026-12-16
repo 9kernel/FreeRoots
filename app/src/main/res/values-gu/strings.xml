@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">દરેક મહિનો આ પ્રજાતિ માટે રેકોર્ડ થયેલ માપનનો સરેરાશ છે. માપાયેલ વૃક્ષો મહિનાઓ વચ્ચે અલગ હોઈ શકે છે.</string>
     <string name="growth_counts">%1$d ઊંચાઈ માપન · %2$d પરિમાણો</string>
     <string name="getting_started">શરૂઆત કરી રહ્યા છીએ</string>
+    <string name="road_costs">રોડ દૂરીઓની મદદથી બંધ આદેશ સુધારો</string>
+    <string name="road_costs_permission">૨૪ માર્ગ ગણતરી માટે રૂપરેખાંકિત સેવાને સ્ત્રોત અને અટકણો મોકલો?</string>
+    <string name="road_costs_progress">રાઉટીંગ એન્જિન વાપરીને માર્ગોની સરખામણી કરી રહ્યા છે...</string>
 </resources>

@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Minden hónapban átlagolja a mért értékeket, a mért fák hónapról hónapra eltérhetnek.</string>
     <string name="growth_counts">%1$d Magasságmérés · %2$d Átmérő mérések</string>
     <string name="getting_started">Kezdéshez szükséges információk</string>
+    <string name="road_costs">Javítani a megállási sorrendet az út távolságának felhasználásával</string>
+    <string name="road_costs_permission">Elküldi a kiindulási pontot és a megállókat a konfigurált szolgáltatásnak akár 24 útvonalszámításhoz?</string>
+    <string name="road_costs_progress">Útvonalak összehasonlítása az útvonal-motor használatával…</string>
 </resources>

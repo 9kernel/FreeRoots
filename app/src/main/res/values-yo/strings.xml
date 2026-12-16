@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">Oṣu kọkanla kan kọ́pọ̀ àwọn ìṣàmúlò-ètò tí a kọ̀kọ́ fún irúgbin yìí. Àwọn ẹ̀yàn tí a kọ́pọ̀ lè yatọ láti inú oṣù.</string>
     <string name="growth_counts">%1$d àwọn ìṣàmúlò-ètò ìgà · %2$d àwọn ìṣàmúlò-ètò ìwọ̀n</string>
     <string name="getting_started">Ìṣàfilọ́lẹ̀</string>
+    <string name="road_costs">Fi àwọn ìṣàmúlò-ètò ìdárànmúlò-ètò pamọ́</string>
+    <string name="road_costs_permission">Fi àwọn oríṣí àti àwọn ìparí sí àwọn iṣẹ́ àìṣàfilọ́lẹ̀ fún ìṣàmúlò-ètò ìṣàfilọ́lẹ̀ lọ́wọ́lọ́wọ́ lọ́wọ́lọ́wọ́</string>
+    <string name="road_costs_progress">Àwọn Ìjánu-ìṣàfilọ́lẹ̀</string>
 </resources>

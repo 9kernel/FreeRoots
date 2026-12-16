@@ -323,4 +323,7 @@
     <string name="growth_mean_explain">ყოველი თვე ამ სახეობისთვის ჩაწერილი ზომების საშუალოა. ზომული ხეები შეიძლება თვეებს შორის განსხვავდებოდეს.</string>
     <string name="growth_counts">%1$d სიმაღლის ზომები · %2$d დიამეტრი</string>
     <string name="getting_started">დაწყება</string>
+    <string name="road_costs">გაუმჯობესება შეჩერების წესი, გზების მანძილის გამოყენებით</string>
+    <string name="road_costs_permission">გაგზავნა</string>
+    <string name="road_costs_progress">მარშრუტების შედარება მარშრუტების მოწყობილობის გამოყენებით...</string>
 </resources>
