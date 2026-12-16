@@ -326,4 +326,7 @@
     <string name="road_costs">Feabhas a chur ar ordú stad ag baint úsáide as achair bóthair</string>
     <string name="road_costs_permission">Seol an tionscnamh agus stadanna leis an tseirbhís chumraithe le haghaidh suas le 24 ríomhaireachtaí bealach?</string>
     <string name="road_costs_progress">Ag comparáid bealaí ag baint úsáide as an inneall ródaithe...</string>
+    <string name="growth_by_tree">Tomhais fáis don chrann seo</string>
+    <string name="growth_compare_help">Roghnaigh dhá thomhas chun a luachanna a chur i gcomparáid in ord croineolaíoch. Ní áirítear tomhais cheartaithe.</string>
+    <string name="growth_change">Athrú idir tomhais</string>
 </resources>

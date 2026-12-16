@@ -326,4 +326,7 @@
     <string name="road_costs">使用道路距离改善停车顺序</string>
     <string name="road_costs_permission">将起点和停靠站发送到配置的服务,以进行多达 24 个路线计算?</string>
     <string name="road_costs_progress">使用路由引擎比较路由 . . .</string>
+    <string name="growth_by_tree">该树的生长测量</string>
+    <string name="growth_compare_help">选择两个测量值以按时间顺序比较它们的值。 排除经过校正的测量值。</string>
+    <string name="growth_change">测量之间的变化</string>
 </resources>

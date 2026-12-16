@@ -326,4 +326,7 @@
     <string name="road_costs">تحسين ترتيب التوقف باستخدام المسافات على الطرق</string>
     <string name="road_costs_permission">هل ترسل المنشأ والمواقف إلى الخدمة المشكّلة لحسابات الطريق التي تصل إلى 24؟</string>
     <string name="road_costs_progress">مقارنة المسارات باستخدام محرك تحديد المسارات...</string>
+    <string name="growth_by_tree">قياسات النمو لهذه الشجرة</string>
+    <string name="growth_compare_help">انتقِ مقياسين للمقارنة بين قيمتيهما بالترتيب الزمني، وتُستثنى القياسات المصوبة.</string>
+    <string name="growth_change">التغير بين القياسات</string>
 </resources>

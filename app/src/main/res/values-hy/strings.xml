@@ -326,4 +326,7 @@
     <string name="road_costs">Լրացուցիչ կանգառների կարգը ճանապարհային հեռավորությունների օգտագործմամբ</string>
     <string name="road_costs_permission">Առաջարկո՞ւմ եք ուղարկել սկիզբը և կանգառները 24-ից ավելի ուղիների հաշվարկների համար</string>
     <string name="road_costs_progress">Համեմատում ուղիները՝ օգտագործելով ուղեցույցի սարքը…</string>
+    <string name="growth_by_tree">Այս ծառի աճի չափումները</string>
+    <string name="growth_compare_help">Ընտրել երկու չափումներ՝ նրանց արժեքները ժամանակագրական կարգով համեմատելու համար։ Փոխված չափումները բացառվում են։</string>
+    <string name="growth_change">Ընդմիջում</string>
 </resources>

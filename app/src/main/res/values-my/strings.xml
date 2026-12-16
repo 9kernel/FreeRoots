@@ -326,4 +326,7 @@
     <string name="road_costs">လမ်းအကွာအဝေးကိုအသုံးပြုပြီးရပ်တန့်အမိန့်ကိုတိုးတက်ကောင်းမွန်</string>
     <string name="road_costs_permission">24 လမ်းကြောင်းတွက်ချက်မှုအထိ configurated ဝန်ဆောင်မှုမှမူလနှင့်ရပ်တန့်ပို့?</string>
     <string name="road_costs_progress">ခရီးစဉ်အင်ဂျင်ကိုအသုံးပြုခြင်းလမ်းကြောင်းများကိုနှိုင်းယှဉ်...</string>
+    <string name="growth_by_tree">ဒီသစ်ပင်အတွက် ကြီးထွားမှု တိုင်းတာမှုများ</string>
+    <string name="growth_compare_help">စံချိန်စံညွှန်း အတိုင်းအတာ နှစ်ခုကို ရွေးပါ။ ပြင်ဆင်ထားသော စံချိန်စံညွှန်းများ ထုတ်ပယ်ထားသည်။</string>
+    <string name="growth_change">တိုင်းတာမှုအကြား ပြောင်းလဲပါ</string>
 </resources>

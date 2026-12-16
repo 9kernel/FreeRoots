@@ -18,7 +18,7 @@
 | Rotas e manutenção em campo | Testada parcialmente | Planejamento local e busca opcional por distância viária com até 24 cálculos do provedor. BRouter e endpoint HTTPS exigem configuração e validação em campo. |
 | Regas e agenda | Implementada | Recorrência individual e diário. Seleções de árvores recebem programação em lote ou registros individuais de rega em uma transação. A validação da versão atual está no relatório de validação. |
 | Catálogo de espécies | Implementada | Dados manuais e busca GBIF sob demanda. Revisão taxonômica multilíngue pendente. |
-| Estatísticas | Implementada | Sobrevivência confirmada, totais, regas, estimativas, séries de plantio e médias mensais de altura e diâmetro por espécie. As séries excluem medições corrigidas. |
+| Estatísticas | Implementada | Sobrevivência confirmada, totais, regas, estimativas, séries de plantio e médias mensais de altura e diâmetro por espécie e árvore. A árvore permite comparar duas medições em ordem cronológica. As séries excluem medições corrigidas. |
 | Backup e restauração | Testada | Restauração criptografada com mídia, senha incorreta, preservação de registros, duplicidade e rejeição de arquivo adverso. |
 | Interoperabilidade | Testada | Round trip de JSON, CSV, GeoJSON, KML e GPX e verificação de supressão de coordenadas em GeoJSON. |
 | Internacionalização e RTL | Testada | 83 catálogos, verificação estrutural, inspeção inicial em 12 idiomas e 2 pseudolocalizações. Revisão linguística humana pendente. |

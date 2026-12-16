@@ -326,4 +326,7 @@
     <string name="road_costs">මාර්ග දුර භාවිතා නවත්වන්න නියෝගය වැඩි දියුණු</string>
     <string name="road_costs_permission">24 මාර්ග ගණනය කිරීම් දක්වා සකස් කළ සේවාව සඳහා මූලාශ්රය සහ නැවතුම් යැවීම?</string>
     <string name="road_costs_progress">මාර්ගගත එන්ජිම භාවිතා මාර්ග සංසන්දනය…</string>
+    <string name="growth_by_tree">මෙම ගස සඳහා වර්ධනය මිනුම්</string>
+    <string name="growth_compare_help">කාලානුරූපීව ඔවුන්ගේ අගයන් සසඳන මිනුම් දෙකක් තෝරන්න. නිවැරදි මිනුම් ඉවත් කර ඇත.</string>
+    <string name="growth_change">මිනුම් අතර වෙනස් කරන්න</string>
 </resources>

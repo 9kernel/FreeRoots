@@ -326,4 +326,7 @@
     <string name="road_costs">שיפור סדר עצירה באמצעות מרחקי כבישים</string>
     <string name="road_costs_permission">לשלוח את המקור והעצירות לשירות המכוון לעד 24 חישובי נתיב?</string>
     <string name="road_costs_progress">השוואת נתיבי שימוש במנוע הנתיב...</string>
+    <string name="growth_by_tree">מדידות גדילה עבור העץ הזה</string>
+    <string name="growth_compare_help">בחר שתי מדידות כדי להשוות את הערכים שלהן בסדר כרונולוגי. מדידות תיקונות יוצאו מהכלל.</string>
+    <string name="growth_change">שינוי בין מדידות</string>
 </resources>

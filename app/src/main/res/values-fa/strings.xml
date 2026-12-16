@@ -326,4 +326,7 @@
     <string name="road_costs">با استفاده از فاصله جاده ها، ترتیب توقف را بهبود دهید</string>
     <string name="road_costs_permission">فرستادن منشأ و توقفها به سرویس پیکربندی شده برای محاسبات مسیر تا ۲۴ ؟</string>
     <string name="road_costs_progress">مقایسه مسیرها با استفاده از موتور مسیریابی...</string>
+    <string name="growth_by_tree">اندازه‌گیری‌های رشد برای این درخت</string>
+    <string name="growth_compare_help">برگزیدن دو اندازه‌گیری برای مقایسه مقادیرشان به ترتیب زمانی. اندازه‌گیریهای اصلاح‌شده حذف می‌شوند.</string>
+    <string name="growth_change">تغییر بین اندازه‌گیری‌ها</string>
 </resources>

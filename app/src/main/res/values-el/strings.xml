@@ -326,4 +326,7 @@
     <string name="road_costs">Βελτίωση της σειράς στάσεων με χρήση οδικών αποστάσεων</string>
     <string name="road_costs_permission">Αποστολή της προέλευσης και των στάσεων στη διαμορφωμένη υπηρεσία για έως και 24 υπολογισμούς διαδρομής;</string>
     <string name="road_costs_progress">Σύγκριση διαδρομών χρησιμοποιώντας τη μηχανή δρομολόγησης…</string>
+    <string name="growth_by_tree">Μετρήσεις ανάπτυξης για αυτό το δέντρο</string>
+    <string name="growth_compare_help">Επιλέξτε δύο μετρήσεις για να συγκρίνετε τις τιμές τους με χρονολογική σειρά. Οι διορθωμένες μετρήσεις εξαιρούνται.</string>
+    <string name="growth_change">Αλλαγή μεταξύ μετρήσεων</string>
 </resources>

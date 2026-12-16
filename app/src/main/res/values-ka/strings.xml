@@ -326,4 +326,7 @@
     <string name="road_costs">გაუმჯობესება შეჩერების წესი, გზების მანძილის გამოყენებით</string>
     <string name="road_costs_permission">გაგზავნა</string>
     <string name="road_costs_progress">მარშრუტების შედარება მარშრუტების მოწყობილობის გამოყენებით...</string>
+    <string name="growth_by_tree">ამ ხის ზრდის ზომები</string>
+    <string name="growth_compare_help">აირჩიეთ ორი გამოთვლა მათი მნიშვნელობების ქრონიკულ რიგში შედარებისთვის. გამოსწორებული გამოთვლები გამორიცხულია.</string>
+    <string name="growth_change">ცვლილება ზომებს შორის</string>
 </resources>

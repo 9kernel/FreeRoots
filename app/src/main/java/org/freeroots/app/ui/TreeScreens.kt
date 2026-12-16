@@ -303,6 +303,7 @@ internal fun MainActivity.treeDetails(id: String, returnTo: () -> Unit = { treeL
         button(R.string.event_watering, primary = true) { eventEditor(tree, EventKind.WATERING) { treeDetails(id, returnTo) } }
         button(R.string.add_event) { eventEditor(tree) { treeDetails(id, returnTo) } }
         button(R.string.timeline) { journalScreen(tree = tree) { treeDetails(id, returnTo) } }
+        button(R.string.growth_by_tree) { treeGrowthScreen(tree) { treeDetails(id, returnTo) } }
         button(R.string.photos) { galleryScreen(treeId = id) { treeDetails(id, returnTo) } }
         button(R.string.edit) { treeEditor(tree = tree, returnTo = { treeDetails(id, returnTo) }) }
         if (tree.point() != null) {

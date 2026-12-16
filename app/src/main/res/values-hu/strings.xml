@@ -326,4 +326,7 @@
     <string name="road_costs">Javítani a megállási sorrendet az út távolságának felhasználásával</string>
     <string name="road_costs_permission">Elküldi a kiindulási pontot és a megállókat a konfigurált szolgáltatásnak akár 24 útvonalszámításhoz?</string>
     <string name="road_costs_progress">Útvonalak összehasonlítása az útvonal-motor használatával…</string>
+    <string name="growth_by_tree">A fa növekedési mérései</string>
+    <string name="growth_compare_help">Két mérés kijelölése az értékeik időrendi sorrendben történő összehasonlításához. A korrigáltak ki vannak zárva.</string>
+    <string name="growth_change">Változás a mérések között</string>
 </resources>

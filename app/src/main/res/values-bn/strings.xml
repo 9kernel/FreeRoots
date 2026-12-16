@@ -326,4 +326,7 @@
     <string name="road_costs">রাস্তার দূরত্ব ব্যবহার করে থামানোর ক্রম উন্নত করুন</string>
     <string name="road_costs_permission">২৪ টি পথ গণনার জন্য কনফিগার করা সার্ভিসে উত্‍স এবং থামা প্রেরণ করা হবে কি?</string>
     <string name="road_costs_progress">রাউটিং ইঞ্জিন ব্যবহার করে রাউট তুলনা করা হচ্ছে...</string>
+    <string name="growth_by_tree">এই গাছের বৃদ্ধির পরিমাপ</string>
+    <string name="growth_compare_help">সময়ানুসারে তাদের মান তুলনা করার জন্য দুটি পরিমাপ নির্বাচন করুন । সঠিক পরিমাপ বাদ দেওয়া হবে ।</string>
+    <string name="growth_change">মাপ পরিবর্তন করো</string>
 </resources>

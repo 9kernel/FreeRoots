@@ -326,4 +326,7 @@
     <string name="road_costs">Parandage peatumisjärjekorda tee kauguste abil</string>
     <string name="road_costs_permission">Saada lähtepunkt ja peatused konfigureeritud teenusele kuni 24 marsruudi arvutamiseks?</string>
     <string name="road_costs_progress">Marsruutide võrdlemine marsruutimismootori abil…</string>
+    <string name="growth_by_tree">Selle puu kasvumõõtmed</string>
+    <string name="growth_compare_help">Valige kaks mõõdet, et võrrelda nende väärtusi kronoloogilises järjekorras. Korrigeeritud mõõtmised jäetakse välja.</string>
+    <string name="growth_change">Mõõtmiste vaheline muutus</string>
 </resources>

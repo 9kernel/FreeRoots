@@ -326,4 +326,7 @@
     <string name="road_costs">Améliorer l\'ordre d\'arrêt en utilisant les distances routières</string>
     <string name="road_costs_permission">Envoyer l\'origine et les arrêts au service configuré pour un maximum de 24 calculs d\'itinéraire ?</string>
     <string name="road_costs_progress">Comparaison des itinéraires à l’aide du moteur de routage…</string>
+    <string name="growth_by_tree">Mesures de croissance pour cet arbre</string>
+    <string name="growth_compare_help">Sélectionnez deux mesures pour comparer leurs valeurs dans l\'ordre chronologique, les mesures corrigées sont exclues.</string>
+    <string name="growth_change">Changement entre les mesures</string>
 </resources>

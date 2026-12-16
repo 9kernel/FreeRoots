@@ -326,4 +326,7 @@
     <string name="road_costs">የመስመር ርቀቶችን በመጠቀም የቆም ትእዛዝን ማሻሻል</string>
     <string name="road_costs_permission">መነሻ እና መቆሚያዎች ለ 24 ርቀት መቁጠሪያዎች የተስተካከለውን አገልግሎት መላክ?</string>
     <string name="road_costs_progress">መተላለፊያውን በመጠቀም መተላለፊያዎችን በመነጻጸር ላይ...</string>
+    <string name="growth_by_tree">የዚህ ዛፍ የዕድገት መጠን</string>
+    <string name="growth_compare_help">ሁለት ርዝመቶችን በመምረጥ በጊዜ ርዝመት መሠረት ዋጋዎቻቸውን ያወዳድሩ። የተስተካከሉ ርዝመቶች አይካተቱም</string>
+    <string name="growth_change">ለውጥ</string>
 </resources>

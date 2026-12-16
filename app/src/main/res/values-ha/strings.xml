@@ -326,4 +326,7 @@
     <string name="road_costs">@ action</string>
     <string name="road_costs_permission">QDialogButtonBox</string>
     <string name="road_costs_progress">Ana kwatanta hanyoyi ta amfani da injin hanyoyi...</string>
+    <string name="growth_by_tree">Ma\'aunin girman wannan itãcen</string>
+    <string name="growth_compare_help">Zaɓi ma\'aunin biyu don ka kwatanta kimarsu cikin tsari na lokaci. An rufe ma\'aunin da aka gyara.</string>
+    <string name="growth_change">Canja tsakanin ma\'aunin</string>
 </resources>

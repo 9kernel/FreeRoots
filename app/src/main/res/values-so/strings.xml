@@ -326,4 +326,7 @@
     <string name="road_costs">Kor u qaadista amarka joojinta iyadoo la adeegsanayo masaafada waddooyinka</string>
     <string name="road_costs_permission">Soo dir asalka iyo joojinta adeegga loo qaabeeyey ilaa iyo 24 xisaabaadka jidka?</string>
     <string name="road_costs_progress">La barbardhigo jidka isticmaalaya mashiinka gudbinta…</string>
+    <string name="growth_by_tree">Miisaanka koritaanka ee geedkan</string>
+    <string name="growth_compare_help">Dooro laba tirakoob si aad u barbardhigo qiimaha ay ku kala duwan yihiin. Tirakoobka saxsan waa la joojiyay.</string>
+    <string name="growth_change">Isbedelka u dhexeeya miisaaniyadaha</string>
 </resources>

@@ -44,6 +44,11 @@ class InventoryIntegrationTest {
             assertEquals(2, month.heightCount)
             assertEquals(4.0, requireNotNull(month.meanDiameter), 0.0)
             assertEquals(1, month.diameterCount)
+            val treeMonth = dao.treeGrowthMonths(oak.id, 0).single()
+            assertEquals(20.0, requireNotNull(treeMonth.meanHeight), 0.0)
+            assertEquals(1, treeMonth.heightCount)
+            assertEquals(original.id, dao.treeMeasurements(oak.id, 0).single().corrects)
+            assertTrue(dao.treeMeasurements(oak.id, 50).isEmpty())
         }
         Unit
     }

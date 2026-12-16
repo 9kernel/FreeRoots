@@ -326,4 +326,7 @@
     <string name="road_costs">Ukulungisa isimiso sokuyeka usebenzisa ubude bendlela</string>
     <string name="road_costs_permission">Thumela isizinda kanye nezimo ezihamba phambili kunkonzo emiselwe kahle ukulinganisa indlela engu-24?</string>
     <string name="road_costs_progress">Ukuqhathaniswa kwendlela usebenzisa injini yokuqondisa…</string>
+    <string name="growth_by_tree">Ukulinganiselwa kokukhula komhlahla</string>
+    <string name="growth_compare_help">Khetha izilinganiso ezimbili zokuqhathanisa amaxabiso abo ngokulandelelana kwesikhathi. Izilinganiso ezilungisiwe zikhishwa.</string>
+    <string name="growth_change">Guqula phakathi kwezilinganiso</string>
 </resources>

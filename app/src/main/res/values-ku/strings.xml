@@ -326,4 +326,7 @@
     <string name="road_costs">ڕێوشوێنی ڕاگرتنی باشتر بە بەکارهێنانی دووریی ڕێگا</string>
     <string name="road_costs_permission">ئایا سەرچاوەکە و ڕاگرتنی بۆ خزمەتگوزاری ڕێکخراوە بۆ هەتا ٢٤ ڕێڕەوی حسابکردن بنێرێت؟</string>
     <string name="road_costs_progress">ڕێڕەوەکان بەراورد دەکرێن بە بەکارهێنانی ماشێنی ڕێڕەوکردن...</string>
+    <string name="growth_by_tree">پێوانەکانی گەشەکردن بۆ ئەم درەختە</string>
+    <string name="growth_compare_help">دوو پێوانە هەڵبژێرە بۆ بەراوردکردنی نرخەکانیان بە ڕێکەوتی کات. پێوانە چاککراوەکان دەرناچن</string>
+    <string name="growth_change">گۆڕان لە نێوان پێوانەکردنەکاندا</string>
 </resources>

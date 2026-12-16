@@ -326,4 +326,7 @@
     <string name="road_costs">ਸੜਕ ਦੂਰੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਰੋਕਣ ਦਾ ਕ੍ਰਮ ਸੁਧਾਰੋ</string>
     <string name="road_costs_permission">ਕੀ 24 ਮਾਰਗ ਗਣਨਾ ਲਈ ਸੰਰਚਿਤ ਸਰਵਿਸ ਨੂੰ ਸਰੋਤ ਅਤੇ ਸਟਾਪ ਭੇਜਣੇ ਹਨ?</string>
     <string name="road_costs_progress">ਰੂਟਿੰਗ ਇੰਜਣ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਰੂਟਾਂ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...</string>
+    <string name="growth_by_tree">ਇਸ ਟਰੀ ਲਈ ਵਾਧੇ ਦਾ ਮਾਪ</string>
+    <string name="growth_compare_help">ਦੋ ਮਾਪਣਾਵਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਮੁੱਲ ਦੀ ਤੁਲਨਾ ਕਰਨ ਲਈ ਸਮਾਂ- ਸਾਰਣੀ ਵਿੱਚ ਚੁਣੋ । ਠੀਕ ਕੀਤੇ ਮਾਪਣਾਵਾਂ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਵੇਗਾ ।</string>
+    <string name="growth_change">ਮਾਪਾਂ ਵਿੱਚ ਤਬਦੀਲੀ</string>
 </resources>

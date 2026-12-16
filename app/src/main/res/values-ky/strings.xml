@@ -326,4 +326,7 @@
     <string name="road_costs">Жол аралыктарын колдонуу менен токтоо тартибин жакшыртуу</string>
     <string name="road_costs_permission">24 маршруттун эсептөөлөрү үчүн конфигурацияланган кызматка башталышы жана токтоочу жайларын жөнөтүү керекпи?</string>
     <string name="road_costs_progress">Маршрутташтыруу тутуму аркылуу маршруттарды салыштыруу...</string>
+    <string name="growth_by_tree">Бул даракты өстүрүү өлчөмү</string>
+    <string name="growth_compare_help">Хронологиялык тизме боюнча салыштыруу үчүн эки өлчөмүн тандаңыз. Измененные измерения исключаются.</string>
+    <string name="growth_change">Өлчөмүн өзгөртүү</string>
 </resources>

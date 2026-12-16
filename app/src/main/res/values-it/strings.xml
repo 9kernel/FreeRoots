@@ -326,4 +326,7 @@
     <string name="road_costs">Migliorare l\'ordine di arresto utilizzando le distanze stradali</string>
     <string name="road_costs_permission">Inviare l\'origine e le fermate al servizio configurato per un massimo di 24 calcoli di percorso?</string>
     <string name="road_costs_progress">Confronto dei percorsi utilizzando il motore di routing…</string>
+    <string name="growth_by_tree">Misure di crescita per questo albero</string>
+    <string name="growth_compare_help">Selezionare due misurazioni per confrontarne i valori in ordine cronologico. Le misurazioni corrette sono escluse.</string>
+    <string name="growth_change">Cambiamento tra le misure</string>
 </resources>

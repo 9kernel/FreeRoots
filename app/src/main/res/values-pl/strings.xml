@@ -326,4 +326,7 @@
     <string name="road_costs">Poprawa kolejności zatrzymania przy użyciu odległości drogowych</string>
     <string name="road_costs_permission">Wysyłanie początku i przystanków do skonfigurowanej usługi do 24 obliczeń trasy?</string>
     <string name="road_costs_progress">Porównanie tras przy użyciu silnika routingu…</string>
+    <string name="growth_by_tree">Pomiary wzrostu dla tego drzewa</string>
+    <string name="growth_compare_help">Wybierz dwa pomiary, aby porównać ich wartości w kolejności chronologicznej. Pomiary skorygowane są wykluczone.</string>
+    <string name="growth_change">Zmiana między pomiarami</string>
 </resources>

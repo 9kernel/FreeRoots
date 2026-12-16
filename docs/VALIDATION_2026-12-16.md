@@ -46,3 +46,10 @@ Os testes atuais cobrem a abertura dos primeiros passos pela ajuda. O acionament
 - A sequência completa levou 36 s com cache local. O comando do CI com `test lint detekt :app:runtimeDependencyInventory` também passou no cache de metadados novo.
 - A execução remota anterior falhou porque o emulador não encontrou o AVD. O CI agora define um diretório explícito, verifica o arquivo do AVD e encerra a espera se o processo falhar.
 - A qualidade de rotas reais e o desempenho do BRouter e de endpoints HTTPS seguem pendentes de teste com provedores configurados. O CI remoto precisa confirmar esta revisão.
+
+## Continuidade — crescimento individual
+
+- A ficha da árvore abre séries mensais de altura e diâmetro e permite comparar duas medições do diário em ordem cronológica. Valores ausentes permanecem sem diferença calculada.
+- O teste de integração verifica a exclusão da medição original após uma correção e a separação por árvore.
+- Os 83 catálogos passaram na validação. `scripts/test.sh --connected` passou com 10 testes instrumentados e 12 testes JVM no Android 16 de 4 KiB. `scripts/lint.sh`, a geração dos artefatos e a verificação de integridade passaram. A sequência levou 45 s com cache local.
+- A comparação visual em dispositivo físico permanece pendente.

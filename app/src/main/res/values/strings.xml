@@ -325,4 +325,7 @@
     <string name="road_costs">Improve stop order using road distances</string>
     <string name="road_costs_permission">Send the origin and stops to the configured service for up to 24 route calculations?</string>
     <string name="road_costs_progress">Comparing routes using the routing engine…</string>
+    <string name="growth_by_tree">Growth measurements for this tree</string>
+    <string name="growth_compare_help">Select two measurements to compare their values in chronological order. Corrected measurements are excluded.</string>
+    <string name="growth_change">Change between measurements</string>
 </resources>

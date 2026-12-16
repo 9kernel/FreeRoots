@@ -326,4 +326,7 @@
     <string name="road_costs">利用路程來改善停車順序</string>
     <string name="road_costs_permission">將起點和停止點發送到配置的服務，以便最多計算 24 條路線?</string>
     <string name="road_costs_progress">使用路由引擎比較路徑 . . .</string>
+    <string name="growth_by_tree">測量這棵樹的生長速度</string>
+    <string name="growth_compare_help">選擇兩個測量值以按時間順序比較它們的值。 修正的測量值將被排除。</string>
+    <string name="growth_change">測量值之間的變化</string>
 </resources>

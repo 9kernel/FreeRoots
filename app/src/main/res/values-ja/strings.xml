@@ -326,4 +326,7 @@
     <string name="road_costs">道路距離を用いた停止順序の改善</string>
     <string name="road_costs_permission">設定したサービスに起点と停止点を送信しますか？最多24回のルート計算を行います。</string>
     <string name="road_costs_progress">ルーティングエンジンを使ってルートを比較中...</string>
+    <string name="growth_by_tree">この木の成長測定</string>
+    <string name="growth_compare_help">時間順に比較するための 2 つの測定値を選択します。修正された測定値は除外されます。</string>
+    <string name="growth_change">測定間の変化</string>
 </resources>

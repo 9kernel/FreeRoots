@@ -326,4 +326,7 @@
     <string name="road_costs">Kuboresha kuacha amri kwa kutumia umbali barabara</string>
     <string name="road_costs_permission">Kutuma asili na kuacha kwa huduma configured kwa mahesabu ya njia hadi 24?</string>
     <string name="road_costs_progress">Kulinganisha njia kwa kutumia injini routing…</string>
+    <string name="growth_by_tree">Ukuaji vipimo kwa ajili ya mti huu</string>
+    <string name="growth_compare_help">Chagua vipimo viwili kulinganisha maadili yao katika mpangilio wa kihistoria. Vipimo sahihi ni nje.</string>
+    <string name="growth_change">Mabadiliko kati ya vipimo</string>
 </resources>

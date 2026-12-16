@@ -326,4 +326,7 @@
     <string name="road_costs">Cynyddu trefn aros gan ddefnyddio pellteroedd ffyrdd</string>
     <string name="road_costs_permission">Anfon y ffynhonnell a\' r stopiau i\' r gwasanaeth ffurfweddedig am hyd at 24 cyfrifiad llwybr?</string>
     <string name="road_costs_progress">Yn cymharu llwybrau gan ddefnyddio\'r peiriant llwybrau...</string>
+    <string name="growth_by_tree">Mesuriadau twf ar gyfer y goeden hon</string>
+    <string name="growth_compare_help">Dewiswch ddau fesur i gymharu eu gwerthoedd mewn trefn amserol. Ni gymerir mesurau wedi\' u cywiro.</string>
+    <string name="growth_change">Newid rhwng mesurau</string>
 </resources>

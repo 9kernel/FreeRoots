@@ -326,4 +326,7 @@
     <string name="road_costs">Uzlabojiet apstāšanās secību, izmantojot ceļa attālumus</string>
     <string name="road_costs_permission">Vai vēlaties nosūtīt sākuma un pieturu datus konfigurētajam pakalpojumam līdz pat 24 maršruta aprēķiniem?</string>
     <string name="road_costs_progress">Salīdzina maršrutus, izmantojot maršrutēšanas dzinēju...</string>
+    <string name="growth_by_tree">Augšanas mērījumi šim kokam</string>
+    <string name="growth_compare_help">Atlasiet divus mērījumus, lai salīdzinātu to vērtības hronoloģiskā secībā. Koriģētie mērījumi netiek ņemti vērā.</string>
+    <string name="growth_change">Izmaiņas starp mērījumiem</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">Hobetu geldialdi-ordena errepide-distantzia erabiliz</string>
     <string name="road_costs_permission">Bidali jatorri eta geldialdiak konfiguratutako zerbitzura 24 ibilbide-kalkulu arte?</string>
     <string name="road_costs_progress">Bide-motorra erabiliz bideak konparatzen...</string>
+    <string name="growth_by_tree">Zuhaitz honen hazkunde-neurketak</string>
+    <string name="growth_compare_help">Hautatu bi neurketa euren balioak ordena kronologikoan konparatzeko. Neurketa zuzenduak baztertzen dira.</string>
+    <string name="growth_change">Aldatu neurketen artean</string>
 </resources>

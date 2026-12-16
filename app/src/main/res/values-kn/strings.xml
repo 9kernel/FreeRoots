@@ -326,4 +326,7 @@
     <string name="road_costs">ರಸ್ತೆ ದೂರಗಳನ್ನು ಬಳಸಿ ನಿಲುಗಡೆ ಕ್ರಮವನ್ನು ಸುಧಾರಿಸಿ</string>
     <string name="road_costs_permission">24 ಮಾರ್ಗಗಳವರೆಗೆ ಗಣನೆಗೆ ಬಳಸಲು ಸಂರಚಿಸಿದ ಸೇವೆಗೆ ಮೂಲ ಮತ್ತು ನಿಲುಗಡೆಗಳನ್ನು ಕಳುಹಿಸಬೇಕು?</string>
     <string name="road_costs_progress">ಮಾರ್ಗಸೂಚಿಯ ಎಂಜಿನ್ ಬಳಸಿ ಮಾರ್ಗಗಳನ್ನು ಹೋಲಿಸಲಾಗುತ್ತಿದೆ...</string>
+    <string name="growth_by_tree">ಈ ವೃಕ್ಷದ ಬೆಳವಣಿಗೆಯ ಮಾಪನಗಳು</string>
+    <string name="growth_compare_help">ಕಾಲಕ್ರಮದಲ್ಲಿ ಅವುಗಳ ಮೌಲ್ಯಗಳನ್ನು ಹೋಲಿಸಲು ಎರಡು ಮಾಪನಗಳನ್ನು ಆರಿಸು. ಸರಿಪಡಿಸಿದ ಮಾಪನಗಳನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ.</string>
+    <string name="growth_change">ಮಾಪನಗಳ ನಡುವೆ ಬದಲಾಯಿಸು</string>
 </resources>

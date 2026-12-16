@@ -326,4 +326,7 @@
     <string name="road_costs">Izboljšajte vrstni red postankov z uporabo cestnih razdalj</string>
     <string name="road_costs_permission">Pošljite začetek in postanki na konfigurirano storitev za do 24 izračunov poti?</string>
     <string name="road_costs_progress">Primerjava poti z uporabo mehanizma za usmerjanje…</string>
+    <string name="growth_by_tree">Meritve rasti za to drevo</string>
+    <string name="growth_compare_help">Izberite dve meritvi, da primerjate njuni vrednosti v kronološkem vrstnem redu. Popravljene meritve so izključene.</string>
+    <string name="growth_change">Sprememba med meritvami</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">Verbesserung der Stoppfolge durch Straßendistanzen</string>
     <string name="road_costs_permission">Abfahrt und Haltestellen an den konfigurierten Dienst für bis zu 24 Routenberechnungen senden?</string>
     <string name="road_costs_progress">Routen mit der Routing-Engine vergleichen…</string>
+    <string name="growth_by_tree">Wachstumsmessungen für diesen Baum</string>
+    <string name="growth_compare_help">Wählen Sie zwei Messungen aus, um ihre Werte in chronologischer Reihenfolge zu vergleichen. Korrigierte Messungen werden ausgeschlossen.</string>
+    <string name="growth_change">Änderung zwischen Messungen</string>
 </resources>

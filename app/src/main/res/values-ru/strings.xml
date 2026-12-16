@@ -326,4 +326,7 @@
     <string name="road_costs">Улучшение порядка остановки с использованием расстояний до дорог</string>
     <string name="road_costs_permission">Отправка данных о начале и остановках в настроенную службу для расчета до 24 маршрутов?</string>
     <string name="road_costs_progress">Сравнение маршрутов с помощью движка маршрутизации…</string>
+    <string name="growth_by_tree">Измерения роста для этого дерева</string>
+    <string name="growth_compare_help">Выберите два измерения для сравнения их значений в хронологическом порядке. Исправленные измерения исключаются.</string>
+    <string name="growth_change">Изменение между измерениями</string>
 </resources>

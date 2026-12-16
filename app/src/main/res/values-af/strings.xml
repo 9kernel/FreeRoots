@@ -326,4 +326,7 @@
     <string name="road_costs">Verbeter stop volgorde met behulp van pad afstande</string>
     <string name="road_costs_permission">Stuur die oorsprong en stops na die gekonfigureerde diens vir tot 24 roete berekenings?</string>
     <string name="road_costs_progress">Vergelyking van roete gebruik die roete-enjin…</string>
+    <string name="growth_by_tree">Groeimaatreëls vir hierdie boom</string>
+    <string name="growth_compare_help">Kies twee metings na vergelyk hul waardes in kronologiese volgorde. Korrigeer metings word uitgesluit.</string>
+    <string name="growth_change">Verander tussen metings</string>
 </resources>

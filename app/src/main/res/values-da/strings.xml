@@ -326,4 +326,7 @@
     <string name="road_costs">Forbedre stoprækkefølgen ved hjælp af vejafstande</string>
     <string name="road_costs_permission">Send start- og stopsteder til den konfigurerede tjeneste for op til 24 ruteberegninger?</string>
     <string name="road_costs_progress">Sammenligning af ruter ved hjælp af rutemotoren…</string>
+    <string name="growth_by_tree">Vækstmålinger for dette træ</string>
+    <string name="growth_compare_help">Vælg to målinger for at sammenligne deres værdier i kronologisk rækkefølge. Korrigerede målinger udelades.</string>
+    <string name="growth_change">Ændring mellem målinger</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">Mellorar a orde de parada usando distancias de estrada</string>
     <string name="road_costs_permission">Enviar a orixe e as paradas ao servizo configurado para un máximo de 24 cálculos de ruta?</string>
     <string name="road_costs_progress">Comparando as rotas empregando o motor de enrutado...</string>
+    <string name="growth_by_tree">Medidas de crecemento desta árbore</string>
+    <string name="growth_compare_help">Escolla dúas medidas para comparar os seus valores en orde cronolóxica. Exclúense as medidas corrixidas.</string>
+    <string name="growth_change">Cambiar entre medidas</string>
 </resources>

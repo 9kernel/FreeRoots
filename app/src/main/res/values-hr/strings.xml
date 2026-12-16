@@ -326,4 +326,7 @@
     <string name="road_costs">Poboljšajte redoslijed zaustavljanja pomoću cestovnih udaljenosti</string>
     <string name="road_costs_permission">Pošaljite polazište i zaustavljanja konfiguriranoj usluzi za do 24 izračuna rute?</string>
     <string name="road_costs_progress">Usporedba ruta pomoću stroja za usmjeravanje…</string>
+    <string name="growth_by_tree">Mjerenje rasta za ovo stablo</string>
+    <string name="growth_compare_help">Odaberite dva mjerenja da biste usporedili njihove vrijednosti kronološkim redoslijedom. Ispravljena mjerenja isključena su.</string>
+    <string name="growth_change">Promjena između mjerenja</string>
 </resources>

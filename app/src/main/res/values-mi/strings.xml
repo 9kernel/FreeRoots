@@ -326,4 +326,7 @@
     <string name="road_costs">Whakarei ake te raupapa whakatūnga mā te whakamahi i ngā tawhiti huarahi</string>
     <string name="road_costs_permission">Ka tukuna te take me ngā tūnga ki te ratonga whakaritea ki ngā tātai huarahi e 24?</string>
     <string name="road_costs_progress">E whakataurite ana i ngā ara mā te whakamahi i te mīhini whakaterenga...</string>
+    <string name="growth_by_tree">Ko ngā inenga tipu mō tēnei rākau</string>
+    <string name="growth_compare_help">E rua ngā inenga e kōwhiri ana hei whakataurite i a rātau uara i roto i te raupapa wā. Ka tangohia ngā inenga tika.</string>
+    <string name="growth_change">He huringa i waenganui i ngā inenga</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">Millora l\' ordre de parada usant les distàncies de carretera</string>
     <string name="road_costs_permission">Envio l\' origen i les parades al servei configurat per a fins a 24 càlculs de ruta?</string>
     <string name="road_costs_progress">S\' estan comparant les rutes usant el motor d\' enrutament...</string>
+    <string name="growth_by_tree">Mesures de creixement per a aquest arbre</string>
+    <string name="growth_compare_help">Seleccioneu dues mesures per comparar els seus valors en ordre cronològic. Les mesures corregides s\' exclueixen.</string>
+    <string name="growth_change">Canvia entre mesures</string>
 </resources>

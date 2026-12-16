@@ -326,4 +326,7 @@
     <string name="road_costs">Förbättra stoppordning med hjälp av vägavstånd</string>
     <string name="road_costs_permission">Skicka startpunkt och stopp till den konfigurerade tjänsten för upp till 24 ruttberäkningar?</string>
     <string name="road_costs_progress">Jämför rutter med hjälp av routingmotorn…</string>
+    <string name="growth_by_tree">Tillväxtmätningar för detta träd</string>
+    <string name="growth_compare_help">Välj två mätningar för att jämföra deras värden i kronologisk ordning, korrigerade mätningar utesluts.</string>
+    <string name="growth_change">Ändra mellan mätningar</string>
 </resources>

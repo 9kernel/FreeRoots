@@ -326,4 +326,7 @@
     <string name="road_costs">రోడ్డు దూరాలను ఉపయోగించి ఆపడానికి క్రమాన్ని మెరుగుపరచండి</string>
     <string name="road_costs_permission">24 వరకు మార్గ గణనల కొరకు ఆకృతీకరించబడిన సేవకు ఆరంభము మరియు ఆపదలను పంపవలెనా?</string>
     <string name="road_costs_progress">రూటింగ్ ఇంజన్ వుపయోగించి మార్గాలను పోల్చుచున్నది...</string>
+    <string name="growth_by_tree">ఈ ట్రీ కొరకు పెరుగుదల కొలతలు</string>
+    <string name="growth_compare_help">వారి విలువలను క్రమక్రమములో పోల్చటానికి రెండు కొలతలను యెంపికచేయుము. సరిచేసిన కొలతలను తొలగించబడును.</string>
+    <string name="growth_change">కొలతల మధ్య మార్చు</string>
 </resources>

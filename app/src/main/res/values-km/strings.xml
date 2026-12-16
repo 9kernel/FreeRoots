@@ -326,4 +326,7 @@
     <string name="road_costs">បង្កើន​លំដាប់​បញ្ឈប់​ដោយ​ប្រើ​ចម្ងាយ​ផ្លូវ</string>
     <string name="road_costs_permission">ផ្ញើ​ប្រភព និង​ការ​បញ្ឈប់​ទៅ​សេវា​ដែល​បាន​កំណត់​រចនា​សម្ព័ន្ធ​សម្រាប់​ការ​គណនា​ផ្លូវ​រហូតដល់ ២៤ &amp; # 160;?</string>
     <string name="road_costs_progress">កំពុង​ប្រៀបធៀប​ផ្លូវ​ដោយ​ប្រើ​ម៉ាស៊ីន​កំណត់​ផ្លូវ...</string>
+    <string name="growth_by_tree">ការ​វាស់វែង​ការ​លូតលាស់​សម្រាប់​មែកធាង​នេះ</string>
+    <string name="growth_compare_help">ជ្រើស​ការ​វាស់​ពីរ​ដើម្បី​ប្រៀបធៀប​តម្លៃ​របស់​ពួក​វា​តាម​លំដាប់​កាលបរិច្ឆេទ &amp; # 160; ។ ការ​វាស់​ដែល​បាន​កែ​ត្រូវ​បាន​លុប​ចេញ &amp; # 160; ។</string>
+    <string name="growth_change">ប្ដូរ​រវាង​ការ​វាស់</string>
 </resources>

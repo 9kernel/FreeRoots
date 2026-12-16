@@ -326,4 +326,7 @@
     <string name="road_costs">Yol mesafelerini kullanarak durma sırasını iyileştir</string>
     <string name="road_costs_permission">24\'e kadar rota hesaplaması için başlangıç ve durakları yapılandırılmış servise gönderilsin mi?</string>
     <string name="road_costs_progress">Rota motoru kullanılarak rotalar karşılaştırılıyor...</string>
+    <string name="growth_by_tree">Bu ağaç için büyüme ölçüleri</string>
+    <string name="growth_compare_help">Değerlerini kronolojik sırayla karşılaştırmak için iki ölçüm seçiniz. Düzeltilmiş ölçümler dışarıda bırakılır.</string>
+    <string name="growth_change">Ölçümler arasında değişim</string>
 </resources>

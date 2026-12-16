@@ -326,4 +326,7 @@
     <string name="road_costs">Verbeter de stopvolgorde met behulp van wegafstanden</string>
     <string name="road_costs_permission">De herkomst en de haltes naar de geconfigureerde service sturen voor maximaal 24 routeberekeningen?</string>
     <string name="road_costs_progress">Routes vergelijken met de routing engine…</string>
+    <string name="growth_by_tree">Groeimetingen voor deze boom</string>
+    <string name="growth_compare_help">Selecteer twee metingen om hun waarden in chronologische volgorde te vergelijken. Gecorrigeerde metingen worden uitgesloten.</string>
+    <string name="growth_change">Verandering tussen metingen</string>
 </resources>

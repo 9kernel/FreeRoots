@@ -326,4 +326,7 @@
     <string name="road_costs">도로 거리를 사용하여 정지 순서 개선</string>
     <string name="road_costs_permission">최대 24개의 경로 계산을 위해 구성된 서비스에 출발지와 정차지를 보내야 하나요?</string>
     <string name="road_costs_progress">라우팅 엔진을 사용하여 경로 비교 중...</string>
+    <string name="growth_by_tree">이 나무의 성장 측정</string>
+    <string name="growth_compare_help">두 개의 측정값을 선택하여 시간 순서대로 값을 비교합니다. 수정된 측정값은 제외됩니다.</string>
+    <string name="growth_change">측정 사이의 변경</string>
 </resources>

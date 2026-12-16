@@ -326,4 +326,7 @@
     <string name="road_costs">Pi bonè</string>
     <string name="road_costs_permission">Envoye orijin ak depa nan sèvis konfigirasyon pou jiska 24 calculs wout?</string>
     <string name="road_costs_progress">Konparezon wout ki itilize motè routage...</string>
+    <string name="growth_by_tree">Mezi kwasans pou arbr sa a</string>
+    <string name="growth_compare_help">Chwazi de mezi pou konparay valè yo an lòd kronolojik. Metri ki koreksyon yo ekskli.</string>
+    <string name="growth_change">Change between measurements</string>
 </resources>

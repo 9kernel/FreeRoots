@@ -326,4 +326,7 @@
     <string name="road_costs">Paranna pysähdysjärjestystä käyttämällä tieetäisyyksiä</string>
     <string name="road_costs_permission">Lähetä lähtöpaikka ja pysäkit määritettyyn palveluun jopa 24 reittilaskennan ajaksi.</string>
     <string name="road_costs_progress">Reitin vertailu reititysmoottorin avulla…</string>
+    <string name="growth_by_tree">Tämän puun kasvumittaukset</string>
+    <string name="growth_compare_help">Valitse kaksi mittausta, joiden arvoja haluat verrata aikajärjestyksessä. Korjatut mittaukset jätetään pois.</string>
+    <string name="growth_change">Muutos mittausten välillä</string>
 </resources>

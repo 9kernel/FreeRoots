@@ -326,4 +326,7 @@
     <string name="road_costs">Bæta stöðva röð með því að nota vegalengdir</string>
     <string name="road_costs_permission">Senda uppruna og hættir við stillta þjónustu fyrir allt að 24 leið útreikninga?</string>
     <string name="road_costs_progress">Ber saman leiðir með því að nota leiðbeiningarvélina...</string>
+    <string name="growth_by_tree">Vöxtur mælingar fyrir þetta tré</string>
+    <string name="growth_compare_help">Veldu tvær mælingar til að bera saman gildi þeirra í tímaröð. Leiðréttar mælingar eru útilokaðar.</string>
+    <string name="growth_change">Breyta milli mælinga</string>
 </resources>

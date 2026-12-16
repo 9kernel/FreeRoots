@@ -326,4 +326,7 @@
     <string name="road_costs">Покращити порядок зупинок за допомогою відстаней до доріг</string>
     <string name="road_costs_permission">Надіслати дані про початок і кінець маршруту до налаштованої служби для обчислення до 24 маршрутів?</string>
     <string name="road_costs_progress">Порівняння маршрутів за допомогою рушія маршрутизації...</string>
+    <string name="growth_by_tree">Вимірювання зростання для цього дерева</string>
+    <string name="growth_compare_help">Виберіть два виміри, щоб порівняти їх значення у хронологічному порядку. Виправлені виміри буде вилучено.</string>
+    <string name="growth_change">Змінити між вимірюваннями</string>
 </resources>

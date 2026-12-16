@@ -326,4 +326,7 @@
     <string name="road_costs">سڑک فاصلے کے استعمال سے بند کر نے کے ترتيب کو بہتر کريں</string>
     <string name="road_costs_permission">24 راستہ حسابات تک کی ترتیب دی گئی سروس کو اصل اور ٹھکانے بھیجیں؟</string>
     <string name="road_costs_progress">روٹینگ انجن استعمال کر کے روٹس کا موازنہ کیا جارہا ہے...</string>
+    <string name="growth_by_tree">اس درخت کے ليے و رست ميں</string>
+    <string name="growth_compare_help">دو ميزان منتخب کريں انکے ما لوں کو وقتي ترتيب ميں ملا نے کے ليے صحيح ميزان خارج کريے جا تے هيں</string>
+    <string name="growth_change">قياسات کے درمیان تبديلي</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">Përmirëso rendin e ndalesës duke përdorur distancat e rrugës</string>
     <string name="road_costs_permission">Dërgo origjinën dhe ndalesa tek shërbimi i konfiguruar për deri në 24 llogaritje rute?</string>
     <string name="road_costs_progress">Duke krahasuar rrugët duke përdorur motorin e rrugës...</string>
+    <string name="growth_by_tree">Matjet e rritjes për këtë pemë</string>
+    <string name="growth_compare_help">Zgjidh dy masa për të krahasuar vlerat e tyre në renditje kronologjike. Matjet e korrigjuara përjashtohen.</string>
+    <string name="growth_change">Ndrysho mes masave</string>
 </resources>

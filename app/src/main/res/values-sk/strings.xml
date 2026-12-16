@@ -326,4 +326,7 @@
     <string name="road_costs">Zlepšenie poradia zastávok pomocou vzdialeností ciest</string>
     <string name="road_costs_permission">Odoslať pôvod a zastávky do nakonfigurovanej služby až pre 24 výpočtov trasy?</string>
     <string name="road_costs_progress">Porovnanie trás pomocou smerovania…</string>
+    <string name="growth_by_tree">Merania rastu pre tento strom</string>
+    <string name="growth_compare_help">Vyberte dve merania, aby ste mohli porovnať ich hodnoty v chronologickom poradí.</string>
+    <string name="growth_change">Zmena medzi meraniami</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">Pagerinkite sustojimo tvarką naudodami kelio atstumus</string>
     <string name="road_costs_permission">Siųsti pradžios ir sustojimo vietas sukonfigūruotam paslaugų teikėjui iki 24 maršruto apskaičiavimų?</string>
     <string name="road_costs_progress">Lyginami maršrutai naudojant maršruto parinkimo variklį…</string>
+    <string name="growth_by_tree">Šio medžio augimo matavimai</string>
+    <string name="growth_compare_help">Pasirinkite du matavimus, kad palygintumėte jų reikšmes chronologine tvarka. Pataisyti matavimai neįtraukiami.</string>
+    <string name="growth_change">Pakeitimai tarp matavimų</string>
 </resources>

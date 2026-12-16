@@ -326,4 +326,7 @@
     <string name="road_costs">Tăng tốc độ dừng bằng cách sử dụng khoảng cách đường</string>
     <string name="road_costs_permission">Gửi điểm khởi đầu và điểm dừng đến dịch vụ cấu hình cho đến 24 tính toán tuyến đường?</string>
     <string name="road_costs_progress">Đang so sánh đường dẫn dùng bộ định tuyến...</string>
+    <string name="growth_by_tree">Đo độ lớn của cây này</string>
+    <string name="growth_compare_help">Chọn hai phép đo để so sánh giá trị của chúng theo thứ tự thời gian. Các phép đo được sửa đổi sẽ bị loại trừ.</string>
+    <string name="growth_change">Thay đổi giữa các đo đạc</string>
 </resources>

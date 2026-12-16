@@ -326,4 +326,7 @@
     <string name="road_costs">Yol məsafələri istifadə edərək dayanma əmrini yaxşılaşdır</string>
     <string name="road_costs_permission">24-ə qədər marşrut hesablamaları üçün başlanğıc və dayanacaqları qurulmuş xidmətə göndərmək istəyirsən?</string>
     <string name="road_costs_progress">Yol göstərmə motoru istifadə edilərək yollar müqayisə edilir...</string>
+    <string name="growth_by_tree">Bu ağac üçün böyümə ölçüləri</string>
+    <string name="growth_compare_help">İki ölçünü seçərək onların dəyərlərini kronoloji ardıcıllıqla müqayisə et. Düzəldilən ölçülər istisnadır.</string>
+    <string name="growth_change">Ölçülər arasında dəyişdir</string>
 </resources>

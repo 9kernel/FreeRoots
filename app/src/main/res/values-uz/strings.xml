@@ -326,4 +326,7 @@
     <string name="road_costs">Йўл масофаларини қўллаб тўхтатиш тартибини яхшилаш</string>
     <string name="road_costs_permission">24 тагача йўл ҳисоблаш учун танланган хизматга келиб чиқиш ва тўхташни юбориш керакми?</string>
     <string name="road_costs_progress">Йўллашиш мотори ёрдамида йўллар солиштирилмоқда…</string>
+    <string name="growth_by_tree">Бу дарахт учун ўсиш ўлчамлари</string>
+    <string name="growth_compare_help">Иккита ўлчашни танланг ва уларнинг қийматларини хронологик тартибда солиштиринг. Тўғриланган ўлчашлар чиқариб ташланмайди.</string>
+    <string name="growth_change">Ўлчамлар орасидаги ўзгариш</string>
 </resources>

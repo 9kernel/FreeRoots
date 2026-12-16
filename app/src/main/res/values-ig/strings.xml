@@ -326,4 +326,7 @@
     <string name="road_costs">Melite usoroiheomume nkwụsị site n\'iji n\'ebe okporo ụzọ dị nso</string>
     <string name="road_costs_permission">Ziga mmalite na nkwụsị na ọrụ ahaziela maka ihe karịrị 24 ụzọ ntụgharị?</string>
     <string name="road_costs_progress">Na-enyocha ụzọ ụzọ site na iji ụzọ ụzọ engine...</string>
+    <string name="growth_by_tree">Mkpụrụedemede nke mmepe maka tree a</string>
+    <string name="growth_compare_help">Họrọ mkpebi abụọ ka ịtụle valiu ha n\'ụzọ klọnọlọ́ọgụ. Mkpebi ndị a gbanwere ahapụghị ha.</string>
+    <string name="growth_change">Banye n\'etiti nhazi</string>
 </resources>

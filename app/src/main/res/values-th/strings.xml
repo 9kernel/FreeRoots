@@ -326,4 +326,7 @@
     <string name="road_costs">ปรับปรุงลำดับการหยุดโดยใช้ระยะทางทางหลวง</string>
     <string name="road_costs_permission">ส่งจุดเริ่มต้นและจุดจบไปยังบริการที่ปรับแต่งไว้เพื่อคำนวณเส้นทางได้สูงสุด 24 เส้นทางหรือไม่?</string>
     <string name="road_costs_progress">กำลังเปรียบเทียบเส้นทางโดยใช้กลไกเส้นทาง...</string>
+    <string name="growth_by_tree">การวัดการเติบโตของต้นไม้นี้</string>
+    <string name="growth_compare_help">เลือกค่าการวัดสองตัวเพื่อเปรียบเทียบค่าของมันตามลำดับเวลา ค่าที่ถูกแก้ไขจะถูกลบออกไป</string>
+    <string name="growth_change">เปลี่ยนระหว่างการวัด</string>
 </resources>

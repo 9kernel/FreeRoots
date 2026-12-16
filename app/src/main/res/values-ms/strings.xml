@@ -326,4 +326,7 @@
     <string name="road_costs">Meningkatkan arahan henti menggunakan jarak jalan</string>
     <string name="road_costs_permission">Hantar asal dan henti ke perkhidmatan yang dikonfigur untuk sehingga 24 pengiraan laluan?</string>
     <string name="road_costs_progress">Mengbandingkan laluan menggunakan enjin laluan...</string>
+    <string name="growth_by_tree">Ukuran pertumbuhan untuk pepohon ini</string>
+    <string name="growth_compare_help">Pilih dua pengukuran untuk membandingkan nilai mereka mengikut tertib kronologi. Pengukuran yang betul diketepikan.</string>
+    <string name="growth_change">Ubah antara pengukuran</string>
 </resources>

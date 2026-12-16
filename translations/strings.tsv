@@ -324,3 +324,6 @@ getting_started	Getting started	Primeiros passos
 road_costs	Improve stop order using road distances	Melhorar a ordem das paradas usando distâncias viárias
 road_costs_permission	Send the origin and stops to the configured service for up to 24 route calculations?	Enviar a origem e as paradas ao serviço configurado para até 24 cálculos de rota?
 road_costs_progress	Comparing routes using the routing engine…	Comparando rotas com o motor de roteamento…
+growth_by_tree	Growth measurements for this tree	Medições de crescimento desta árvore
+growth_compare_help	Select two measurements to compare their values in chronological order. Corrected measurements are excluded.	Selecione duas medições para comparar os valores em ordem cronológica. As medições corrigidas são excluídas.
+growth_change	Change between measurements	Variação entre as medições

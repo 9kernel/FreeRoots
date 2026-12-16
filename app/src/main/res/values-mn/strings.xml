@@ -326,4 +326,7 @@
     <string name="road_costs">Замын зайг ашиглан зогсох эрэмбэлэх</string>
     <string name="road_costs_permission">24 чиглэлийн тооцоололд тохируулсан үйлчилгээнд эх үүсвэр, зогсоолуудыг илгээнэ үү?</string>
     <string name="road_costs_progress">Замын хөдөлгөөний хөдөлгүүрийг ашиглан замыг харьцуулж байна...</string>
+    <string name="growth_by_tree">Энэ модны өсөлтийн хэмжээ</string>
+    <string name="growth_compare_help">Хоёр хэмжээсийг сонгож, хэмжилтийн дүнгүүдийг цаг хугацааны дэс дараалалтай харьцуулах. Засварласан хэмжээсүүдийг хасна.</string>
+    <string name="growth_change">Хэмжээний хооронд шилжих</string>
 </resources>

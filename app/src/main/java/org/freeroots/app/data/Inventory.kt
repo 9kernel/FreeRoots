@@ -270,6 +270,23 @@ interface InventoryDao {
     """)
     suspend fun growthMonths(species: String, offset: Int): List<GrowthMonth>
 
+    @Query("""
+        SELECT strftime('%Y-%m', timestamp / 1000.0, 'unixepoch', 'localtime') AS month,
+        AVG(heightCm) AS meanHeight, COUNT(heightCm) AS heightCount,
+        AVG(diameterCm) AS meanDiameter, COUNT(diameterCm) AS diameterCount
+        FROM CareEvent WHERE treeId = :tree AND (heightCm IS NOT NULL OR diameterCm IS NOT NULL)
+        AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)
+        GROUP BY month HAVING month IS NOT NULL ORDER BY month DESC LIMIT 120 OFFSET :offset
+    """)
+    suspend fun treeGrowthMonths(tree: String, offset: Int): List<GrowthMonth>
+
+    @Query("""
+        SELECT * FROM CareEvent WHERE treeId = :tree AND (heightCm IS NOT NULL OR diameterCm IS NOT NULL)
+        AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)
+        ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset
+    """)
+    suspend fun treeMeasurements(tree: String, offset: Int): List<CareEvent>
+
     @Query("SELECT COALESCE(SUM(count),0) AS seedlings, COALESCE(SUM(survivors),0) AS estimate, COUNT(survivors) AS estimatedGroups FROM PlantingBatch")
     suspend fun batchTotals(): BatchTotals
 

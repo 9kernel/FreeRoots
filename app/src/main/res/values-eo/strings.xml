@@ -326,4 +326,7 @@
     <string name="road_costs">Plibonigi la halt-ordon uzante voj-distancojn</string>
     <string name="road_costs_permission">Ĉu sendi la originon kaj haltojn al la agordita servo por ĝis 24 itineraj kalkuloj?</string>
     <string name="road_costs_progress">Komparante itinerojn uzante la itineran motoron...</string>
+    <string name="growth_by_tree">Mezuroj de kresko por tiu arbo</string>
+    <string name="growth_compare_help">Elektu du mezurojn por kompari iliajn valorojn laŭ kronologia ordo. Korektitaj mezuroj estas ekskluditaj.</string>
+    <string name="growth_change">Ŝanĝi inter mezuroj</string>
 </resources>

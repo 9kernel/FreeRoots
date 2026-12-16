@@ -326,4 +326,7 @@
     <string name="road_costs">सडक दुरी प्रयोग गरेर रोक्ने क्रम सुधार गर्नुहोस्</string>
     <string name="road_costs_permission">२४ मार्ग गणनाहरूका लागि कन्फिगर गरिएको सेवामा उत्पत्ति र रोक पठाउनुहुन्छ?</string>
     <string name="road_costs_progress">रूटिंग इन्जिन प्रयोग गरेर मार्ग तुलना गर्दैछ...</string>
+    <string name="growth_by_tree">यो ट्रीका लागि वृद्धि मापन</string>
+    <string name="growth_compare_help">समयक्रम अनुसार तिनका मानहरू तुलना गर्न दुई मापन चयन गर्नुहोस् । सुधार गरिएको मापनहरू बाहिर राखिएको छ ।</string>
+    <string name="growth_change">मापन बीच परिवर्तन गर्नुहोस्</string>
 </resources>

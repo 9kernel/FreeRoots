@@ -326,4 +326,7 @@
     <string name="road_costs">Fi àwọn ìṣàmúlò-ètò ìdárànmúlò-ètò pamọ́</string>
     <string name="road_costs_permission">Fi àwọn oríṣí àti àwọn ìparí sí àwọn iṣẹ́ àìṣàfilọ́lẹ̀ fún ìṣàmúlò-ètò ìṣàfilọ́lẹ̀ lọ́wọ́lọ́wọ́ lọ́wọ́lọ́wọ́</string>
     <string name="road_costs_progress">Àwọn Ìjánu-ìṣàfilọ́lẹ̀</string>
+    <string name="growth_by_tree">Àwọn ìṣàmúlò-ètò ìgbàdúnró fún ẹ̀yàn yìí</string>
+    <string name="growth_compare_help">Yan àwọn ìṣàmúlò-ètò mejì láti báwọn fálù wọn sọrọ nínú ìṣàmúlò-ètò ìṣàfarawé. Àwọn ìṣàmúlò-ètò ìṣàmúlò-ètò tí a pàṣẹ́ ní pàtó.</string>
+    <string name="growth_change">Àwọn ìṣàfarawé àwọn ìṣàmúlò-ètò</string>
 </resources>

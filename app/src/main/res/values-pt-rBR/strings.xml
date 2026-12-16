@@ -325,4 +325,7 @@
     <string name="road_costs">Melhorar a ordem das paradas usando distâncias viárias</string>
     <string name="road_costs_permission">Enviar a origem e as paradas ao serviço configurado para até 24 cálculos de rota?</string>
     <string name="road_costs_progress">Comparando rotas com o motor de roteamento…</string>
+    <string name="growth_by_tree">Medições de crescimento desta árvore</string>
+    <string name="growth_compare_help">Selecione duas medições para comparar os valores em ordem cronológica. As medições corrigidas são excluídas.</string>
+    <string name="growth_change">Variação entre as medições</string>
 </resources>

@@ -326,4 +326,7 @@
     <string name="road_costs">रस्त्याच्या अंतराचा वापर करून थांबण्याची क्रमवारी सुधारा</string>
     <string name="road_costs_permission">२४ मार्ग गणना करीता संयोजीत सेवा करीता ओरिजिन व थांबे पाठवायचे?</string>
     <string name="road_costs_progress">मार्गांकन इंजिन वापरुन मार्गांची तुलना करत आहे...</string>
+    <string name="growth_by_tree">या वृक्षासाठी वाढीचे माप</string>
+    <string name="growth_compare_help">कालानुक्रमे त्यांच्या मूल्यांची तुलना करण्याकरीता दोन माप निवडा. सुधारीत माप वगळले जातात.</string>
+    <string name="growth_change">माप अंतर्गत बदलवा</string>
 </resources>

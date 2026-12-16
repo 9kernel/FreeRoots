@@ -326,4 +326,7 @@
     <string name="road_costs">Жол аралығын пайдаланып, аялдамалардың ретін жақсарту</string>
     <string name="road_costs_permission">Бастау және аялдамаларды 24 жолды есептеу үшін бапталған қызметке жіберілсін бе?</string>
     <string name="road_costs_progress">Маршруттау тетігі арқылы маршруттарды салыстыру...</string>
+    <string name="growth_by_tree">Бұтақ өсу өлшемдері</string>
+    <string name="growth_compare_help">Хронологиялық ретімен салыстыратын екі өлшемін таңдаңыз. Түзеген өлшемдері қосылмайды.</string>
+    <string name="growth_change">Өлшеулер арасында ауысу</string>
 </resources>

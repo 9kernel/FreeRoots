@@ -326,4 +326,7 @@
     <string name="road_costs">Ukuphucula ulawulo lokuyeka usebenzisa umgama wendlela</string>
     <string name="road_costs_permission">Thumela isiqendu kunye nemivalo kwinkonzo emiselweyo ukuya kuthi ga kwi 24 yobalo lwendlela?</string>
     <string name="road_costs_progress">Ukuthelekiswa kweendlela usebenzisa i-enjini yolawulo…</string>
+    <string name="growth_by_tree">Ubungakanani bokukhula komthi</string>
+    <string name="growth_compare_help">Khetha iinjongo ezimbini zokuthelekiswa kwamaxabiso abo ngokulandelana kwexesha. Iinjongo ezilungisiweyo zilahliwe.</string>
+    <string name="growth_change">Tshintsha phakathi kweemeko</string>
 </resources>
