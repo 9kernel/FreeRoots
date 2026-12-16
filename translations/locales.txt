@@ -1,0 +1,5 @@
+en pt-BR pt-PT es fr de it nl sv da nb fi is pl cs sk hu ro bg el hr sr sl uk ru et lv lt ca eu gl ga cy sq mk
+zh-Hans zh-Hant ja ko hi bn ur pa gu mr ta te kn ml ne si th vi id ms fil km lo my mn
+ar he fa tr ku az ka hy kk uz ky
+sw am af zu xh so ha yo ig
+eo ht mi

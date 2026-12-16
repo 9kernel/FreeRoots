@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*-service-account*.json
+service-account*.json
+google-services.json
+key.properties
+dist/
+
+__pycache__/

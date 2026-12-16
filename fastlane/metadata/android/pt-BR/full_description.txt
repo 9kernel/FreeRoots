@@ -1,0 +1,5 @@
+Registre as árvores que você planta e cuida. Salve a posição quando houver GPS, anexe fotografias, registre visitas e planeje rotas para as árvores que precisam de manutenção.
+
+Organize o trabalho por projeto e área de plantio. Registre regas e outros cuidados em ordem cronológica. O inventário fica no dispositivo e funciona sem cadastro. Você pode usar mapas on-line ou baixar uma região quando houver conexão.
+
+Salve backups no local que escolher ou exporte registros para ferramentas de geoprocessamento e navegação. Você controla a inclusão de coordenadas e observações nos arquivos. O FreeRoots é de código aberto.

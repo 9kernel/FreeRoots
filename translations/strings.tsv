@@ -1,0 +1,312 @@
+app_name	FreeRoots	FreeRoots
+home	Home	Início
+trees	Trees	Árvores
+map	Map	Mapa
+routes	Routes	Rotas
+agenda	Agenda	Agenda
+menu	Menu	Menu
+journal	Field journal	Diário de campo
+projects	Projects	Projetos
+areas	Planting areas	Áreas de plantio
+species	Species	Espécies
+stats	Statistics	Estatísticas
+gallery	Photo timeline	Evolução fotográfica
+backup	Backup and restore	Backup e restauração
+export	Export	Exportar
+settings	Settings	Configurações
+help	Help and about	Ajuda e sobre
+dashboard_intro	Your field notebook	Seu caderno de campo
+dashboard_subtitle	Record plantings and keep track of the care they need.	Registre plantios e acompanhe os cuidados de que precisam.
+add_tree	New planting	Novo plantio
+sequence_planting	Plant in sequence	Plantio em sequência
+nearby	Nearby trees	Árvores próximas
+recent	Recent plantings	Plantios recentes
+active_projects	Projects	Projetos
+empty_trees	No trees found.	Nenhuma árvore encontrada.
+empty_items	No records yet.	Nenhum registro por enquanto.
+total	Total	Total
+alive	Alive	Vivas
+survival	Survival	Sobrevivência
+water_due	Watering due	Regas pendentes
+maintenance_due	Late maintenance	Manutenções atrasadas
+backup_never	No backup recorded	Nenhum backup registrado
+last_backup	Last backup · %1$s	Último backup · %1$s
+search	Search by name, species, or tag	Buscar por nome, espécie ou etiqueta
+search_action	Search	Buscar
+filters	Filters	Filtros
+active	Active	Ativas
+archived	Archived	Arquivadas
+by_name	Sort by name	Ordenar por nome
+all	All	Todos
+select	Select	Selecionar
+selected	Selected · %1$d	Selecionadas · %1$d
+archive	Archive	Arquivar
+unarchive	Unarchive	Desarquivar
+next_page	Load more	Carregar mais
+edit	Edit	Editar
+save	Save	Salvar
+cancel	Cancel	Cancelar
+close	Close	Fechar
+back	Back	Voltar
+done	Done	Concluído
+name	Name or field ID	Nome ou identificação de campo
+common	Common name	Nome popular
+scientific	Scientific name	Nome científico
+planted	Planting date (YYYY-MM-DD)	Data de plantio (AAAA-MM-DD)
+approximate	Approximate planting date	Data de plantio aproximada
+height	Height (cm)	Altura (cm)
+diameter	Diameter (cm)	Diâmetro (cm)
+origin	Seedling source	Origem da muda
+latitude	Latitude	Latitude
+longitude	Longitude	Longitude
+altitude	Altitude (m)	Altitude (m)
+accuracy	GPS accuracy · %1$s m	Precisão do GPS · %1$s m
+gps_fix	GPS fix · %1$s	Posição GPS · %1$s
+reference	Landmark	Referência física
+address	Address	Endereço
+project	Project	Projeto
+area	Area	Área
+notes	Notes	Observações
+soil	Soil	Solo
+light	Light conditions	Luminosidade
+health	Health	Saúde
+watering_interval	Watering interval (days)	Intervalo de rega (dias)
+litres	Water (litres)	Água (litros)
+next_water	Next watering (YYYY-MM-DD)	Próxima rega (AAAA-MM-DD)
+next_maintenance	Next maintenance (YYYY-MM-DD)	Próxima manutenção (AAAA-MM-DD)
+tags	Tags	Etiquetas
+unknown	Unknown	Desconhecida
+stressed	Stressed	Com sinais de estresse
+dead	Dead	Mortas
+missing	Not located	Não localizadas
+removed	Removed	Removidas
+none	None	Nenhum
+record_saved	Saved	Salvo
+invalid_input	Check required fields, numbers, dates, and coordinates.	Verifique os campos obrigatórios, números, datas e coordenadas.
+operation_failed	Could not finish the operation.	Não foi possível concluir a operação.
+gps	Use GPS	Usar GPS
+gps_wait	Waiting for a location fix…	Aguardando posição…
+gps_disabled	Enable device location and try again.	Ative a localização do dispositivo e tente novamente.
+gps_denied	Location permission is unavailable. Coordinates can be entered manually.	A permissão de localização não está disponível. As coordenadas podem ser informadas manualmente.
+gps_failed	No recent position. Move to an open area or enter coordinates manually.	Sem posição recente. Vá para um local aberto ou informe as coordenadas manualmente.
+choose_point	Pick a point on the map	Selecionar um ponto no mapa
+point_help	Tap the map to set the coordinates.	Toque no mapa para definir as coordenadas.
+coordinates	%1$s, %2$s	%1$s, %2$s
+no_position	Location not recorded	Localização não registrada
+planting_number	Planting no. %1$d	Plantio nº %1$d
+tree_summary	%1$s · %2$s	%1$s · %2$s
+species_unknown	Species unknown	Espécie desconhecida
+add_event	Add event	Adicionar evento
+timeline	Timeline	Linha do tempo
+event_type	Event type	Tipo de evento
+event_time	Date and time (YYYY-MM-DD HH:MM)	Data e hora (AAAA-MM-DD HH:MM)
+event_planting	Planting	Plantio
+event_watering	Watering	Rega
+event_fertilizing	Fertilizing	Adubação
+event_pruning	Pruning	Poda
+event_measurement	Measurement	Medição
+event_inspection	Inspection	Inspeção
+event_photo	Photo	Fotografia
+event_flowering	Flowering	Floração
+event_fruiting	Fruiting	Frutificação
+event_germination	Germination	Germinação
+event_protection	Install protection	Instalar proteção
+event_protection_removal	Remove protection	Remover proteção
+event_pest_control	Pest control	Controle de pragas
+event_biodiversity	Biodiversity	Biodiversidade
+event_damage	Damage	Danos
+event_transplant	Transplant	Transplante
+event_relocation	Relocation	Mudança de localização
+event_replanting	Replanting	Replantio
+event_death	Death	Morte
+event_removal	Removal	Remoção
+event_note	Note	Anotação
+event_rain	Rain	Chuva
+amount	Amount	Quantidade
+correct	Correct record	Corrigir registro
+correction	Correction	Correção
+photo	Photo	Fotografia
+photos	Photos	Fotografias
+take_photo	Take photo	Capturar foto
+choose_photos	Import photos	Importar fotos
+photo_quality	Photo quality (%)	Qualidade da foto (%)
+remove_photo	Delete photo	Excluir foto
+photo_delete_confirm	Delete this photo permanently?	Excluir permanentemente esta fotografia?
+compare	Compare photos	Comparar fotografias
+compare_slider	Before and after	Antes e depois
+navigation	Orientation	Orientação
+external_navigation	Open in a navigation app	Abrir em aplicativo de navegação
+no_navigation_app	No navigation app can open these coordinates.	Nenhum aplicativo de navegação pode abrir essas coordenadas.
+radius	Search radius (m)	Raio de busca (m)
+distance	%1$s m straight-line	%1$s m em linha reta
+bearing	Bearing · %1$s°	Azimute · %1$s°
+relative_bearing	Direction relative to device · %1$s°	Direção em relação ao dispositivo · %1$s°
+sensor_unavailable	Compass sensor unavailable. Use the bearing and field landmarks.	Sensor de bússola indisponível. Use o azimute e as referências de campo.
+compass_help	Keep the phone level. Device readings vary near metal and when GPS is imprecise.	Mantenha o celular nivelado. As leituras variam perto de metal e quando o GPS é impreciso.
+origin_point	Route origin	Origem da rota
+current_position	Current position	Posição atual
+route_targets	Choose stops	Escolher paradas
+route_due	Due for care	Cuidados pendentes
+round_trip	Return to start	Retornar à origem
+mode	Travel mode	Modo de deslocamento
+walking	Walking	A pé
+cycling	Cycling	Bicicleta
+driving	Driving	Automóvel
+strategy	Stop order	Ordem das paradas
+shortest	Shortest estimate	Menor percurso estimado
+priority	Care priority	Prioridade de cuidados
+custom_order	Selection order	Ordem de seleção
+plan_route	Plan route	Planejar rota
+start_route	Start route	Iniciar rota
+route_estimate	%1$d stops · %2$s km straight-line	%1$d paradas · %2$s km em linha reta
+route_time	%1$d min travel estimate · %2$d min for care	%1$d min de deslocamento estimado · %2$d min de cuidados
+route_water	Water to carry · %1$s L	Água para levar · %1$s L
+care_minutes	Care minutes per stop	Minutos de cuidado por parada
+water_capacity	Water carrying capacity (L)	Capacidade de transporte de água (L)
+capacity_exceeded	Planned water exceeds the carrying capacity.	A água planejada ultrapassa a capacidade de transporte.
+route_finished	Route complete	Rota concluída
+adjourn	Postpone visit	Adiar visita
+skip	Skip stop	Pular parada
+arrived	Record arrival	Registrar chegada
+stop_done	Finish stop	Concluir parada
+pause	Pause	Pausar
+resume	Resume	Retomar
+end_route	End route	Encerrar rota
+near_stop	Near this stop	Perto desta parada
+offline_map	Local overlay	Registros locais
+online_map	Online basemap	Mapa-base on-line
+maps_consent	Online maps request tiles for the displayed region. Tap to enable them.	Mapas on-line solicitam blocos da região exibida. Toque para ativar.
+map_attribution	OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors	OpenFreeMap · © OpenMapTiles · © colaboradores do OpenStreetMap
+map_text	List of mapped trees	Lista de árvores no mapa
+map_failed	Map style unavailable. The local records are still available.	Estilo do mapa indisponível. Os registros locais continuam disponíveis.
+map_limit	Showing up to %1$d recent mapped trees.	Exibindo até %1$d árvores recentes com localização.
+agenda_add	New activity	Nova atividade
+today	Today	Hoje
+upcoming	Upcoming	Próximas
+week	Week	Semana
+month	Month	Mês
+late	Overdue	Atrasadas
+completed	Completed	Concluídas
+schedule_date	Date (YYYY-MM-DD)	Data (AAAA-MM-DD)
+complete_activity	Complete activity	Concluir atividade
+care_reminders	Care reminders	Lembretes de cuidados
+reminder_summary	%1$d waterings · %2$d late maintenance items · %3$d activities	%1$d regas · %2$d manutenções atrasadas · %3$d atividades
+enable_reminders	Enable reminders	Ativar lembretes
+create_project	New project	Novo projeto
+create_area	New area	Nova área
+create_batch	New planting group	Novo grupo de plantio
+individualize	Record an individual tree	Registrar árvore individual
+parent_area	Parent area	Área superior
+area_geometry	Boundary points (latitude, longitude per line)	Pontos do contorno (latitude, longitude por linha)
+seedling_count	Seedling count	Quantidade de mudas
+survivor_estimate	Estimated survivors	Estimativa de sobreviventes
+batch_summary	%1$d seedlings · %2$s	%1$d mudas · %2$s
+description	Description	Descrição
+create_species	New species	Nova espécie
+family	Family	Família
+genus	Genus	Gênero
+native_origin	Geographic origin	Origem geográfica
+synonyms	Synonyms	Sinônimos
+different_species	Species recorded	Espécies registradas
+watering_count	Waterings recorded	Regas registradas
+total_water	Water recorded (L)	Água registrada (L)
+stat_line	%1$s · %2$s	%1$s · %2$s
+backup_create	Create backup	Criar backup
+backup_restore	Merge a backup	Mesclar um backup
+backup_photos	Include photos	Incluir fotografias
+password	Backup password (optional)	Senha do backup (opcional)
+restore_explain	Records are merged by UUID. Existing records keep their current values.	Os registros são mesclados por UUID. Dados existentes mantêm seus valores atuais.
+restore_summary	%1$d trees added · %2$d existing trees retained	%1$d árvores adicionadas · %2$d árvores existentes preservadas
+restore_failed	The backup could not be restored. Check the file and password.	Não foi possível restaurar o backup. Verifique o arquivo e a senha.
+include_coordinates	Include coordinates	Incluir coordenadas
+include_notes	Include notes	Incluir observações
+format	Format	Formato
+export_create	Save export	Salvar exportação
+language	Language	Idioma
+system_default	System default	Padrão do sistema
+theme	Theme	Tema
+theme_light	Light	Claro
+theme_dark	Dark	Escuro
+network	Allow online maps	Permitir mapas on-line
+local_only	External network features are off by default. Online maps cannot access your inventory.	Os recursos externos ficam desativados por padrão e não recebem seu inventário.
+erase	Erase all local data	Apagar todos os dados locais
+erase_confirm	Permanently erase the local inventory and app settings? Exports already saved through the file picker remain in place.	Apagar permanentemente o inventário e as configurações locais? Exportações já salvas pelo seletor de arquivos permanecem disponíveis.
+education	Choose species suited to your local ecosystem. Check for invasive species, buried infrastructure, land ownership, protected areas and required permissions. Plan follow-up care and share water responsibly.	Escolha espécies adequadas ao ecossistema local. Verifique espécies invasoras, infraestrutura subterrânea, propriedade do terreno, áreas protegidas e autorizações. Planeje a manutenção e use a água com responsabilidade.
+about_text	FreeRoots is a local field notebook. Your inventory stays on this device unless you export or share it.	FreeRoots é um caderno de campo local. Seu inventário fica neste dispositivo até você exportá-lo ou compartilhá-lo.
+offline_regions	Offline regions	Regiões off-line
+download_region	Download map area	Baixar região do mapa
+download_visible	Download visible area	Baixar área visível
+region_name	Region name	Nome da região
+min_zoom	Minimum zoom	Zoom mínimo
+max_zoom	Maximum zoom	Zoom máximo
+download_estimate	%1$d tiles · estimated %2$s MB	%1$d blocos · estimativa de %2$s MB
+download_progress	%1$d of %2$d tiles	%1$d de %2$d blocos
+import_map	Import raster MBTiles	Importar MBTiles raster
+region_delete	Delete region	Excluir região
+region_update	Update region	Atualizar região
+region_delete_confirm	Delete the downloaded map area?	Excluir a região baixada?
+saved_size	Stored · %1$s MB	Armazenamento · %1$s MB
+offline_region_notice	Offline maps use a simplified basemap. Downloads are limited to 3,000 tiles and 50 MB per region.	Mapas off-line usam uma base simplificada. Os downloads são limitados a 3.000 blocos e 50 MB por região.
+interchange	Import and export	Importação e exportação
+share	Share export	Compartilhar exportação
+import_data	Import inventory file	Importar arquivo de inventário
+import_failed	The inventory file could not be read. Check the chosen format.	Não foi possível ler o inventário. Verifique o formato selecionado.
+days_of_week	Weekdays	Dias da semana
+watering_end	End watering (YYYY-MM-DD)	Encerrar regas (AAAA-MM-DD)
+watering_suspended	Suspend watering until (YYYY-MM-DD)	Suspender regas até (AAAA-MM-DD)
+watering_time	Preferred watering time (HH:MM)	Horário preferencial de rega (HH:MM)
+advance_days	Reminder days in advance	Antecedência do lembrete em dias
+units	Units	Unidades
+metric	Metric	Métrico
+us_units	US customary	Unidades dos EUA
+imperial	Imperial with UK gallons	Imperial com galão britânico
+length_value	%1$s %2$s	%1$s %2$s
+height_label	Height	Altura
+diameter_label	Diameter	Diâmetro
+water_label	Water	Água
+field_unit	%1$s (%2$s)	%1$s (%2$s)
+measured_distance	%1$s %2$s straight-line	%1$s %2$s em linha reta
+unit_m	m	m
+unit_cm	cm	cm
+unit_km	km	km
+unit_ft	ft	pés
+unit_in	in	pol
+unit_mi	mi	mi
+unit_l	L	L
+unit_us_gal	US gal	gal EUA
+unit_uk_gal	imp gal	gal imp
+download_start	Preparing download…	Preparando download…
+map_legend	Green · alive; ochre · other states; rust · dead or removed; blue · care due.	Verde · viva; ocre · outros estados; terra · morta ou removida; azul · cuidado pendente.
+routing_engine	Routing engine	Motor de roteamento
+routing_estimated	Straight-line estimate	Estimativa em linha reta
+routing_offline	BRouter on this device	BRouter neste dispositivo
+routing_online	Configured HTTPS routing service	Serviço de rotas HTTPS configurado
+routing_url	BRouter-compatible HTTPS endpoint	Endpoint HTTPS compatível com BRouter
+routing_permission	Send the origin and the stops of this route to the configured service?	Enviar a origem e as paradas desta rota ao serviço configurado?
+routing_fallback	Road or trail routing unavailable. Showing the straight-line estimate.	Rota por ruas ou trilhas indisponível. Exibindo a estimativa em linha reta.
+routing_real	%1$d stops · %2$s %3$s by roads or trails	%1$d paradas · %2$s %3$s por ruas ou trilhas
+route_export	Export current route as GPX	Exportar rota atual em GPX
+water_points	Water supply points	Pontos de abastecimento de água
+new_water_point	Add water supply point	Adicionar ponto de abastecimento
+saved_origins	Saved origins	Origens salvas
+new_origin	Save an origin	Salvar uma origem
+stats_planting_month	Plantings by month	Plantios por mês
+stats_care	Recorded care	Cuidados registrados
+stats_estimated	Estimated survivors	Estimativa de sobreviventes
+stats_batch_count	Seedlings in grouped plantings	Mudas em plantios coletivos
+species_lookup	Search GBIF online	Buscar no GBIF on-line
+species_lookup_prompt	Send the scientific name to GBIF to find taxa?	Enviar o nome científico ao GBIF para encontrar táxons?
+species_source	Source · GBIF	Fonte · GBIF
+no_results	No results found.	Nenhum resultado encontrado.
+backup_reminder	Remind me to back up	Lembrar de fazer backup
+backup_notice	Create a new FreeRoots backup to protect your field records.	Crie um backup do FreeRoots para proteger seus registros de campo.
+offline_mode	Block external connections	Bloquear conexões externas
+audio	Audio notes	Notas de áudio
+audio_record	Record audio	Gravar áudio
+audio_stop	Finish recording	Concluir gravação
+audio_recording	Recording audio…	Gravando áudio…
+audio_play	Play audio	Reproduzir áudio
+audio_delete	Delete recording	Excluir gravação
+audio_denied	Microphone permission is unavailable.	A permissão do microfone não está disponível.
+backup_audio	Include audio notes	Incluir notas de áudio
+details	More planting details	Mais detalhes do plantio

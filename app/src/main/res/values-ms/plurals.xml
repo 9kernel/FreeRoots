@@ -1,0 +1,5 @@
+<resources>
+    <plurals name="batch_plants">
+        <item quantity="other">%1$d anak benih · %2$s</item>
+    </plurals>
+</resources>

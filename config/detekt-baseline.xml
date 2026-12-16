@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:Interchange.kt$Interchange$private fun csvRows(text: String): Sequence&lt;List&lt;String&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:Interchange.kt$Interchange$private fun xmlTrees(text: String, gpx: Boolean): List&lt;Tree&gt;</ID>
+    <ID>CyclomaticComplexMethod:MapRoutes.kt$internal fun MainActivity.mapScreen(region: OfflineRegion? = null)</ID>
+    <ID>CyclomaticComplexMethod:MapRoutes.kt$internal fun MainActivity.nearbyScreen()</ID>
+    <ID>CyclomaticComplexMethod:MapRoutes.kt$internal fun MainActivity.routeScreen(initial: List&lt;String&gt; = emptyList())</ID>
+    <ID>CyclomaticComplexMethod:MapRoutes.kt$private fun MainActivity.renderMap(online: Boolean, trees: List&lt;Tree&gt;, areas: List&lt;PlantingArea&gt;, route: List&lt;Point&gt;, parent: LinearLayout, region: OfflineRegion?)</ID>
+    <ID>CyclomaticComplexMethod:OfflineRegions.kt$OfflineRegions$suspend fun import(name: String, uri: Uri): OfflineRegion</ID>
+    <ID>CyclomaticComplexMethod:Organization.kt$internal fun MainActivity.agendaScreen(index: Int = 0)</ID>
+    <ID>CyclomaticComplexMethod:PortableData.kt$PortableData$private suspend fun merge(data: InventorySnapshot, entries: Map&lt;String, File&gt;): Pair&lt;Int, Int&gt;</ID>
+    <ID>CyclomaticComplexMethod:PortableData.kt$PortableData$suspend fun export(uri: Uri, format: ExportFormat, includeLocation: Boolean, includeNotes: Boolean, treeIds: Set&lt;String&gt;? = null)</ID>
+    <ID>CyclomaticComplexMethod:TreeScreens.kt$internal fun MainActivity.eventEditor( tree: Tree? = null, kind: EventKind = EventKind.NOTE, area: PlantingArea? = null, correction: CareEvent? = null, plan: ActivityPlan? = null, clearMaintenance: Boolean = false, after: () -&gt; Unit )</ID>
+    <ID>CyclomaticComplexMethod:TreeScreens.kt$internal fun MainActivity.journalScreen(tree: Tree? = null, area: PlantingArea? = null, project: Project? = null, returnTo: () -&gt; Unit = { openTab(R.string.home) })</ID>
+    <ID>CyclomaticComplexMethod:TreeScreens.kt$internal fun MainActivity.treeEditor( tree: Tree? = null, sequence: Boolean = false, defaults: Tree? = null, returnTo: () -&gt; Unit )</ID>
+    <ID>MatchingDeclarationName:Units.kt$Measure</ID>
+    <ID>NestedBlockDepth:OfflineRegions.kt$OfflineRegions$private fun request(url: String, limit: Int): ByteArray</ID>
+    <ID>SwallowedException:AudioScreen.kt$error: Exception</ID>
+    <ID>SwallowedException:MainActivity.kt$MainActivity$error: IllegalArgumentException</ID>
+    <ID>SwallowedException:MainActivity.kt$MainActivity$error: java.time.DateTimeException</ID>
+    <ID>SwallowedException:MapRoutes.kt$error: Exception</ID>
+    <ID>SwallowedException:MapRoutes.kt$error: android.content.ActivityNotFoundException</ID>
+    <ID>SwallowedException:MapRoutes.kt$error: kotlinx.coroutines.TimeoutCancellationException</ID>
+    <ID>SwallowedException:MediaScreens.kt$error: android.content.ActivityNotFoundException</ID>
+    <ID>TooGenericExceptionCaught:AudioScreen.kt$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt$MainActivity$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:MapRoutes.kt$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:OfflineRegions.kt$OfflineRegions$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:OfflineScreens.kt$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:PhotoFiles.kt$PhotoFiles$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:PortableData.kt$PortableData$error: Exception</ID>
+    <ID>WildcardImport:BRouterProvider.kt$import kotlinx.serialization.json.*</ID>
+    <ID>WildcardImport:CareNotifications.kt$import androidx.work.*</ID>
+    <ID>WildcardImport:FieldMath.kt$import kotlin.math.*</ID>
+    <ID>WildcardImport:GbifCatalog.kt$import kotlinx.serialization.json.*</ID>
+    <ID>WildcardImport:Interchange.kt$import kotlinx.serialization.json.*</ID>
+    <ID>WildcardImport:Inventory.kt$import androidx.room.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import android.widget.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import java.time.*</ID>
+    <ID>WildcardImport:MainActivity.kt$import org.freeroots.app.data.*</ID>
+    <ID>WildcardImport:MapRoutes.kt$import org.freeroots.app.data.*</ID>
+    <ID>WildcardImport:MapRoutes.kt$import org.freeroots.core.*</ID>
+    <ID>WildcardImport:MapRoutes.kt$import org.maplibre.android.style.expressions.Expression.*</ID>
+    <ID>WildcardImport:MapRoutes.kt$import org.maplibre.android.style.layers.PropertyFactory.*</ID>
+    <ID>WildcardImport:OfflineRegions.kt$import kotlinx.serialization.json.*</ID>
+    <ID>WildcardImport:Organization.kt$import org.freeroots.app.data.*</ID>
+    <ID>WildcardImport:PortableData.kt$import org.freeroots.app.data.*</ID>
+    <ID>WildcardImport:TileRegion.kt$import kotlin.math.*</ID>
+    <ID>WildcardImport:TreeScreens.kt$import org.freeroots.app.data.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

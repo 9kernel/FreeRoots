@@ -1,0 +1,321 @@
+package org.freeroots.app.data
+
+import android.content.Context
+import androidx.room.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.Serializable
+import org.freeroots.core.Point
+import java.time.Instant
+import java.time.LocalDate
+import java.util.UUID
+
+fun newId(): String = UUID.randomUUID().toString()
+fun today(): String = LocalDate.now().toString()
+
+@Serializable
+enum class Health { UNKNOWN, ALIVE, STRESSED, DEAD, REMOVED, MISSING }
+
+@Serializable
+enum class EventKind {
+    PLANTING, WATERING, FERTILIZING, PRUNING, MEASUREMENT, INSPECTION, PHOTO,
+    FLOWERING, FRUITING, GERMINATION, PROTECTION, PROTECTION_REMOVAL, PEST_CONTROL,
+    BIODIVERSITY, DAMAGE, TRANSPLANT, RELOCATION, REPLANTING, DEATH, REMOVAL, NOTE, RAIN
+}
+
+@Serializable
+@Entity
+data class Project(@PrimaryKey val id: String = newId(), val name: String, val description: String, val start: String = today())
+
+@Serializable
+@Entity(
+    foreignKeys = [
+        ForeignKey(entity = Project::class, parentColumns = ["id"], childColumns = ["projectId"]),
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["parentId"])
+    ],
+    indices = [Index("projectId"), Index("parentId")]
+)
+data class PlantingArea(
+    @PrimaryKey val id: String = newId(), val name: String, val projectId: String?,
+    val parentId: String? = null, val geometry: String = "", val notes: String = ""
+)
+
+@Serializable
+@Entity
+data class Species(
+    @PrimaryKey val id: String = newId(), val scientific: String, val common: String,
+    val family: String = "", val genus: String = "", val origin: String = "", val synonyms: String = "", val source: String? = null
+)
+
+@Serializable
+@Entity(
+    foreignKeys = [ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"])],
+    indices = [Index("areaId")]
+)
+data class PlantingBatch(
+    @PrimaryKey val id: String = newId(), val areaId: String, val count: Int, val species: String,
+    val date: String = today(), val survivors: Int? = null
+)
+
+@Serializable
+@Entity(
+    foreignKeys = [
+        ForeignKey(entity = Project::class, parentColumns = ["id"], childColumns = ["projectId"]),
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"]),
+        ForeignKey(entity = PlantingBatch::class, parentColumns = ["id"], childColumns = ["batchId"])
+    ],
+    indices = [Index("projectId"), Index("areaId"), Index("batchId"), Index(value = ["archived", "latitude", "longitude"]),
+        Index(value = ["archived", "date", "id"]), Index("nextWater"), Index("maintenance")]
+)
+data class Tree(
+    @PrimaryKey val id: String = newId(), val name: String, val sequence: Long = 0,
+    val common: String = "", val scientific: String = "", val date: String = today(),
+    val approximate: Boolean = false, val heightCm: Double? = null, val diameterCm: Double? = null,
+    val origin: String = "", val latitude: Double? = null, val longitude: Double? = null,
+    val altitude: Double? = null, val accuracy: Float? = null, val reference: String = "",
+    val address: String = "", val projectId: String? = null, val areaId: String? = null,
+    val batchId: String? = null, val notes: String = "", val soil: String = "", val light: String = "",
+    val health: Health = Health.UNKNOWN, val waterDays: Long? = null, val litres: Double? = null,
+    val nextWater: String? = null, val maintenance: String? = null, val tags: String = "",
+    val archived: Boolean = false, val wateringWeekdays: String = "", val waterEnd: String? = null,
+    val waterSuspendedUntil: String? = null, val waterTime: String? = null, val reminderAdvance: Int = 0
+) {
+    fun point(): Point? = latitude?.let { lat -> longitude?.let { Point(lat, it) } }
+}
+
+@Serializable
+@Entity(
+    foreignKeys = [
+        ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"]),
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"])
+    ],
+    indices = [Index(value = ["treeId", "timestamp", "id"], orders = [Index.Order.ASC, Index.Order.DESC, Index.Order.ASC]),
+        Index(value = ["areaId", "timestamp"]), Index(value = ["timestamp", "id"], orders = [Index.Order.DESC, Index.Order.ASC]),
+        Index("corrects")]
+)
+data class CareEvent(
+    @PrimaryKey val id: String = newId(), val treeId: String? = null, val areaId: String? = null,
+    val kind: EventKind, val timestamp: Long = Instant.now().toEpochMilli(), val notes: String = "",
+    val amount: Double? = null, val heightCm: Double? = null, val diameterCm: Double? = null,
+    val latitude: Double? = null, val longitude: Double? = null, val corrects: String? = null
+)
+
+@Serializable
+@Entity(
+    foreignKeys = [
+        ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"]),
+        ForeignKey(entity = CareEvent::class, parentColumns = ["id"], childColumns = ["eventId"]),
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"])
+    ],
+    indices = [Index(value = ["treeId", "timestamp"]), Index("eventId"), Index("areaId")]
+)
+data class Photo(
+    @PrimaryKey val id: String = newId(), val treeId: String?, val eventId: String? = null,
+    val areaId: String? = null, val timestamp: Long = Instant.now().toEpochMilli()
+)
+
+@Serializable
+@Entity(foreignKeys = [ForeignKey(entity = CareEvent::class, parentColumns = ["id"], childColumns = ["eventId"])],
+    indices = [Index("eventId")])
+data class AudioNote(@PrimaryKey val id: String = newId(), val eventId: String, val timestamp: Long = Instant.now().toEpochMilli())
+
+@Serializable
+@Entity(foreignKeys = [
+    ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"])
+], indices = [Index("treeId"), Index(value = ["done", "date"])])
+data class ActivityPlan(
+    @PrimaryKey val id: String = newId(), val treeId: String? = null, val kind: EventKind,
+    val date: String, val notes: String = "", val done: Boolean = false
+)
+
+@Serializable
+@Entity(indices = [Index("water")])
+data class RoutePoint(@PrimaryKey val id: String = newId(), val label: String, val latitude: Double, val longitude: Double,
+    val water: Boolean, val notes: String = "") {
+    fun point() = Point(latitude, longitude)
+}
+
+data class Totals(val total: Int, val alive: Int, val dead: Int, val removed: Int, val missing: Int, val unknown: Int,
+    val waterDue: Int, val maintenanceDue: Int, val species: Int)
+data class WaterTotals(val count: Int, val litres: Double)
+data class GroupCount(val label: String, val count: Int)
+data class BatchTotals(val seedlings: Long, val estimate: Long, val estimatedGroups: Int)
+
+@Dao
+interface InventoryDao {
+    @Query("""
+        SELECT * FROM Tree WHERE archived = :archived AND
+        (name LIKE :query ESCAPE '\' OR scientific LIKE :query ESCAPE '\' OR
+        common LIKE :query ESCAPE '\' OR tags LIKE :query ESCAPE '\')
+        AND (:health IS NULL OR health = :health)
+        AND (:project IS NULL OR projectId = :project)
+        AND (:area IS NULL OR areaId = :area)
+        ORDER BY CASE WHEN :byName THEN name END COLLATE NOCASE, date DESC, id LIMIT :limit OFFSET :offset
+    """)
+    suspend fun search(query: String, archived: Boolean, health: Health?, project: String?, area: String?,
+        byName: Boolean, limit: Int, offset: Int): List<Tree>
+
+    @Query("SELECT * FROM Tree WHERE id = :id")
+    suspend fun tree(id: String): Tree?
+
+    @Query("SELECT COALESCE(MAX(sequence), 0) + 1 FROM Tree")
+    suspend fun nextSequence(): Long
+
+    @Query("SELECT * FROM Tree WHERE archived = 0 AND latitude BETWEEN :south AND :north AND ((:west <= :east AND longitude BETWEEN :west AND :east) OR (:west > :east AND (longitude >= :west OR longitude <= :east))) ORDER BY latitude, longitude, id LIMIT :limit OFFSET :offset")
+    suspend fun spatial(south: Double, north: Double, west: Double, east: Double, limit: Int, offset: Int): List<Tree>
+
+    @Query("SELECT * FROM Tree WHERE archived = 0 AND latitude IS NOT NULL AND longitude IS NOT NULL ORDER BY date DESC, id LIMIT :limit")
+    suspend fun mapped(limit: Int): List<Tree>
+
+    @Query("SELECT * FROM Tree WHERE archived = 0 AND latitude IS NOT NULL AND longitude IS NOT NULL AND (nextWater <= :today OR maintenance <= :today) ORDER BY COALESCE(nextWater, maintenance) LIMIT :limit")
+    suspend fun dueOnMap(today: String, limit: Int): List<Tree>
+
+    @Query("""
+        SELECT COUNT(*) AS total, COUNT(CASE WHEN health IN ('ALIVE','STRESSED') THEN 1 END) AS alive,
+        COUNT(CASE WHEN health = 'DEAD' THEN 1 END) AS dead, COUNT(CASE WHEN health = 'REMOVED' THEN 1 END) AS removed,
+        COUNT(CASE WHEN health = 'MISSING' THEN 1 END) AS missing, COUNT(CASE WHEN health = 'UNKNOWN' THEN 1 END) AS unknown,
+        COUNT(CASE WHEN nextWater <= :date THEN 1 END) AS waterDue,
+        COUNT(CASE WHEN maintenance < :date THEN 1 END) AS maintenanceDue,
+        COUNT(DISTINCT NULLIF(TRIM(scientific), '') COLLATE NOCASE) AS species FROM Tree WHERE archived = 0
+    """)
+    suspend fun totals(date: String): Totals
+
+    @Query("SELECT COUNT(*) AS count, COALESCE(SUM(amount), 0.0) AS litres FROM CareEvent WHERE kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
+    suspend fun waterTotals(): WaterTotals
+
+    @Query("SELECT timestamp FROM CareEvent WHERE treeId = :tree AND kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) ORDER BY timestamp DESC LIMIT 1")
+    suspend fun latestWatering(tree: String): Long?
+
+    @Query("UPDATE Tree SET maintenance = :date WHERE id = :tree")
+    suspend fun rescheduleMaintenance(tree: String, date: String)
+
+    @Query("SELECT * FROM CareEvent ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
+    suspend fun generalEvents(offset: Int): List<CareEvent>
+
+    @Query("SELECT * FROM CareEvent WHERE treeId = :tree ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
+    suspend fun treeEvents(tree: String, offset: Int): List<CareEvent>
+
+    @Query("SELECT * FROM CareEvent WHERE areaId = :area OR treeId IN (SELECT id FROM Tree WHERE areaId = :area) ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
+    suspend fun areaEvents(area: String, offset: Int): List<CareEvent>
+
+    @Query("SELECT * FROM CareEvent WHERE treeId IN (SELECT id FROM Tree WHERE projectId = :project) OR areaId IN (SELECT id FROM PlantingArea WHERE projectId = :project) ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
+    suspend fun projectEvents(project: String, offset: Int): List<CareEvent>
+
+    suspend fun events(tree: String?, area: String?, project: String?, offset: Int): List<CareEvent> = when {
+        tree != null -> treeEvents(tree, offset)
+        area != null -> areaEvents(area, offset)
+        project != null -> projectEvents(project, offset)
+        else -> generalEvents(offset)
+    }
+
+    @Query("SELECT * FROM Photo WHERE (:tree IS NULL OR treeId = :tree) AND (:area IS NULL OR areaId = :area) AND (:event IS NULL OR eventId = :event) ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
+    suspend fun photos(tree: String?, area: String?, event: String?, offset: Int): List<Photo>
+
+    @Query("SELECT * FROM Project ORDER BY name COLLATE NOCASE")
+    suspend fun projects(): List<Project>
+
+    @Query("SELECT * FROM PlantingArea ORDER BY name COLLATE NOCASE")
+    suspend fun areas(): List<PlantingArea>
+
+    @Query("SELECT * FROM PlantingBatch WHERE areaId = :area ORDER BY date DESC")
+    suspend fun batches(area: String): List<PlantingBatch>
+
+    @Query("SELECT * FROM Species ORDER BY scientific COLLATE NOCASE LIMIT 100 OFFSET :offset")
+    suspend fun catalog(offset: Int): List<Species>
+
+    @Query("SELECT * FROM ActivityPlan WHERE done = :done AND (:from IS NULL OR date >= :from) AND (:until IS NULL OR date <= :until) ORDER BY date, id LIMIT 100 OFFSET :offset")
+    suspend fun agenda(done: Boolean, from: String?, until: String?, offset: Int): List<ActivityPlan>
+
+    @Query("SELECT * FROM Tree WHERE archived = 0 AND ((nextWater IS NOT NULL AND (:from IS NULL OR nextWater >= :from) AND (:until IS NULL OR nextWater <= :until)) OR (maintenance IS NOT NULL AND (:from IS NULL OR maintenance >= :from) AND (:until IS NULL OR maintenance <= :until))) ORDER BY COALESCE(nextWater, maintenance), id LIMIT :limit")
+    suspend fun scheduled(from: String?, until: String?, limit: Int): List<Tree>
+
+    @Query("SELECT * FROM Tree WHERE archived = 0 AND nextWater IS NOT NULL AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) AND date(nextWater, '-' || reminderAdvance || ' days') <= :date AND (waterTime IS NULL OR waterTime <= :time) LIMIT 1")
+    suspend fun wateringReminder(date: String, time: String): Tree?
+
+    @Query("SELECT SUBSTR(date, 1, 7) AS label, COUNT(*) AS count FROM Tree WHERE archived = 0 GROUP BY SUBSTR(date, 1, 7) ORDER BY label DESC LIMIT 36")
+    suspend fun plantingMonths(): List<GroupCount>
+
+    @Query("SELECT kind AS label, COUNT(*) AS count FROM CareEvent WHERE id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) GROUP BY kind")
+    suspend fun careKinds(): List<GroupCount>
+
+    @Query("SELECT COALESCE(SUM(count),0) AS seedlings, COALESCE(SUM(survivors),0) AS estimate, COUNT(survivors) AS estimatedGroups FROM PlantingBatch")
+    suspend fun batchTotals(): BatchTotals
+
+    @Query("SELECT * FROM RoutePoint ORDER BY label COLLATE NOCASE")
+    suspend fun routePoints(): List<RoutePoint>
+
+    @Upsert suspend fun save(point: RoutePoint)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeRoutePoints(items: List<RoutePoint>)
+
+    @Query("SELECT * FROM AudioNote WHERE eventId = :event ORDER BY timestamp DESC")
+    suspend fun audioNotes(event: String): List<AudioNote>
+
+    @Query("SELECT * FROM AudioNote")
+    suspend fun allAudio(): List<AudioNote>
+
+    @Insert suspend fun add(audio: AudioNote)
+
+    @Query("DELETE FROM AudioNote WHERE id = :id")
+    suspend fun removeAudio(id: String)
+
+    @Query("SELECT COUNT(*) FROM Tree")
+    fun inventorySize(): Flow<Int>
+
+    @Query("SELECT * FROM Tree")
+    suspend fun allTrees(): List<Tree>
+
+    @Query("SELECT * FROM PlantingBatch")
+    suspend fun allBatches(): List<PlantingBatch>
+
+    @Query("SELECT * FROM Species")
+    suspend fun allSpecies(): List<Species>
+
+    @Query("SELECT * FROM CareEvent")
+    suspend fun allEvents(): List<CareEvent>
+
+    @Query("SELECT * FROM ActivityPlan")
+    suspend fun allPlans(): List<ActivityPlan>
+
+    @Query("SELECT * FROM Photo")
+    suspend fun allPhotos(): List<Photo>
+
+    @Query("SELECT id FROM Photo")
+    suspend fun photoIds(): List<String>
+
+    @Upsert suspend fun save(tree: Tree)
+    @Upsert suspend fun save(project: Project)
+    @Upsert suspend fun save(area: PlantingArea)
+    @Upsert suspend fun save(batch: PlantingBatch)
+    @Upsert suspend fun save(species: Species)
+    @Upsert suspend fun save(plan: ActivityPlan)
+    @Insert suspend fun add(event: CareEvent)
+    @Insert suspend fun add(photo: Photo)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeTrees(items: List<Tree>): List<Long>
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeProjects(items: List<Project>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeAreas(items: List<PlantingArea>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeBatches(items: List<PlantingBatch>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeSpecies(items: List<Species>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeEvents(items: List<CareEvent>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergePlans(items: List<ActivityPlan>)
+    @Query("UPDATE Tree SET archived = :archived WHERE id IN (:ids)")
+    suspend fun archive(ids: List<String>, archived: Boolean)
+    @Query("DELETE FROM Photo WHERE id = :id")
+    suspend fun deletePhoto(id: String)
+}
+
+@Database(
+    entities = [Tree::class, Project::class, PlantingArea::class, PlantingBatch::class, Species::class,
+        CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class], version = 1
+)
+abstract class InventoryDatabase : RoomDatabase() {
+    abstract fun inventory(): InventoryDao
+
+    companion object {
+        @Volatile private var instance: InventoryDatabase? = null
+
+        fun get(context: Context): InventoryDatabase = instance ?: synchronized(this) {
+            instance ?: Room.databaseBuilder(context.applicationContext, InventoryDatabase::class.java, "inventory.db")
+                .build().also { instance = it }
+        }
+    }
+}

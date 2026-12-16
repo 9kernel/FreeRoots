@@ -1,0 +1,27 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/paper">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="12dp" android:orientation="horizontal">
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:importantForAccessibility="no"
+            android:src="@mipmap/ic_launcher"/>
+        <TextView android:id="@+id/brand" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:paddingHorizontal="10dp" android:textAlignment="viewStart" android:text="@string/app_name" android:textSize="25sp"
+            android:textStyle="bold" android:textColor="@color/ink"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/menu"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
+            android:text="@string/menu"/>
+    </LinearLayout>
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:id="@+id/content" android:orientation="vertical" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="14dp" android:paddingBottom="20dp"/>
+    </ScrollView>
+    <LinearLayout android:id="@+id/primaryActions" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingHorizontal="20dp" android:background="@color/paper" android:visibility="gone"/>
+    <LinearLayout android:id="@+id/navigation" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal"
+        android:background="@color/panel"/>
+</LinearLayout>

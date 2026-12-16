@@ -1,0 +1,5 @@
+Keep field records for the trees you plant and care for. Save a location when GPS is available, attach photos, record your visits, and build a care route from the trees that need you next.
+
+Organize work by project and planting area. Keep watering and care records in a chronological journal. The inventory is stored on your device and works without a sign-in. You can choose an online or offline regional basemap.
+
+Save versioned backups to a location you select, or export your inventory for GIS and navigation tools. Choose whether to include coordinates and notes when exporting. FreeRoots is open source.

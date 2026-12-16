@@ -1,0 +1,7 @@
+<resources>
+    <plurals name="batch_plants">
+        <item quantity="zero">%1$d stādi · %2$s</item>
+        <item quantity="one">%1$d stādi · %2$s</item>
+        <item quantity="other">%1$d stādi · %2$s</item>
+    </plurals>
+</resources>

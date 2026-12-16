@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.FreeRoots" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.FreeRoots.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/launch_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_seed</item>
+        <item name="postSplashScreenTheme">@style/Theme.FreeRoots</item>
+    </style>
+</resources>

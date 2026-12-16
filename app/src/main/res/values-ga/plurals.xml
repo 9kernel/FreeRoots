@@ -1,0 +1,9 @@
+<resources>
+    <plurals name="batch_plants">
+        <item quantity="one">%1$d síológa · %2$s</item>
+        <item quantity="two">%1$d síológa · %2$s</item>
+        <item quantity="few">%1$d síológa · %2$s</item>
+        <item quantity="many">%1$d síológa · %2$s</item>
+        <item quantity="other">%1$d síológa · %2$s</item>
+    </plurals>
+</resources>

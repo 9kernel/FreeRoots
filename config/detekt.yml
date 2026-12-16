@@ -1,0 +1,16 @@
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    active: false
+complexity:
+  TooManyFunctions:
+    active: false
+  LongParameterList:
+    active: false
+  LargeClass:
+    active: false
+  LongMethod:
+    active: false

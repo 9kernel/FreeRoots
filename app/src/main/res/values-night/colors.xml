@@ -1,0 +1,9 @@
+<resources>
+    <color name="ink">#E9F1DF</color>
+    <color name="muted_ink">#B7C6B6</color>
+    <color name="paper">#15231B</color>
+    <color name="panel">#213328</color>
+    <color name="accent">#B4D6AE</color>
+    <color name="on_accent">#173921</color>
+    <color name="line">#3C5141</color>
+</resources>

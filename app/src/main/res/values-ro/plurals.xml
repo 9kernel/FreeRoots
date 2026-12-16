@@ -1,0 +1,7 @@
+<resources>
+    <plurals name="batch_plants">
+        <item quantity="one">%1$d Răsaduri de flori · %2$s</item>
+        <item quantity="few">%1$d Răsaduri de flori · %2$s</item>
+        <item quantity="other">%1$d Răsaduri de flori · %2$s</item>
+    </plurals>
+</resources>
