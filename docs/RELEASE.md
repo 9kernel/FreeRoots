@@ -4,33 +4,34 @@ FreeRoots 0.1.0 uses provisional package `org.freeroots.app`. The source reposit
 
 ## Google Play
 
-Mobile submissions currently target API 36, the current minimum for new submissions. The `Android CI` workflow publishes a successful `main` build to the Play internal testing track after all five release secrets are configured. It uses a monotonically increasing version code and a commit build name. This limited track lets maintainers test each passing main build. A tagged `vMAJOR.MINOR.PATCH` release creates signed APK and AAB assets on GitHub. Public production rollout remains a separately reviewed Play Console action.
-
-Before automation can upload, create the app entry for `org.freeroots.app` in Play Console and perform its first upload there. Enable the Google Play Android Developer API in Google Cloud, create a service account, add it to Play Console with access limited to this app, and prepare an upload key registered through Play App Signing. Add these repository Actions secrets in `9kernel/FreeRoots`:
+The `Android CI` workflow builds a signed AAB after verification on pushes to `main` and on manual runs. Download `freeroots-signed-aab` from the workflow run’s Artifacts section. The artifact requires the four signing secrets below and is available even without the Play service account. Pull requests never receive signing credentials.
 
 | Secret | Value |
 |---|---|
-| `ANDROID_KEYSTORE_BASE64` | Base64 contents of the private upload JKS file |
+| `ANDROID_KEYSTORE_BASE64` | Base64 contents of the existing private upload JKS file |
 | `ANDROID_KEYSTORE_PASSWORD` | JKS password |
 | `ANDROID_KEY_ALIAS` | Upload key alias |
 | `ANDROID_KEY_PASSWORD` | Upload key password |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Full JSON key for the Play service account |
 
-Keep the upload keystore and service-account key out of Git and release assets. The workflow validates the keystore before signing. With missing secrets, CI and its unsigned development artifacts still run, and the Play upload job reports a notice and skips deployment.
+Keep the upload keystore and service-account key out of Git and artifacts. CI checks the keystore, verifies the AAB signature and removes the temporary keystore after the build. Configure secrets in the repository’s Actions settings. No new signing key is generated.
+
+### First upload and version codes
+
+1. Create the app entry for `org.freeroots.app` in Play Console and configure Play App Signing with the existing upload key. Before the first upload, check the highest version code already used for this package, if any.
+2. CI uses `PLAY_VERSION_CODE_BASE + GITHUB_RUN_NUMBER` for both manual and automatic AABs. The repository variable `PLAY_VERSION_CODE_BASE` defaults to `100000`. If an existing Play code is higher, set this variable before building so the resulting code exceeds every code already used. Keep the base fixed afterward. The result must be at most 2,100,000,000.
+3. In Actions, run `Android CI` via **Run workflow** on `main`. Download the signed AAB from `freeroots-signed-aab` and upload it in Play Console for the first release. Let the run finish and avoid concurrent releases during this bootstrap. Manual runs do not publish automatically.
+4. Enable the Google Play Android Developer API in Google Cloud, grant a service account access limited to this app in Play Console, and add `PLAY_SERVICE_ACCOUNT_JSON` as a repository secret. Subsequent pushes to `main` publish to the internal testing track when all five secrets are present.
+
+GitHub increments the workflow run number for each new run, including manual runs. Rerunning an existing run retains its number, so CI skips Play publication on reruns. Start a new push to `main` for a fresh code. Publication is serialized and skips builds whose commit is no longer the head of `main`. Use CI artifacts for Play uploads. Tagged GitHub release bundles use a separate version-code scheme and must not be uploaded to Play without coordinating the shared version-code sequence.
 
 Complete the Play listing, localized metadata, content declarations, Data safety form, public privacy-policy URL, screenshots, feature graphic, developer verification, and any account-specific testing requirements before inviting testers or requesting production access. The Play Console must accept the initial package before the automated upload can work.
-
-```sh
-jarsigner -keystore /owner/private/upload-key.jks -signedjar freeroots-upload.aab \
-  dist/freeroots-release.aab upload
-jarsigner -verify freeroots-upload.aab
-```
 
 ## GitHub Releases
 
 Push a semantic version tag such as `v0.2.0` after review. The `Signed GitHub release` workflow reruns tests and static checks, signs the APK and AAB using the upload key, verifies the signatures, and attaches them with SHA-256 checksums. Debug signatures are for local verification.
 
-The CI actions are pinned to immutable commit SHAs. The Google Play uploader (`r0adkll/upload-google-play`, MIT) and GitHub release publisher (`softprops/action-gh-release`, MIT) are used only in their respective release workflows.
+The CI actions are pinned to immutable commit SHAs. The Google Play uploader (`r0adkll/upload-google-play`, MIT) and GitHub release publisher (`softprops/action-gh-release`, MIT) are used for Play uploads and GitHub releases, respectively.
 
 ## F-Droid
 
