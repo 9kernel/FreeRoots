@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ถ่ายรูปตามกำหนดเวลา</string>
     <string name="remove_photo_station">ลบจุดถ่ายภาพ</string>
     <string name="photo_station_delete">ลบจุดถ่ายภาพนี้หรือไม่? ภาพถ่ายของมันจะยังคงอยู่ในแกลเลอรีภาพทั่วไป</string>
+    <string name="export_report">ส่งออกรายงาน</string>
+    <string name="report_help">รายงานนี้มีบันทึกและประวัติการแก้ไขโดยไม่มีข้อมูลสื่อมวลชน เลือกว่าจะให้รวมพิกัดและข้อความหรือไม่</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ඡායාරූපයක් ගන්න වෙලාවක් වෙන් කරලා තියෙනවා.</string>
     <string name="remove_photo_station">ඡායාරූප ස්ථානය මකන්න</string>
     <string name="photo_station_delete">මෙම ඡායාරූප ස්ථානය මකා දමන්න? එහි ඡායාරූප සාමාන්ය ගැලරිය තබා ඇත.</string>
+    <string name="export_report">නිර්යාත වාර්තාව</string>
+    <string name="report_help">වාර්තා මාධ්ය තොරව වාර්තා සහ නිවැරදි ඉතිහාසය අඩංගු වේ. ඛණ්ඩාංක සහ සටහන් ඇතුළත් කිරීමට හෝ තෝරන්න.</string>
 </resources>

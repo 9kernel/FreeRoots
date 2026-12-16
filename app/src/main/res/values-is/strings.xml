@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Áætluđ ljósmynd er á ábyrgð.</string>
     <string name="remove_photo_station">Eyða myndpunkti</string>
     <string name="photo_station_delete">Eyða þessum ljósmyndapunkti? Ljósmyndirnar verða áfram í almenna galleríinu.</string>
+    <string name="export_report">Flytja út skýrslu</string>
+    <string name="report_help">Skýrslur innihalda skrár og leiðréttingarsögu án fjölmiðla. Veldu hvort þú viljir hafa hnit og athugasemdir með.</string>
 </resources>

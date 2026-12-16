@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Reikia suplanuoti nuotrauką.</string>
     <string name="remove_photo_station">Ištrinti nuotraukos tašką</string>
     <string name="photo_station_delete">Ištrinti šį nuotraukų tašką? Jo nuotraukos liks bendroje galerijoje.</string>
+    <string name="export_report">Eksporto ataskaita</string>
+    <string name="report_help">Ataskaitose yra įrašai ir korekcijų istorija be medijos. Pasirinkite, ar įtraukti koordinates ir pastabas.</string>
 </resources>

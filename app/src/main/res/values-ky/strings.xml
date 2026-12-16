@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Пландалган сүрөттүн мөөнөтү аяктады.</string>
     <string name="remove_photo_station">Фотону өчүрүү</string>
     <string name="photo_station_delete">Бул фотону өчүрүү керекпи? Анын сүрөттөрү жалпы галереяда калат.</string>
+    <string name="export_report">Экспорттоо отчету</string>
+    <string name="report_help">Отчеттордо маалыматтар жана түзөтүүлөрдүн тарыхы медиасыз берилет. Координаттар жана эскертмелер кошулуу керекпи же жокпу, тандаңыз.</string>
 </resources>

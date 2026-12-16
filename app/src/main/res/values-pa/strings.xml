@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ਇੱਕ ਸੈਡਿਊਲਡ ਫੋਟੋਗਰਾਫ ਦਾ ਸਮਾਂ ਆ ਗਿਆ ਹੈ ।</string>
     <string name="remove_photo_station">ਫੋਟੋ ਬਿੰਦੂ ਹਟਾਓ</string>
     <string name="photo_station_delete">ਕੀ ਇਹ ਫੋਟੋ ਬਿੰਦੂ ਹਟਾਉਣਾ ਹੈ? ਇਸ ਦੀਆਂ ਫੋਟੋਆਂ ਆਮ ਗੈਲਰੀ ਵਿੱਚ ਰਹਿਣਗੀਆਂ ।</string>
+    <string name="export_report">ਰਿਪੋਰਟ ਐਕਸਪੋਰਟ</string>
+    <string name="report_help">ਰਿਪੋਰਟ ਵਿੱਚ ਮੀਡਿਆ ਤੋਂ ਬਿਨਾਂ ਰਿਕਾਰਡ ਅਤੇ ਸੋਧ ਅਤੀਤ ਸ਼ਾਮਲ ਹੈ । ਚੁਣੋ ਕਿ ਕੀ ਕੋਆਰਡੀਨੇਟ ਅਤੇ ਨੋਟ ਸ਼ਾਮਲ ਕਰਨੇ ਹਨ ।</string>
 </resources>

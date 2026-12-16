@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ຮູບຖ່າຍທີ່ວາງແຜນໄວ້ແມ່ນຕ້ອງເຮັດ</string>
     <string name="remove_photo_station">ເອົາ​ຈຸດ​ຮູບ​ຖ່າຍ​ອອກ</string>
     <string name="photo_station_delete">ເອົາ​ຮູບ​ຖ່າຍ​ນີ້​ອອກ​ຈາກ​ແຖບ​ຮູບ​ຖ່າຍ​ບໍ? ຮູບ​ຖ່າຍ​ຂອງ​ມັນ​ຈະ​ຍັງ​ເຫຼືອ​ຢູ່​ໃນ​ແຄມ​ເປນ​ທົ່ວໄປ.</string>
+    <string name="export_report">ສົ່ງອອກ​ບົດ​ລາຍ​ງານ</string>
+    <string name="report_help">ລາຍງານ​ມີ​ບັນທຶກ ແລະ ​ປະຫວັດ​ການ​ແກ້​ໄຂ​ທີ່​ບໍ່​ມີ​ສື່​. ເລືອກ​ວ່າ​ຈະ​ລວມ​ເອົາ​ໂຄນິດ ແລະ ຂໍ້​ມູນ​ຫຼື​ບໍ່.</string>
 </resources>

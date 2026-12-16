@@ -338,4 +338,6 @@
     <string name="photo_station_notice">\'n Skeduleerde foto is verval.</string>
     <string name="remove_photo_station">Uitvee foto punt</string>
     <string name="photo_station_delete">Skrap hierdie foto punt? Sy foto\'s sal bly in die algemene galery.</string>
+    <string name="export_report">Voer uit verslag</string>
+    <string name="report_help">Verslag bevat rekords en regstelling geskiedenis sonder media. Kies of om te sluit in koördinate en notas.</string>
 </resources>

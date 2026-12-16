@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ir jāveic plānotā fotogrāfija.</string>
     <string name="remove_photo_station">Dzēst foto punktu</string>
     <string name="photo_station_delete">Dzēst šo fotopunktu? Tā fotogrāfijas paliks vispārējā galerijā.</string>
+    <string name="export_report">Eksportēšanas pārskats</string>
+    <string name="report_help">Atskaitēs ir ieraksti un labojumu vēsture bez multivides. Izvēlieties, vai iekļaut koordinātas un piezīmes.</string>
 </resources>

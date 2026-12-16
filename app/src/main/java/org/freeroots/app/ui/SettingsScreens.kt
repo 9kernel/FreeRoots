@@ -54,6 +54,7 @@ internal fun MainActivity.backupScreen() {
 
 internal fun MainActivity.exportScreen(ids: Set<String>? = null, returnTo: () -> Unit = { dashboard() }) {
     page(if (ids == null) R.string.interchange else R.string.export, returnTo)
+    if (ids == null) button(R.string.export_report) { reportPicker { exportScreen(returnTo = returnTo) } }
     val format = choices(R.string.format, ExportFormat.entries.map(ExportFormat::name))
     val coordinates = check(R.string.include_coordinates)
     val notes = check(R.string.include_notes)

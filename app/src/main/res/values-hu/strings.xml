@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Egy ütemezett fénykép esedékes.</string>
     <string name="remove_photo_station">Fényképpont törlése</string>
     <string name="photo_station_delete">Törli ezt a fotópontot? A fotói az általános galériában maradnak.</string>
+    <string name="export_report">Export jelentés készítése</string>
+    <string name="report_help">A jelentések rekordokat és javítási előzményeket tartalmaznak média nélkül. Válassza ki, hogy tartalmaz-e koordinátákat és megjegyzéseket.</string>
 </resources>

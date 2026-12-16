@@ -338,4 +338,6 @@
     <string name="photo_station_notice">予定の写真が必要です。</string>
     <string name="remove_photo_station">写真点を削除</string>
     <string name="photo_station_delete">この写真ポイントを削除しますか？その写真は一般ギャラリーに残ります。</string>
+    <string name="export_report">エクスポートレポート</string>
+    <string name="report_help">レポートはメディアなしで記録と修正履歴を含みます。座標とノートを含むかどうかを選択します。</string>
 </resources>

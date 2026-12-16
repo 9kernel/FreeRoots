@@ -22,12 +22,13 @@
 | Estatísticas | Implementada | Sobrevivência confirmada, totais, regas, estimativas, séries de plantio e médias mensais de altura e diâmetro por espécie e árvore. A árvore permite comparar duas medições em ordem cronológica. As séries excluem medições corrigidas. |
 | Backup e restauração | Testada | Restauração criptografada com mídia, senha incorreta, preservação de registros, duplicidade e rejeição de arquivo adverso. |
 | Interoperabilidade | Testada | Round trip de JSON, CSV, GeoJSON, KML e GPX e verificação de supressão de coordenadas em GeoJSON. |
+| Relatórios | Implementada | JSON por projeto e área, diário, medições e estatísticas em JSON ou CSV. A seleção de área inclui descendentes. Veja [formatos](REPORTS.md). |
 | Internacionalização e RTL | Testada | 83 catálogos, verificação estrutural, inspeção inicial em 12 idiomas e 2 pseudolocalizações. Revisão linguística humana pendente. |
 | Escala | Testada | 100 mil árvores e 1 milhão de eventos em SQLite no Android 16. Medições em `dist/performance-reports/`. |
 | Acessibilidade em dispositivos físicos | Pendente | Layout lógico RTL, nomes de controles, alternativas textuais, contraste e escala no projeto. TalkBack e campo físico pendentes. |
 | CI, Play interno e GitHub Releases | Implementada, publicação pendente | Repositório remoto criado. A primeira execução do CI falhou na verificação de dependências e na criação do emulador, com correções locais. O envio ao Play exige os cinco segredos e o cadastro do app. A produção não é promovida automaticamente. |
 | Teste no Xiaomi Android 15 | Testada parcialmente | Câmera, microfone, tema, idioma, plantio sem GPS, seis testes instrumentados e navegação principal passaram. A posição GPS real não foi obtida; precisão no campo ainda depende de sinal e condições externas. Relatório físico em `dist/test-reports/physical-phone/REPORT.md`. |
 | Primeiros passos | Implementada | Orientação local no primeiro acesso sem inventário, reaberta pela ajuda. |
-| Alguns fluxos avançados | Pendente | Demonstração removível e relatórios granulares. Veja [limitações](KNOWN_LIMITATIONS.md). |
+| Alguns fluxos avançados | Pendente | Demonstração removível. Veja [limitações](KNOWN_LIMITATIONS.md). |
 
 A validação desta etapa está em [VALIDATION_2026-12-16.md](VALIDATION_2026-12-16.md). Os relatórios anteriores de teste e cobertura em `dist/` registram o que foi exercitado. Simulação de GPS e desempenho no emulador não substituem ensaios em campo.

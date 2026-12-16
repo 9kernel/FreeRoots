@@ -338,4 +338,6 @@
     <string name="photo_station_notice">រូបថត​ដែល​បាន​កំណត់​ពេល​ត្រូវ​បាន​ដល់​កំណត់ &amp; # 160; ។</string>
     <string name="remove_photo_station">លុប​ចំណុច​រូបថត</string>
     <string name="photo_station_delete">លុប​ចំណុច​រូបថត​នេះ​ឬ &amp; # 160;? រូបថត​របស់​វា​នឹង​នៅ​ក្នុង​វិចិត្រសាល​ទូទៅ &amp; # 160; ។</string>
+    <string name="export_report">នាំចេញ​របាយការណ៍</string>
+    <string name="report_help">របាយការណ៍​មាន​កំណត់ហេតុ និង​ប្រវត្តិ​កែ​ដោយ​គ្មាន​មេឌៀ &amp; # 160; ។ ជ្រើស​ថាតើ​ត្រូវ​រួមបញ្ចូល​កូអរដោនេ និង​ចំណាំ​ឬ​អត់ &amp; # 160; ។</string>
 </resources>

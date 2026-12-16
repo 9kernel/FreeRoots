@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Запланована фотографія.</string>
     <string name="remove_photo_station">Вилучити точку фото</string>
     <string name="photo_station_delete">Вилучити цю точку фотографування? Фотографії залишаться у загальній галереї.</string>
+    <string name="export_report">Експортувати звіт</string>
+    <string name="report_help">Звіти містять записи і історію виправлень без носія. Виберіть, чи слід включати координати і нотатки.</string>
 </resources>

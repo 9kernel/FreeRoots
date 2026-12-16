@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ဓာတ်ပုံရိုက်ဖို့ ချိန်းထားတယ်။</string>
     <string name="remove_photo_station">ဓာတ်ပုံ အမှတ်ကို ဖယ်ထုတ်ပါ</string>
     <string name="photo_station_delete">ဒီဓာတ်ပုံကိုပယ်ဖျက်ပါ? ၎င်း၏ဓာတ်ပုံများအများပြည်သူဓာတ်ပုံပြခန်းတွင်ကျန်ရစ်လိမ့်မည်။</string>
+    <string name="export_report">ထုတ်ပို့မှု အစီရင်ခံစာ</string>
+    <string name="report_help">မှတ်တမ်းများနှင့်မီဒီယာမရှိဘဲပြင်ဆင်ခြင်းသမိုင်းပါဝင်သည်. တည်နေရာနှင့်မှတ်စုများပါဝင်သည်မဟုတ်ပါရွေးချယ်ပါ။</string>
 </resources>

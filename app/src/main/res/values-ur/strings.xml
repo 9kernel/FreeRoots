@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ایک مقررہ فوٹو گراف کی ضرورت ہے.</string>
     <string name="remove_photo_station">فوٹو پوائنٹ حذف کریں</string>
     <string name="photo_station_delete">اس فوٹو پوائنٹ کو حذف کریں؟ اس کی فوٹو عام گیلری میں رہ جائیں گی.</string>
+    <string name="export_report">رپورٹ برآمد کریں</string>
+    <string name="report_help">رپورٹ میں ریکارڈ اور اصلاح تاریخ ہے بغیر میڈیا کے. منتخب کريں اگر کوآرڈینیٹ اور نوٹ شامل کريں</string>
 </resources>

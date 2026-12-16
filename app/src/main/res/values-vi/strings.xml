@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Một bức ảnh đã được lên lịch.</string>
     <string name="remove_photo_station">Xoá điểm ảnh</string>
     <string name="photo_station_delete">Xoá điểm chụp ảnh này? Các bức ảnh của nó sẽ được giữ trong phòng trưng bày chung.</string>
+    <string name="export_report">Báo cáo xuất</string>
+    <string name="report_help">Báo cáo chứa các ghi chép và lịch sử sửa chữa không có phương tiện. Chọn liệu có nên bao gồm tọa độ và ghi chú hay không.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ajoitettu valokuva on erääntynyt.</string>
     <string name="remove_photo_station">Poista valokuvapiste</string>
     <string name="photo_station_delete">Poista tämä kuvapiste? Sen valokuvat pysyvät yleisessä galleriassa.</string>
+    <string name="export_report">Vientiraportti</string>
+    <string name="report_help">Raportit sisältävät tietueet ja korjaushistorian ilman mediaa. Valitse, haluatko sisällyttää koordinaatit ja huomautukset.</string>
 </resources>

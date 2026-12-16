@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Hai unha fotografía programada.</string>
     <string name="remove_photo_station">Borrar o punto da foto</string>
     <string name="photo_station_delete">Desexa borrar este punto de fotografía? As súas fotografías permanecerán na galería xeral.</string>
+    <string name="export_report">Exportar o informe</string>
+    <string name="report_help">Os informes conteñen rexistros e historial de correccións sen medios. Escolla se quere incluír coordenadas e notas.</string>
 </resources>

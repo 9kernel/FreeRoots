@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Tá grianghraf sceidealta dlite.</string>
     <string name="remove_photo_station">Scrios pointe grianghraif</string>
     <string name="photo_station_delete">Scrios an pointe grianghraf seo? Fanfaidh a ghrianghraif sa ghailearaí ginearálta.</string>
+    <string name="export_report">Easpórtáil Tuairisc</string>
+    <string name="report_help">Tá taifid agus stair cheartúcháin i dtuarascálacha gan meáin. Roghnaigh cé acu comhordanáidí agus nótaí a chur san áireamh nó nach gcuirfear.</string>
 </resources>

@@ -4,6 +4,8 @@ import android.widget.LinearLayout
 import androidx.datastore.preferences.core.longPreferencesKey
 import kotlinx.coroutines.flow.first
 import org.freeroots.app.R
+import org.freeroots.app.storage.ReportKind
+import org.freeroots.app.storage.ReportSelection
 import org.freeroots.app.data.*
 import org.freeroots.core.Point
 import org.freeroots.app.settings
@@ -60,6 +62,7 @@ private fun MainActivity.rowValue(label: Int, value: String) = paragraph(getStri
 
 internal fun MainActivity.statistics() {
     page(R.string.stats) { dashboard() }
+    button(R.string.export_report) { reportScreen(ReportSelection(ReportKind.STATISTICS)) { statistics() } }
     button(R.string.growth_by_species) { growthSpeciesScreen() }
     load {
         val totals = dao.totals(today())
@@ -210,6 +213,9 @@ private fun MainActivity.projectDetails(project: Project) {
     paragraph(dates(project.start))
     if (project.description.isNotBlank()) paragraph(project.description)
     button(R.string.edit) { projectEditor(project) { projectDetails(it) } }
+    button(R.string.export_report) {
+        reportScreen(ReportSelection(ReportKind.PROJECT, project = project.id)) { projectDetails(project) }
+    }
     button(R.string.journal) { journalScreen(project = project) { projectDetails(project) } }
     button(R.string.areas) { areasScreen(project) { projectDetails(project) } }
     button(R.string.photo_stations) { photoStationsScreen(projectId = project.id) { projectDetails(project) } }
@@ -271,6 +277,9 @@ private fun MainActivity.areaDetails(area: PlantingArea, back: () -> Unit) {
     heading(area.name, size = 25f)
     if (area.notes.isNotBlank()) paragraph(area.notes)
     button(R.string.edit) { areaEditor(area, null) { areaDetails(it, back) } }
+    button(R.string.export_report) {
+        reportScreen(ReportSelection(ReportKind.AREA, area = area.id)) { areaDetails(area, back) }
+    }
     button(R.string.create_batch) { batchEditor(area) { areaDetails(area, back) } }
     button(R.string.photos) { galleryScreen(areaId = area.id) { areaDetails(area, back) } }
     button(R.string.photo_stations) { photoStationsScreen(area.projectId, area.id) { areaDetails(area, back) } }

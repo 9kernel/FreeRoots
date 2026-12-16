@@ -338,4 +338,6 @@
     <string name="photo_station_notice">याचे चित्रण एका चित्रकाराने केले आहे.</string>
     <string name="remove_photo_station">फोटो बिंदू नष्ट करा</string>
     <string name="photo_station_delete">या छायाचित्र बिंदूला नष्ट करायचे? याचे छायाचित्र सामान्य ग्रहिका अंतर्गत राहील.</string>
+    <string name="export_report">अहवाल एक्सपोर्ट करा</string>
+    <string name="report_help">अहवालात नोंदी व मिडीयाशिवाय सुधारित इतिहास समाविष्टीत आहे. निर्देशांक व टिपण्णी समाविष्ट करायचे का हे निवडा.</string>
 </resources>

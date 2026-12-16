@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Надо запланировать фотографию.</string>
     <string name="remove_photo_station">Удалить фото</string>
     <string name="photo_station_delete">Удалить эту фото точку? Ее фотографии останутся в общей галерее.</string>
+    <string name="export_report">Отчет об экспорте</string>
+    <string name="report_help">Отчеты содержат записи и историю исправлений без медиа. Выберите, включать ли координаты и примечания.</string>
 </resources>

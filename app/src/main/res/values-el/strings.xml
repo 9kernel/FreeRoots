@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Μια προγραμματισμένη φωτογραφία είναι απαραίτητη.</string>
     <string name="remove_photo_station">Διαγραφή σημείου φωτογραφίας</string>
     <string name="photo_station_delete">Διαγραφή αυτού του σημείου φωτογραφιών; Οι φωτογραφίες του θα παραμείνουν στη γενική συλλογή.</string>
+    <string name="export_report">Έκθεση εξαγωγής</string>
+    <string name="report_help">Οι αναφορές περιέχουν εγγραφές και ιστορικό διορθώσεων χωρίς Επιλέξτε εάν θέλετε να συμπεριλάβετε συντεταγμένες και σημειώσεις.</string>
 </resources>

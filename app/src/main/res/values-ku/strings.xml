@@ -338,4 +338,6 @@
     <string name="photo_station_notice">وێنەیەکی دیاریکراوی پێویستە.</string>
     <string name="remove_photo_station">خاڵێکی وێنەکان نەهێڵن</string>
     <string name="photo_station_delete">ئەم شوێنە وێنەییە هەڵدەوەشێنیت؟ وێنەکان لە گالری گشتیدا دەمێننەوە</string>
+    <string name="export_report">ڕاپۆرت بنێرێت</string>
+    <string name="report_help">ڕاپۆرتەکان تۆمار و مێژووی چاکسازیان تێدایە بەبێ میدیا. هەڵبژێرە ئایا کۆردێکات و ئامۆژگاریەکان بخەیتە ناوەوە.</string>
 </resources>

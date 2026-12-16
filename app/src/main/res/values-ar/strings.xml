@@ -338,4 +338,6 @@
     <string name="photo_station_notice">صورة فوتوغرافية مقررة.</string>
     <string name="remove_photo_station">حذف نقطة التصوير</string>
     <string name="photo_station_delete">هل تحذف هذه النقطة؟ ستظل صورها في الشرفة العامة.</string>
+    <string name="export_report">تقرير التصدير</string>
+    <string name="report_help">تحتوي التقارير على سجلات وتاريخ التصحيح بدون وسائط. اختار ما إذا كنت تريد إدراج الإحداثيات والملاحظات.</string>
 </resources>

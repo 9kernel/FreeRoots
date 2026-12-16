@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Picha ya mpango ni lazima.</string>
     <string name="remove_photo_station">Kufuta picha pointi</string>
     <string name="photo_station_delete">Kufuta hii picha pointi? picha zake zitabaki katika galleri ya jumla.</string>
+    <string name="export_report">Kuagiza ripoti</string>
+    <string name="report_help">Ripoti zina rekodi na historia ya kurekebisha bila vyombo vya habari. Chagua kama ni pamoja na mhimili na maelezo.</string>
 </resources>

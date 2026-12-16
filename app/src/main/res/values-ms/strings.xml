@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Foto yang dijadualkan akan diambil.</string>
     <string name="remove_photo_station">Hapuskan titik foto</string>
     <string name="photo_station_delete">Padam titik foto ini? Fotonya akan kekal dalam galeri umum.</string>
+    <string name="export_report">Laporan Eksport</string>
+    <string name="report_help">Laporan mengandungi rekod dan sejarah pembetulan tanpa media. Pilih sama ada hendak termasuk koordinat dan nota.</string>
 </resources>

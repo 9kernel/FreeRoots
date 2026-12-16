@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Zaplanowana fotografia jest należna.</string>
     <string name="remove_photo_station">Usuń punkt zdjęcia</string>
     <string name="photo_station_delete">Usuń ten punkt fotograficzny? Jego zdjęcia pozostaną w ogólnej galerii.</string>
+    <string name="export_report">Raport eksportowy</string>
+    <string name="report_help">Raporty zawierają rekordy i historię korekt bez mediów. Wybierz, czy chcesz dołączyć współrzędne i notatki.</string>
 </resources>

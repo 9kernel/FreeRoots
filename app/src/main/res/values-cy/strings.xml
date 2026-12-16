@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Mae llun trefnlenedig yn ddyledus.</string>
     <string name="remove_photo_station">Dileu pwynt ffotograff</string>
     <string name="photo_station_delete">Dileu\'r pwynt ffotograffau yma? Bydd ei luniau yn aros yn y galleri cyffredinol.</string>
+    <string name="export_report">Adroddiad Allforio</string>
+    <string name="report_help">Mae\'r adroddiadau yn cynnwys cofnodion ac hanes cywiro heb gyfrwng. Dewis a ddylid cynnwys cydweddiadau a nodiadau.</string>
 </resources>

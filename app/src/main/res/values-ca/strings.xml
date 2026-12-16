@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ha d\'haver-hi una fotografia programada.</string>
     <string name="remove_photo_station">Esborra punt de foto</string>
     <string name="photo_station_delete">Esborro aquest punt de fotografia? Les seves fotografies romandran a la galeria general.</string>
+    <string name="export_report">Exporta l\' informe</string>
+    <string name="report_help">Els informes contenen registres i l\' historial de correcció sense suports. Escolliu si incloure coordenades i notes.</string>
 </resources>

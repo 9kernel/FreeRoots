@@ -338,4 +338,6 @@
     <string name="photo_station_notice">预定的照片是应该的。</string>
     <string name="remove_photo_station">删除照片点</string>
     <string name="photo_station_delete">删除此照片点? 其照片将保留在一般图库中。</string>
+    <string name="export_report">出口报告</string>
+    <string name="report_help">报告包含记录和校正历史记录,不包含媒体。 选择是否包括坐标和注释。</string>
 </resources>

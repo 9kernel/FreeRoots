@@ -337,4 +337,6 @@
     <string name="photo_station_notice">A data de uma fotografia agendada chegou.</string>
     <string name="remove_photo_station">Excluir ponto fotográfico</string>
     <string name="photo_station_delete">Excluir este ponto fotográfico? As fotografias continuarão na galeria geral.</string>
+    <string name="export_report">Exportar relatório</string>
+    <string name="report_help">Os relatórios contêm registros e histórico de correções sem mídias. Escolha se deseja incluir coordenadas e observações.</string>
 </resources>

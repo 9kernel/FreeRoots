@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Дължи се насрочена снимка.</string>
     <string name="remove_photo_station">Изтриване на точка за снимка</string>
     <string name="photo_station_delete">Изтриване на тази фото точка? Нейните снимки ще останат в общата галерия.</string>
+    <string name="export_report">Отчет за експорт</string>
+    <string name="report_help">Отчетите съдържат записи и история на корекциите без да съдържат информация за данните.</string>
 </resources>

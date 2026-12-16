@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Estas planita foto.</string>
     <string name="remove_photo_station">Forigi fotopunkton</string>
     <string name="photo_station_delete">Ĉu forigi tiun fotopunkton? Ĝiaj fotoj restos en la ĝenerala galerio.</string>
+    <string name="export_report">Eksporti raporton</string>
+    <string name="report_help">Raportoj enhavas registrojn kaj korektohistorion sen datumoj. Elektu ĉu inkludi koordinatojn kaj notojn.</string>
 </resources>

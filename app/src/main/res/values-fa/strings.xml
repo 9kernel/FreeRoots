@@ -338,4 +338,6 @@
     <string name="photo_station_notice">يه عکس برنامه ريزي شده موکول شده</string>
     <string name="remove_photo_station">حذف نقطه عکس</string>
     <string name="photo_station_delete">این نقطه عکس را حذف کنم؟ عکسهای آن در گالری عمومی باقی می‌مانند.</string>
+    <string name="export_report">گزارش صادرات</string>
+    <string name="report_help">گزارشها حاوی رکوردها و تاریخچه تصحیح بدون رسانه هستند. انتخاب کنید که آیا مختصات و یادداشتها شامل شوند یا خیر.</string>
 </resources>

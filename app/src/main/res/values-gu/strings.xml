@@ -338,4 +338,6 @@
     <string name="photo_station_notice">સમયસરની તસવીર આવવાની છે.</string>
     <string name="remove_photo_station">ફોટો બિંદુ કાઢી નાંખો</string>
     <string name="photo_station_delete">આ ફોટો બિંદુ કાઢી નાંખો? તેના ફોટા સામાન્ય ગેલરીમાં રહેશે.</string>
+    <string name="export_report">અહેવાલ નિકાસ કરો</string>
+    <string name="report_help">અહેવાલો રેકોર્ડ અને મીડિયા વગર સુધારાનો ઇતિહાસ સમાવે છે. શું ક્ષેત્રફળો અને નોંધો સમાવે છે તે પસંદ કરો.</string>
 </resources>

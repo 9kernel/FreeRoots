@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Uma fotografia agendada é devida.</string>
     <string name="remove_photo_station">Excluir ponto de foto</string>
     <string name="photo_station_delete">Apagar este ponto de foto? Suas fotografias permanecerão na galeria geral.</string>
+    <string name="export_report">Relatório de exportação</string>
+    <string name="report_help">Os relatórios contêm registros e histórico de correções sem mídia. Escolha se deseja incluir coordenadas e notas.</string>
 </resources>

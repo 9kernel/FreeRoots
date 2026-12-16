@@ -338,4 +338,6 @@
     <string name="photo_station_notice">E hiahiatia ana he whakaahua i whakaritea.</string>
     <string name="remove_photo_station">Whakahōu te ira whakaahua</string>
     <string name="photo_station_delete">Whakahōu tēnei ira whakaahua? Ka noho tonu ōna whakaahua i roto i te whare whakaahua ahuwhānui.</string>
+    <string name="export_report">Ka tukuna te pūrongo</string>
+    <string name="report_help">Kei roto i ngā pūkete me te hītori tika i ngā pūrongo kāore i te pāpāho. Hiko mēnā he whakauru i ngā taururuku me ngā tuhipoka.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Фотографиялық қасиеттері өте жақсы.</string>
     <string name="remove_photo_station">Фото нүктесін өшіру</string>
     <string name="photo_station_delete">Бұл фотосурет өшірілсін бе? Фотосуреттер жалпы галереяда қалады.</string>
+    <string name="export_report">Есеп беруді экспорттау</string>
+    <string name="report_help">Есеп берулер жазбаларды және түзету журналын, бірақ медианы қамтиды. Координаттар мен ескертулер қосылсын ба, жоқ па, таңдаңыз.</string>
 </resources>

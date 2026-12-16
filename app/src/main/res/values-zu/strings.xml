@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Isithombe esicwangcisiwe sizofika.</string>
     <string name="remove_photo_station">Cisha indawo yesithombe</string>
     <string name="photo_station_delete">Cisha lesi sithombe? Izithombe zayo zizohlala kwi-gallery jikelele.</string>
+    <string name="export_report">Rhweba ngaphandle ingxelo</string>
+    <string name="report_help">Izinhlolovo ziqukethe izingeniso kanye nembali yokulungisa ngaphandle kwemidiya. Khetha ukuthi ngabe kufaka ikhoordinates neziphawulo.</string>
 </resources>

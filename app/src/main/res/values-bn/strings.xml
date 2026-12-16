@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ছবি তোলার সময় হয়েছে।</string>
     <string name="remove_photo_station">ফটো বিন্দু মুছে ফেলো</string>
     <string name="photo_station_delete">এই ফোটো পয়েন্টটি মুছে ফেলতে চান? এর ফটো সাধারণ গ্যালারিতে থাকবে।</string>
+    <string name="export_report">রপ্তানি প্রতিবেদন</string>
+    <string name="report_help">রিপোর্টে রেকর্ড এবং মিডিয়া ছাড়া সংশোধন ইতিহাস অন্তর্ভুক্ত করা হবে। স্থানাংক এবং নোট অন্তর্ভুক্ত করা হবে কিনা তা নির্বাচন করুন।</string>
 </resources>

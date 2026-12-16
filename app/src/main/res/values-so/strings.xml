@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Sawirada qorshaysan waa la siiyaa.</string>
     <string name="remove_photo_station">Dib u celi sawirka</string>
     <string name="photo_station_delete">Deji sawirkan? Sawiradeeda waxay ku jiri doonaan galbeedka guud.</string>
+    <string name="export_report">Warbixinta dhoofinta</string>
+    <string name="report_help">Warbixinta waxaa ku jira diiwaanada iyo taariikhda sax ah aan warbaahinta. Dooro haddii ay ku jiraan coordinates iyo qoraalada.</string>
 </resources>

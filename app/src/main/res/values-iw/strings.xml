@@ -338,4 +338,6 @@
     <string name="photo_station_notice">יש לי תמונה מתוכננת.</string>
     <string name="remove_photo_station">מחיקת נקודה של תמונה</string>
     <string name="photo_station_delete">מחק את נקודה זו?</string>
+    <string name="export_report">ייצוא דו\"ח</string>
+    <string name="report_help">דו\"חות מכילים רשומות והיסטוריית תיקונים ללא מדיה. בחר אם להוסיף קואורדינטות והערות.</string>
 </resources>

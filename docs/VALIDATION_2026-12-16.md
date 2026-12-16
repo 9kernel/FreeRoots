@@ -60,3 +60,9 @@ Os testes atuais cobrem a abertura dos primeiros passos pela ajuda. O acionament
 - A integração verifica vínculo de fotos, avanço do lembrete, restauração, remoção do ponto sem apagar fotografias e supressão de coordenadas na exportação.
 - Os 83 catálogos passaram na validação. No Android 16 de 4 KiB, `scripts/test.sh --connected` passou com 11 testes instrumentados e 12 testes JVM. A sequência de testes, análise estática e geração e verificação dos artefatos levou 41 s com cache local.
 - A entrega de notificações de pontos fotográficos depende das permissões e do agendamento do Android. A captura e a orientação da câmera em campo ainda precisam de teste físico.
+
+## Continuidade — relatórios
+
+- Relatórios JSON e CSV preservam os UUIDs e as correções. A exportação usa paginação por identificador e data, com escopo de área incluindo descendentes.
+- Os testes instrumentados verificam escopo, privacidade, proteção de células CSV e paginação de eventos com o mesmo horário. Os 83 catálogos passaram na validação.
+- `scripts/test.sh --connected` passou com 13 testes instrumentados e 12 testes JVM no Android 16 de 4 KiB. A análise estática, geração e verificação dos artefatos passaram em uma sequência de 43 s com cache local.

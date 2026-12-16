@@ -338,4 +338,6 @@
     <string name="photo_station_notice">यो पत्रिकाको प्रकाशक कमलपोखरीको प्रकाशन हो।</string>
     <string name="remove_photo_station">फोटो बिन्दु मेट्नुहोस्</string>
     <string name="photo_station_delete">यो फोटो बिन्दु मेट्नुहुन्छ? यसको फोटोहरू सामान्य ग्यालरीमा रहनेछन् ।</string>
+    <string name="export_report">प्रतिवेदन निर्यात गर्नुहोस्</string>
+    <string name="report_help">प्रतिवेदनले मिडिया बिना रेकर्ड र सुधार इतिहास समावेश गर्दछ । समकक्ष र द्रष्टब्य समावेश गर्ने या नगर्ने चयन गर्नुहोस् ।</string>
 </resources>

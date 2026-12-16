@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Fotoğraf çekilmesi planlanıyor.</string>
     <string name="remove_photo_station">Fotoğraf noktasını sil</string>
     <string name="photo_station_delete">Bu fotoğraf noktasını silmek ister misiniz? Fotoğrafları genel galeride kalacak.</string>
+    <string name="export_report">Raporu İhraç Et</string>
+    <string name="report_help">Raporlar kayıtları ve düzeltme geçmişini içerir. Koordinatları ve notları dahil edip etmediğinizi seçin.</string>
 </resources>

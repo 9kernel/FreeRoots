@@ -338,4 +338,6 @@
     <string name="photo_station_notice">የቀን መቁጠሪያ ፎቶግራፍ ያስፈልጋል</string>
     <string name="remove_photo_station">ፎቶ</string>
     <string name="photo_station_delete">ይህ የፎቶግራፍ ነጥብ አጥፉ? ፎቶግራፎቹ በታላቁ ግምጃ ቤት ውስጥ ይቀራሉ</string>
+    <string name="export_report">ላኪ</string>
+    <string name="report_help">ሪፖርቶች መዝገቦችን እና የመጠባበቂያ ታሪክን ያለ ሚዲያ ይዘው ይመጣሉ. ኮርዲኔቶችን እና ማስታወሻዎችን ማካተት እንዳለብዎት ይምረጡ</string>
 </resources>

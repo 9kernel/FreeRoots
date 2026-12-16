@@ -4,6 +4,8 @@ import android.widget.LinearLayout
 import androidx.room.withTransaction
 import org.freeroots.app.R
 import org.freeroots.app.data.*
+import org.freeroots.app.storage.ReportKind
+import org.freeroots.app.storage.ReportSelection
 import org.freeroots.core.Point
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -362,6 +364,14 @@ internal fun MainActivity.journalScreen(tree: Tree? = null, area: PlantingArea? 
     page(R.string.journal, returnTo)
     listOfNotNull(tree?.name, area?.name, project?.name).firstOrNull()?.let { heading(it, size = 23f) }
     fun redraw() = journalScreen(tree, area, project, returnTo)
+    button(R.string.export_report) {
+        val selection = when {
+            tree != null -> ReportSelection(ReportKind.JOURNAL, tree = tree.id)
+            area != null -> ReportSelection(ReportKind.JOURNAL, area = area.id)
+            else -> ReportSelection(ReportKind.JOURNAL, project = project?.id)
+        }
+        reportScreen(selection, ::redraw)
+    }
     if (project == null) button(R.string.add_event, primary = true) { eventEditor(tree, area = area) { redraw() } }
     val rows = stack()
     content.addView(rows)

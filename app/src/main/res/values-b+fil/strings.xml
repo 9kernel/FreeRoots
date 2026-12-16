@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ang isang naka-iskedyul na larawan ay dahil.</string>
     <string name="remove_photo_station">I-delete ang punto ng larawan</string>
     <string name="photo_station_delete">I-delete ang puntong ito ng larawan? Ang mga larawan nito ay mananatiling sa pangkalahatang gallery.</string>
+    <string name="export_report">Pag-export ng ulat</string>
+    <string name="report_help">Ang mga ulat ay naglalaman ng mga talaan at kasaysayan ng pagwawasto nang walang media. Pumili kung upang isama ang mga coordinate at mga tala.</string>
 </resources>

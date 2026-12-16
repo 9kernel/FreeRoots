@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Je splatná naplánovaná fotografia.</string>
     <string name="remove_photo_station">Odstránenie bodu fotografie</string>
     <string name="photo_station_delete">Odstrániť tento fotobod? Jeho fotografie zostanú vo všeobecnej galérii.</string>
+    <string name="export_report">Správa o exporte</string>
+    <string name="report_help">Správy obsahujú záznamy a históriu opráv bez médií. Vyberte, či chcete zahrnúť súradnice a poznámky.</string>
 </resources>

@@ -9,6 +9,8 @@ import org.freeroots.app.R
 import org.freeroots.app.data.CareEvent
 import org.freeroots.app.data.GrowthMonth
 import org.freeroots.app.data.Tree
+import org.freeroots.app.storage.ReportKind
+import org.freeroots.app.storage.ReportSelection
 import java.text.NumberFormat
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -78,6 +80,9 @@ internal fun MainActivity.treeGrowthScreen(tree: Tree, monthOffset: Int = 0, ret
         if (monthOffset == 0) returnTo() else treeGrowthScreen(tree, monthOffset - 120, returnTo)
     }
     heading(tree.name)
+    button(R.string.export_report) {
+        reportScreen(ReportSelection(ReportKind.MEASUREMENTS, tree = tree.id)) { treeGrowthScreen(tree, monthOffset, returnTo) }
+    }
     paragraph(getString(R.string.growth_compare_help))
     val selected = linkedSetOf<CareEvent>()
     val compare = button(R.string.compare) {

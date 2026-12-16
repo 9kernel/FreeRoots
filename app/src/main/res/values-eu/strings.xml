@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Argazki bat ateratzeko ordua da.</string>
     <string name="remove_photo_station">Ezabatu argazki-puntua</string>
     <string name="photo_station_delete">Ezabatu argazki-puntua? Bere argazkiak galeria orokorrean geratuko dira.</string>
+    <string name="export_report">Esportatu txostena</string>
+    <string name="report_help">Txostenek erregistroak eta zuzenketa-historia edukiko dute euskarririk gabe. Aukeratu koordenatuak eta oharrak sartuko diren ala ez.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Зураг авахуулах хугацаа нь болжээ.</string>
     <string name="remove_photo_station">Зургийн цэгийг устга</string>
     <string name="photo_station_delete">Энэ зурагны цэгийг устгая уу? Энэ зураг нь нийт галерейд үлдэнэ.</string>
+    <string name="export_report">Тодорхойгүй</string>
+    <string name="report_help">Тодорхойлолт нь мэдээллийн хэрэгслийг агуулаагүй тэмдэглэл болон засварлах түүхийг агуулдаг. Координат болон тэмдэглэлүүдийг багтаах эсэхийг сонгоно уу.</string>
 </resources>

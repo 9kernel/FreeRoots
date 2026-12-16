@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Plaanitud foto on tähtajaline.</string>
     <string name="remove_photo_station">Kustuta fotopunkt</string>
     <string name="photo_station_delete">Kas kustutada see fotopunkt? Selle fotod jäävad üldisesse galeriisse.</string>
+    <string name="export_report">Ekspordi aruanne</string>
+    <string name="report_help">Aruanded sisaldavad andmeid ja paranduste ajalugu ilma meediumita. Vali, kas kaasata koordinaadid ja märkmed.</string>
 </resources>

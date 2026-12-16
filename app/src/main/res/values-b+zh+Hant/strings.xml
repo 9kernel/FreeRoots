@@ -338,4 +338,6 @@
     <string name="photo_station_notice">照片是預定的</string>
     <string name="remove_photo_station">刪除照片點</string>
     <string name="photo_station_delete">要刪除這個照片點嗎？ 它的照片將保留在一般的相簿中。</string>
+    <string name="export_report">輸出報告</string>
+    <string name="report_help">報告包含記錄和修正歷史，不包含媒體。 選擇是否包含坐標和注釋。</string>
 </resources>

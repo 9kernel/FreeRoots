@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Àwọn ààyè-iṣẹ́ àwọn fọtó àìṣàmúlò-ètò</string>
     <string name="remove_photo_station">Pa àwọn ààyè-iṣẹ́ fọtò kù</string>
     <string name="photo_station_delete">Pa àwọn àwòrán yìí kù? Àwọn àwòrán náà á fi kù nínú àwọn àwọn àwòrán ìpele.</string>
+    <string name="export_report">Àkọ́lé</string>
+    <string name="report_help">Àwọn ìtàn àwọn àkọlé ní àwọn àkọlé àti àwọn ìtàn ìṣàfarawé àwọn àkọlé. Yan láti fàyè gba àwọn àkọlé àti àwọn àkọlé.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ஒரு திட்டமிடப்பட்ட புகைப்படம் தேவைப்படுகிறது.</string>
     <string name="remove_photo_station">புகைப்பட புள்ளியை நீக்கு</string>
     <string name="photo_station_delete">இந்த புகைப்பட புள்ளியை நீக்கவா? அதன் புகைப்படங்கள் பொதுவான கலைப்பொருள் களஞ்சியத்தில் இருக்கும்.</string>
+    <string name="export_report">ஏற்றுமதி அறிக்கை</string>
+    <string name="report_help">தகவல்கள் பதிவுகளைக் கொண்டுள்ளன மற்றும் ஊடகம் இல்லாமல் சரிசெய்தல் வரலாறு. ஒருங்கிணைப்புகள் மற்றும் குறிப்புகளை சேர்க்க வேண்டுமா என்பதை தேர்ந்தெடு.</string>
 </resources>

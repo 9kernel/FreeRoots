@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Një fotografi e caktuar është e caktuar.</string>
     <string name="remove_photo_station">Elemino pikë</string>
     <string name="photo_station_delete">Elemino këtë pikë fotografike? Fotografitë e saj do të mbeten në galerinë e përgjithshme.</string>
+    <string name="export_report">Eksporto raportin</string>
+    <string name="report_help">Raportet përmbajnë regjistrime dhe historinë e korrigjimit pa media. Zgjidh nëse duhet përfshirë koordinatat dhe shënimet.</string>
 </resources>

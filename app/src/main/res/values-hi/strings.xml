@@ -338,4 +338,6 @@
     <string name="photo_station_notice">एक चित्रण का समय निर्धारित है।</string>
     <string name="remove_photo_station">फोटो बिन्दु मिटाएँ</string>
     <string name="photo_station_delete">इस फोटो बिंदु को मिटाएं? इसके फोटो सामान्य दीर्घा में रहेंगे.</string>
+    <string name="export_report">रिपोर्ट निर्यात करें</string>
+    <string name="report_help">रिपोर्ट में मीडिया के बिना रिकॉर्ड और सुधार इतिहास होता है. चुनें कि क्या निर्देशांक और टिप्पणियाँ शामिल की जाएँ.</string>
 </resources>

@@ -8,6 +8,8 @@
 6. In **Backup and restore**, create a backup with or without photos. Choose a password for encrypted ZIP data. Use **Merge a backup** to restore into an inventory. Existing UUIDs retain their values.
 
 Open **Fixed photo points** from the menu, a project or an area to save a viewpoint. Enter coordinates or a physical reference in the notes, and optionally set a camera bearing and the next photo date. A repeat interval advances the date when a photo is added. Without an interval, adding a photo clears the one-time reminder. Open a point’s gallery to compare two photographs. Due points appear in the agenda and can trigger a local notification when notifications are enabled.
+
+Use **Export report** on a project, area, journal, tree growth or statistics screen for a scoped report. The import and export screen also offers global reports. Choose whether to include coordinates and notes. Reports omit media and are documented in [Field reports](REPORTS.md).
 7. Use **Import and export** for data exchange. Enable coordinates or notes deliberately. Use **Settings** to choose a language, theme, units or block external features.
 
 Select species appropriate to the local ecosystem. Check planting permissions, land ownership, underground infrastructure and protected areas. Plan maintenance and responsible water use.

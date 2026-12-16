@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ett schemalagt fotografi ska göras.</string>
     <string name="remove_photo_station">Radera fotopunkt</string>
     <string name="photo_station_delete">Ta bort denna fotopunkt? Dess fotografier kommer att finnas kvar i det allmänna galleriet.</string>
+    <string name="export_report">Exportrapport</string>
+    <string name="report_help">Rapporterna innehåller poster och korrigeringshistorik utan media. Välj om du vill inkludera koordinater och anteckningar.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ჟლვეგა ჟნთმკა.</string>
     <string name="remove_photo_station">ფოტოს წერტილის წაშლა</string>
     <string name="photo_station_delete">ნამდვილად გსურთ ამ ფოტოს წაშლა? მისი ფოტოები დარჩება საერთო გალერეაში.</string>
+    <string name="export_report">ანგარიშის ექსპორტი</string>
+    <string name="report_help">ანგარიშები შეიცავს ჩანაწერებს და კორექციების ისტორიას მედია ფაილების გარეშე. აირჩიეთ მდებარეობისა და შენიშვნების ჩათვლით.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Een geplande foto is verschuldigd.</string>
     <string name="remove_photo_station">Fotopunt verwijderen</string>
     <string name="photo_station_delete">Dit fotopunt verwijderen? De foto\'s blijven in de algemene galerij staan.</string>
+    <string name="export_report">Export rapport 2016</string>
+    <string name="report_help">Rapporten bevatten records en correctiegeschiedenis zonder media. Kies of u coördinaten en opmerkingen wilt opnemen.</string>
 </resources>

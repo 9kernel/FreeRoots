@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Načrtovana fotografija je v teku.</string>
     <string name="remove_photo_station">Izbrišite točko fotografije</string>
     <string name="photo_station_delete">Izbriši to foto točko? Fotografije bodo ostale v splošni galeriji.</string>
+    <string name="export_report">Poročilo o izvozu</string>
+    <string name="report_help">Poročila vsebujejo zapise in zgodovino popravkov brez medijev. Izberite, ali želite vključiti koordinate in opombe.</string>
 </resources>

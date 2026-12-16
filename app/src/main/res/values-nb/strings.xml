@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Et planlagt fotografi forfaller.</string>
     <string name="remove_photo_station">Slett fotopunkt</string>
     <string name="photo_station_delete">Slett dette fotopunktet? Fotografiene vil bli værende i det generelle galleriet.</string>
+    <string name="export_report">Eksporter rapport</string>
+    <string name="report_help">Rapporter inneholder poster og korreksjonshistorikk uten medier. Velg om du vil inkludere koordinater og notater.</string>
 </resources>

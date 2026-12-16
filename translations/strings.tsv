@@ -336,3 +336,5 @@ photo_station_help	Save a viewpoint and its camera bearing for repeat photograph
 photo_station_notice	A scheduled photograph is due.	A data de uma fotografia agendada chegou.
 remove_photo_station	Delete photo point	Excluir ponto fotográfico
 photo_station_delete	Delete this photo point? Its photographs will remain in the general gallery.	Excluir este ponto fotográfico? As fotografias continuarão na galeria geral.
+export_report	Export report	Exportar relatório
+report_help	Reports contain records and correction history without media. Choose whether to include coordinates and notes.	Os relatórios contêm registros e histórico de correções sem mídias. Escolha se deseja incluir coordenadas e observações.

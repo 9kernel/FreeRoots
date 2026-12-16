@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ụdịfoto ahazichara bụ nke ga-abịa.</string>
     <string name="remove_photo_station">Hichaa foto</string>
     <string name="photo_station_delete">Hichaa foto a? Foto ya ga-adị na galeriị ahụ.</string>
+    <string name="export_report">Wepụ ozi</string>
+    <string name="report_help">Ndesịta ozi ahụ nwere ndesịta ozi na akụkọ ihe mere eme ngbanwe na-enweghị mbido. Họrọ ma ọ bụrụ na a ga-ekewapụta kọordinates na ntọala.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Ֆոտոշարքը պետք է լինի:</string>
     <string name="remove_photo_station">Հեռացնել լուսանկարի կետ</string>
     <string name="photo_station_delete">Առաջարկվում է ջնջել այս լուսանկարը: Այն կմնա նկարների ընդհանուր պատկերասրահում:</string>
+    <string name="export_report">Արտադրել զեկույցը</string>
+    <string name="report_help">Տեղեկատվությունը պարունակում է գրանցումներ և ճշգրտման պատմություն առանց լսարանի։ Ստուգեք, թե արդյոք ներառել կոորդինատները և նշումները։</string>
 </resources>

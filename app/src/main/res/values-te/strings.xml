@@ -338,4 +338,6 @@
     <string name="photo_station_notice">ఒక చిత్రాన్ని రూపొందించేందుకు ఒక వారం సమయం పట్టింది.</string>
     <string name="remove_photo_station">ఫొటో పాయింట్‌ను తొలగించుము</string>
     <string name="photo_station_delete">ఈ ఫొటో పాయింట్‌ను తొలగించుము? దాని ఫొటోలు సాధారణ గాలరీలో ఉండిపోతాయి.</string>
+    <string name="export_report">నివేదికను ఎగుమతిచేయి</string>
+    <string name="report_help">నివేదికలు రికార్డులను మరియు మాధ్యమం లేకుండా సరిచేసిన చరిత్రను కలిగివుంటాయి. కోఆర్డినేట్లు మరియు సూచనలను చేర్చాలా వద్దా అని ఎంచుకోండి.</string>
 </resources>

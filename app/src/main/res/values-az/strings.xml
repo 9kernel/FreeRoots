@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Fotoşəkil çəkdirmək üçün nəzərdə tutulmuşdur.</string>
     <string name="remove_photo_station">Foto nöqtəsi sil</string>
     <string name="photo_station_delete">Bu foto nöqtəsi silinsinmi? Onun fotoları ümumi qalereyada qalacaq.</string>
+    <string name="export_report">İxrac Et</string>
+    <string name="report_help">Hesabatlar mediasız qeydlər və düzəliş keçmişini ehtiva edir. Koordinatları və qeydləri daxil edib etməməyi seçin.</string>
 </resources>

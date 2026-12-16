@@ -338,4 +338,6 @@
     <string name="photo_station_notice">На њој је приказана фотографија.</string>
     <string name="remove_photo_station">Обриси тачку фотографије</string>
     <string name="photo_station_delete">Да ли желите да избришете ову тачку фотографије? Њене фотографије ће остати у општој галерији.</string>
+    <string name="export_report">Извештај о извозу</string>
+    <string name="report_help">Извештаји садрже записе и историју исправљања без медија. Изаберите да ли ће се укључити координате и белешке.</string>
 </resources>

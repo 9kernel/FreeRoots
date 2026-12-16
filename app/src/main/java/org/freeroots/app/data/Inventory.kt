@@ -331,6 +331,52 @@ interface InventoryDao {
     """)
     suspend fun treeMeasurements(tree: String, offset: Int): List<CareEvent>
 
+    @Query("""
+        WITH RECURSIVE scope(id) AS (
+            SELECT id FROM PlantingArea WHERE id = :area OR (:project IS NOT NULL AND projectId = :project)
+            UNION SELECT a.id FROM PlantingArea a JOIN scope s ON a.parentId = s.id
+        )
+        SELECT * FROM Tree WHERE (:tree IS NULL OR id = :tree)
+        AND (:project IS NULL OR projectId = :project OR areaId IN (SELECT id FROM scope))
+        AND (:area IS NULL OR areaId IN (SELECT id FROM scope))
+        AND id > COALESCE(:afterId, '')
+        ORDER BY id LIMIT 250
+    """)
+    suspend fun reportTrees(project: String?, area: String?, tree: String?, afterId: String?): List<Tree>
+
+    @Query("""
+        WITH RECURSIVE scope(id) AS (
+            SELECT id FROM PlantingArea WHERE id = :area OR (:project IS NOT NULL AND projectId = :project)
+            UNION SELECT a.id FROM PlantingArea a JOIN scope s ON a.parentId = s.id
+        )
+        SELECT e.* FROM CareEvent e WHERE (:tree IS NULL OR e.treeId = :tree)
+        AND (:project IS NULL OR e.areaId IN (SELECT id FROM scope) OR e.treeId IN
+            (SELECT id FROM Tree WHERE projectId = :project OR areaId IN (SELECT id FROM scope)))
+        AND (:area IS NULL OR e.areaId IN (SELECT id FROM scope) OR e.treeId IN
+            (SELECT id FROM Tree WHERE areaId IN (SELECT id FROM scope)))
+        AND (:measurements = 0 OR e.heightCm IS NOT NULL OR e.diameterCm IS NOT NULL)
+        AND (:currentOnly = 0 OR e.id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL))
+        AND e.timestamp <= COALESCE(:beforeTime, 9223372036854775807)
+        AND (:beforeTime IS NULL OR e.timestamp < :beforeTime OR e.id > :beforeId)
+        ORDER BY e.timestamp DESC, e.id LIMIT 250
+    """)
+    suspend fun reportEvents(project: String?, area: String?, tree: String?, measurements: Boolean,
+        currentOnly: Boolean, beforeTime: Long?, beforeId: String?): List<CareEvent>
+
+    @Query("""
+        WITH RECURSIVE scope(id) AS (
+            SELECT id FROM PlantingArea WHERE id = :area OR (:project IS NOT NULL AND projectId = :project)
+            UNION SELECT a.id FROM PlantingArea a JOIN scope s ON a.parentId = s.id
+        )
+        SELECT p.* FROM ActivityPlan p WHERE (:tree IS NULL OR p.treeId = :tree)
+        AND (:project IS NULL OR p.treeId IN (SELECT id FROM Tree WHERE projectId = :project OR areaId IN (SELECT id FROM scope)))
+        AND (:area IS NULL OR p.treeId IN (SELECT id FROM Tree WHERE areaId IN (SELECT id FROM scope)))
+        AND p.date >= COALESCE(:afterDate, '')
+        AND (:afterDate IS NULL OR p.date > :afterDate OR p.id > :afterId)
+        ORDER BY p.date, p.id LIMIT 250
+    """)
+    suspend fun reportPlans(project: String?, area: String?, tree: String?, afterDate: String?, afterId: String?): List<ActivityPlan>
+
     @Query("SELECT COALESCE(SUM(count),0) AS seedlings, COALESCE(SUM(survivors),0) AS estimate, COUNT(survivors) AS estimatedGroups FROM PlantingBatch")
     suspend fun batchTotals(): BatchTotals
 

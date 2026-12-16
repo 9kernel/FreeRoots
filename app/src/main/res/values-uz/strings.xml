@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Фотосурат олиш вақти келди.</string>
     <string name="remove_photo_station">Фото нуқтасини ўчириб ташлаш</string>
     <string name="photo_station_delete">Бу фото нуқтани ўчириб ташлайсизми? Унинг фотосуратлари умумий галереяда қолади.</string>
+    <string name="export_report">Экспорт ҳисоботи</string>
+    <string name="report_help">Хабарномалар ёзувлар ва тўғрилаш тарихини медиасиз сақлайди. Координатлар ва ёдгорликларни киритиш ёки киритмасликни танланг.</string>
 </resources>

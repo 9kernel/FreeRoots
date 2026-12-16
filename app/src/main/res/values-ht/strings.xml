@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Yon foto planifye se yon devwa.</string>
     <string name="remove_photo_station">Efase foto</string>
     <string name="photo_station_delete">Efase foto sa a? Foto li yo pral rete nan galeri jeneral la.</string>
+    <string name="export_report">Eksportasyon</string>
+    <string name="report_help">Rapò yo gen enskripsyon ak istwa koreksyon san medya. Chwazi si ou vle gen ladan yo kòwòdone ak notifikasyon.</string>
 </resources>

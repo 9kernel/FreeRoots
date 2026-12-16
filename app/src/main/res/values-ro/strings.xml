@@ -338,4 +338,6 @@
     <string name="photo_station_notice">O fotografie programată este datorată.</string>
     <string name="remove_photo_station">Ștergerea punctului foto</string>
     <string name="photo_station_delete">Ștergeți acest punct foto? Fotografiile sale vor rămâne în galeria generală.</string>
+    <string name="export_report">Raport de export</string>
+    <string name="report_help">Rapoartele conțin înregistrări și istoricul de corectare fără media.Alegeți dacă să includeți coordonate și note.</string>
 </resources>

@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Une photographie est prévue.</string>
     <string name="remove_photo_station">Supprimer le point photo</string>
     <string name="photo_station_delete">Supprimer ce point photo ? Ses photographies resteront dans la galerie générale.</string>
+    <string name="export_report">Rapport d\'exportation</string>
+    <string name="report_help">Les rapports contiennent des enregistrements et l\'historique des corrections sans média. Choisissez d\'inclure ou non les coordonnées et les notes.</string>
 </resources>

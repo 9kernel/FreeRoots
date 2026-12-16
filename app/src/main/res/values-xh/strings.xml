@@ -338,4 +338,6 @@
     <string name="photo_station_notice">Umfanekiso ocwangcisiweyo ulindelekile.</string>
     <string name="remove_photo_station">Cima incopho yefoto</string>
     <string name="photo_station_delete">Cima le ndawo yefoto? Iifoto zayo ziya kuhlala kwigalari yomfanekiso jikelele.</string>
+    <string name="export_report">Rhweba ngaphandle ingxelo</string>
+    <string name="report_help">Iinkcukacha ziquka iirekhodi kunye nembali yokulungisa ngaphandle kwemidiya. Khetha ukuba ufuna ukudibanisa iikhowudi kunye neengcambu.</string>
 </resources>

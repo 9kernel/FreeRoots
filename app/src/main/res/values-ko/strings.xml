@@ -338,4 +338,6 @@
     <string name="photo_station_notice">예약된 사진이 올 거야</string>
     <string name="remove_photo_station">사진 포인트 삭제</string>
     <string name="photo_station_delete">이 사진 포인트를 삭제하시겠습니까? 이 포인트의 사진은 일반 갤러리에 남아 있습니다.</string>
+    <string name="export_report">보고서 내보내기</string>
+    <string name="report_help">보고서는 미디어 없이 기록과 수정 기록을 포함합니다. 좌표와 메모를 포함할지 여부를 선택합니다.</string>
 </resources>

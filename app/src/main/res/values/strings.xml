@@ -337,4 +337,6 @@
     <string name="photo_station_notice">A scheduled photograph is due.</string>
     <string name="remove_photo_station">Delete photo point</string>
     <string name="photo_station_delete">Delete this photo point? Its photographs will remain in the general gallery.</string>
+    <string name="export_report">Export report</string>
+    <string name="report_help">Reports contain records and correction history without media. Choose whether to include coordinates and notes.</string>
 </resources>
