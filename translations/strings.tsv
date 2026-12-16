@@ -343,3 +343,75 @@ repeat_days	Repeat every N days (optional)	Repetir a cada N dias (opcional)
 care_duration	Care time (minutes)	Tempo de cuidado (minutos)
 repeat_help	The next activity follows the scheduled interval. Dates already past when you complete it are skipped.	A próxima atividade segue o intervalo agendado. Datas já passadas ao concluir são puladas.
 event_custom	Custom activity	Atividade personalizada
+default_tree_name	Tree %1$d	Árvore %1$d
+record_type	Record type	Tipo de registro
+planted_tree	Planted tree	Árvore plantada
+observed_tree	Observed tree	Árvore observada
+quick_record	Quick record	Registro rápido
+quick_note	Quick note	Anotação rápida
+more	More	Mais
+calendar	Calendar	Calendário
+journal_today	Today’s records	Registros de hoje
+pending	Pending	Pendentes
+previous_month	Previous month	Mês anterior
+next_month	Next month	Próximo mês
+go_today	Go to today	Ir para hoje
+date_label	Date	Data
+time_label	Time	Hora
+choose_date	Choose date	Escolher data
+choose_time	Choose time	Escolher horário
+recorded	Recorded	Realizado
+planned	Planned	Programado
+overdue	Overdue	Atrasado
+journal_search	Search journal text	Buscar no texto do diário
+attachments	Attachments	Anexos
+media_filter	Attachments filter	Filtro de anexos
+any_media	Any attachment	Qualquer anexo
+with_photos	With photos	Com fotos
+with_audio	With audio	Com áudio
+remove_attachment	Remove attachment	Remover anexo
+drafts	Unfinished drafts	Rascunhos inacabados
+resume_draft	Resume draft	Retomar rascunho
+discard_draft	Discard draft	Descartar rascunho
+discard_draft_confirm	Discard this draft and its temporary attachments?	Descartar este rascunho e seus anexos temporários?
+no_note_content	Add text, a photo, or an audio recording before saving.	Adicione texto, uma foto ou uma gravação antes de salvar.
+related_record	Related record	Registro relacionado
+history	Change history	Histórico de alterações
+material	Material or product	Material ou produto
+quantity_unit	Quantity unit	Unidade da quantidade
+unknown_amount	Quantity unknown	Quantidade desconhecida
+increase	Increase	Aumentar
+decrease	Decrease	Diminuir
+quick_values	Quick watering amounts	Quantidades rápidas de rega
+sequence_count	Recorded this session · %1$d	Registradas nesta sessão · %1$d
+next_tree	Record next tree	Registrar próxima árvore
+end_session	End session	Encerrar sessão
+undo_last	Correct last record	Corrigir último registro
+tree_groups	Tree groups	Grupos de árvores
+create_tree_group	New tree group	Novo grupo de árvores
+group_schedule_help	Group watering is scheduled separately from individual tree schedules.	A rega do grupo é programada separadamente das regas individuais.
+add_group_members	Add trees to group	Adicionar árvores ao grupo
+remove_group_member	Remove from group	Remover do grupo
+microphone_behavior	Microphone behavior	Comportamento do microfone
+ask_always	Ask every time	Perguntar sempre
+record_audio_mode	Record audio	Gravar áudio
+transcribe_mode	Transcribe to text	Transcrever para texto
+record_transcribe_mode	Record and transcribe	Gravar e transcrever
+speech_language	Transcription language	Idioma da transcrição
+speech_unavailable	On-device transcription is unavailable in this version.	A transcrição no dispositivo está indisponível nesta versão.
+language_search	Search languages	Buscar idiomas
+identify	Identify species	Identificar espécie
+identification_unavailable	Offline identification is being evaluated. You can search the species catalog manually.	A identificação off-line está em avaliação. Você pode buscar a espécie no catálogo manualmente.
+clear_scope	Clear selection	Limpar seleção
+apply_filters	Apply filters	Aplicar filtros
+tree_number	Tree no. %1$d	Árvore nº %1$d
+resume_planting	Resume planting session	Retomar sessão de plantio
+quick_water_values	Quick watering amounts	Quantidades de rega rápida
+reminder_preferences	Reminder preferences	Preferências de lembretes
+reminder_water	Watering reminders	Lembretes de rega
+reminder_maintenance	Maintenance reminders	Lembretes de manutenção
+reminder_plans	Planned activity reminders	Lembretes de atividades planejadas
+reminder_photos	Photo station reminders	Lembretes de estações fotográficas
+reminder_time	Preferred summary time	Horário preferido do resumo
+reminder_silence	Silence through date	Silenciar até a data
+group_water_reminder	Tree groups are due for watering.	Há grupos de árvores com rega pendente.

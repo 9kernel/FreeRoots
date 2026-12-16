@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FreeRoots</string>
     <string name="home">Home</string>
     <string name="trees">Trees</string>
@@ -344,4 +344,76 @@
     <string name="care_duration">Care time (minutes)</string>
     <string name="repeat_help">The next activity follows the scheduled interval. Dates already past when you complete it are skipped.</string>
     <string name="event_custom">Custom activity</string>
+    <string name="default_tree_name" tools:ignore="MissingTranslation">Tree %1$d</string>
+    <string name="record_type" tools:ignore="MissingTranslation">Record type</string>
+    <string name="planted_tree" tools:ignore="MissingTranslation">Planted tree</string>
+    <string name="observed_tree" tools:ignore="MissingTranslation">Observed tree</string>
+    <string name="quick_record" tools:ignore="MissingTranslation">Quick record</string>
+    <string name="quick_note" tools:ignore="MissingTranslation">Quick note</string>
+    <string name="more" tools:ignore="MissingTranslation">More</string>
+    <string name="calendar" tools:ignore="MissingTranslation">Calendar</string>
+    <string name="journal_today" tools:ignore="MissingTranslation">Today’s records</string>
+    <string name="pending" tools:ignore="MissingTranslation">Pending</string>
+    <string name="previous_month" tools:ignore="MissingTranslation">Previous month</string>
+    <string name="next_month" tools:ignore="MissingTranslation">Next month</string>
+    <string name="go_today" tools:ignore="MissingTranslation">Go to today</string>
+    <string name="date_label" tools:ignore="MissingTranslation">Date</string>
+    <string name="time_label" tools:ignore="MissingTranslation">Time</string>
+    <string name="choose_date" tools:ignore="MissingTranslation">Choose date</string>
+    <string name="choose_time" tools:ignore="MissingTranslation">Choose time</string>
+    <string name="recorded" tools:ignore="MissingTranslation">Recorded</string>
+    <string name="planned" tools:ignore="MissingTranslation">Planned</string>
+    <string name="overdue" tools:ignore="MissingTranslation">Overdue</string>
+    <string name="journal_search" tools:ignore="MissingTranslation">Search journal text</string>
+    <string name="attachments" tools:ignore="MissingTranslation">Attachments</string>
+    <string name="media_filter" tools:ignore="MissingTranslation">Attachments filter</string>
+    <string name="any_media" tools:ignore="MissingTranslation">Any attachment</string>
+    <string name="with_photos" tools:ignore="MissingTranslation">With photos</string>
+    <string name="with_audio" tools:ignore="MissingTranslation">With audio</string>
+    <string name="remove_attachment" tools:ignore="MissingTranslation">Remove attachment</string>
+    <string name="drafts" tools:ignore="MissingTranslation">Unfinished drafts</string>
+    <string name="resume_draft" tools:ignore="MissingTranslation">Resume draft</string>
+    <string name="discard_draft" tools:ignore="MissingTranslation">Discard draft</string>
+    <string name="discard_draft_confirm" tools:ignore="MissingTranslation">Discard this draft and its temporary attachments?</string>
+    <string name="no_note_content" tools:ignore="MissingTranslation">Add text, a photo, or an audio recording before saving.</string>
+    <string name="related_record" tools:ignore="MissingTranslation">Related record</string>
+    <string name="history" tools:ignore="MissingTranslation">Change history</string>
+    <string name="material" tools:ignore="MissingTranslation">Material or product</string>
+    <string name="quantity_unit" tools:ignore="MissingTranslation">Quantity unit</string>
+    <string name="unknown_amount" tools:ignore="MissingTranslation">Quantity unknown</string>
+    <string name="increase" tools:ignore="MissingTranslation">Increase</string>
+    <string name="decrease" tools:ignore="MissingTranslation">Decrease</string>
+    <string name="quick_values" tools:ignore="MissingTranslation">Quick watering amounts</string>
+    <string name="sequence_count" tools:ignore="MissingTranslation">Recorded this session · %1$d</string>
+    <string name="next_tree" tools:ignore="MissingTranslation">Record next tree</string>
+    <string name="end_session" tools:ignore="MissingTranslation">End session</string>
+    <string name="undo_last" tools:ignore="MissingTranslation">Correct last record</string>
+    <string name="tree_groups" tools:ignore="MissingTranslation">Tree groups</string>
+    <string name="create_tree_group" tools:ignore="MissingTranslation">New tree group</string>
+    <string name="group_schedule_help" tools:ignore="MissingTranslation">Group watering is scheduled separately from individual tree schedules.</string>
+    <string name="add_group_members" tools:ignore="MissingTranslation">Add trees to group</string>
+    <string name="remove_group_member" tools:ignore="MissingTranslation">Remove from group</string>
+    <string name="microphone_behavior" tools:ignore="MissingTranslation">Microphone behavior</string>
+    <string name="ask_always" tools:ignore="MissingTranslation">Ask every time</string>
+    <string name="record_audio_mode" tools:ignore="MissingTranslation">Record audio</string>
+    <string name="transcribe_mode" tools:ignore="MissingTranslation">Transcribe to text</string>
+    <string name="record_transcribe_mode" tools:ignore="MissingTranslation">Record and transcribe</string>
+    <string name="speech_language" tools:ignore="MissingTranslation">Transcription language</string>
+    <string name="speech_unavailable" tools:ignore="MissingTranslation">On-device transcription is unavailable in this version.</string>
+    <string name="language_search" tools:ignore="MissingTranslation">Search languages</string>
+    <string name="identify" tools:ignore="MissingTranslation">Identify species</string>
+    <string name="identification_unavailable" tools:ignore="MissingTranslation">Offline identification is being evaluated. You can search the species catalog manually.</string>
+    <string name="clear_scope" tools:ignore="MissingTranslation">Clear selection</string>
+    <string name="apply_filters" tools:ignore="MissingTranslation">Apply filters</string>
+    <string name="tree_number" tools:ignore="MissingTranslation">Tree no. %1$d</string>
+    <string name="resume_planting" tools:ignore="MissingTranslation">Resume planting session</string>
+    <string name="quick_water_values" tools:ignore="MissingTranslation">Quick watering amounts</string>
+    <string name="reminder_preferences" tools:ignore="MissingTranslation">Reminder preferences</string>
+    <string name="reminder_water" tools:ignore="MissingTranslation">Watering reminders</string>
+    <string name="reminder_maintenance" tools:ignore="MissingTranslation">Maintenance reminders</string>
+    <string name="reminder_plans" tools:ignore="MissingTranslation">Planned activity reminders</string>
+    <string name="reminder_photos" tools:ignore="MissingTranslation">Photo station reminders</string>
+    <string name="reminder_time" tools:ignore="MissingTranslation">Preferred summary time</string>
+    <string name="reminder_silence" tools:ignore="MissingTranslation">Silence through date</string>
+    <string name="group_water_reminder" tools:ignore="MissingTranslation">Tree groups are due for watering.</string>
 </resources>

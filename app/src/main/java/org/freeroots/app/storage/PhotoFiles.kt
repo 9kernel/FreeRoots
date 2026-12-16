@@ -22,18 +22,12 @@ class PhotoFiles(private val context: Context, private val database: InventoryDa
 
     suspend fun add(uri: Uri, photo: Photo, quality: Int, stationId: String? = null) = withContext(Dispatchers.IO) {
         directory.mkdirs()
-        val bitmap = decode(uri)
+        var created = false
         try {
             database.withTransaction {
-                compress(bitmap, image(photo.id), quality)
-                val ratio = (320.0 / maxOf(bitmap.width, bitmap.height)).coerceAtMost(1.0)
-                val thumb = Bitmap.createScaledBitmap(bitmap, (bitmap.width * ratio).toInt().coerceAtLeast(1),
-                    (bitmap.height * ratio).toInt().coerceAtLeast(1), true)
-                try {
-                    compress(thumb, thumbnail(photo.id), 78)
-                } finally {
-                    if (thumb !== bitmap) thumb.recycle()
-                }
+                require(database.inventory().photo(photo.id) == null && !image(photo.id).exists() && !thumbnail(photo.id).exists())
+                created = true
+                prepare(uri, image(photo.id), thumbnail(photo.id), quality)
                 database.inventory().add(photo)
                 if (stationId != null) {
                     val station = requireNotNull(database.inventory().photoStation(stationId))
@@ -43,12 +37,54 @@ class PhotoFiles(private val context: Context, private val database: InventoryDa
                 }
             }
         } catch (error: Exception) {
-            image(photo.id).delete()
-            thumbnail(photo.id).delete()
+            if (created) {
+                image(photo.id).delete()
+                thumbnail(photo.id).delete()
+            }
             throw error
-        } finally {
-            bitmap.recycle()
         }
+    }
+
+    suspend fun recreateThumbnail(id: String) = withContext(Dispatchers.IO) {
+        val bitmap = decode(Uri.fromFile(image(id)))
+        try {
+            val ratio = (320.0 / maxOf(bitmap.width, bitmap.height)).coerceAtMost(1.0)
+            val thumb = Bitmap.createScaledBitmap(bitmap, (bitmap.width * ratio).toInt().coerceAtLeast(1),
+                (bitmap.height * ratio).toInt().coerceAtLeast(1), true)
+            try { compress(thumb, thumbnail(id), 78) } finally { if (thumb !== bitmap) thumb.recycle() }
+        } finally { bitmap.recycle() }
+    }
+
+    suspend fun prepare(uri: Uri, target: File, thumbnail: File, quality: Int) = withContext(Dispatchers.IO) {
+        target.parentFile?.mkdirs()
+        val source = File.createTempFile("image-", ".tmp", target.parentFile)
+        try {
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                source.outputStream().use { output ->
+                    val buffer = ByteArray(32 * 1024)
+                    var total = 0L
+                    while (true) {
+                        val size = input.read(buffer)
+                        if (size < 0) break
+                        total += size
+                        require(total <= 20_000_000L)
+                        output.write(buffer, 0, size)
+                    }
+                }
+            } ?: throw IOException("Unreadable image")
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeFile(source.path, bounds)
+            require(bounds.outWidth in 1..12000 && bounds.outHeight in 1..12000 &&
+                bounds.outWidth.toLong() * bounds.outHeight <= 80_000_000)
+            val bitmap = decode(Uri.fromFile(source))
+            try {
+                compress(bitmap, target, quality)
+                val ratio = (320.0 / maxOf(bitmap.width, bitmap.height)).coerceAtMost(1.0)
+                val thumb = Bitmap.createScaledBitmap(bitmap, (bitmap.width * ratio).toInt().coerceAtLeast(1),
+                    (bitmap.height * ratio).toInt().coerceAtLeast(1), true)
+                try { compress(thumb, thumbnail, 78) } finally { if (thumb !== bitmap) thumb.recycle() }
+            } finally { bitmap.recycle() }
+        } finally { source.delete() }
     }
 
     @Suppress("DEPRECATION")

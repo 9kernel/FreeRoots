@@ -9,6 +9,7 @@ import kotlinx.coroutines.runBlocking
 import org.freeroots.app.data.InventoryDatabase
 import org.freeroots.app.data.MIGRATION_1_2
 import org.freeroots.app.data.MIGRATION_2_3
+import org.freeroots.app.data.MIGRATION_3_4
 import org.freeroots.app.data.PhotoStation
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -49,7 +50,7 @@ class InventoryMigrationTest {
         val name = "migration-test.db"
         createLegacy(name, 1)
         val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name)
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
         try {
             val dao = database.inventory()
             assertEquals("Existing", dao.projects().single().name)
@@ -70,7 +71,7 @@ class InventoryMigrationTest {
         SQLiteDatabase.openDatabase(context.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READWRITE).use {
             it.execSQL("INSERT INTO ActivityPlan (id, kind, date, notes, done) VALUES ('legacy-plan', 'NOTE', '2026-01-01', 'Existing', 0)")
         }
-        val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name).addMigrations(MIGRATION_2_3).build()
+        val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name).addMigrations(MIGRATION_2_3, MIGRATION_3_4).build()
         try {
             val plan = requireNotNull(database.inventory().plan("legacy-plan"))
             assertEquals("Existing", plan.notes)
@@ -82,4 +83,26 @@ class InventoryMigrationTest {
         }
         Unit
     }
+    @Test fun migratesVersionThreePreservingTreeAndCorrections() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<android.app.Application>()
+        val name = "migration-v3-test.db"
+        createLegacy(name, 3)
+        SQLiteDatabase.openDatabase(context.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READWRITE).use {
+            it.execSQL("INSERT INTO Tree (id, name, sequence, common, scientific, date, approximate, origin, reference, address, notes, soil, light, health, tags, archived, wateringWeekdays, reminderAdvance) VALUES ('tree', 'Oak', 1, '', '', '2026-01-01', 0, '', '', '', '', '', '', 'ALIVE', '', 0, '', 0)")
+            it.execSQL("INSERT INTO CareEvent (id, treeId, kind, timestamp, notes, corrects, title) VALUES ('old', 'tree', 'NOTE', 1, 'old', NULL, '')")
+            it.execSQL("INSERT INTO CareEvent (id, treeId, kind, timestamp, notes, corrects, title) VALUES ('new', 'tree', 'NOTE', 2, 'new', 'old', '')")
+        }
+        val database = Room.databaseBuilder(context, InventoryDatabase::class.java, name).addMigrations(MIGRATION_3_4).build()
+        try {
+            val dao = database.inventory()
+            assertEquals(org.freeroots.app.data.TreeRecordType.PLANTED, dao.tree("tree")?.recordType)
+            assertEquals("old", dao.event("new")?.corrects)
+            assertEquals(1, dao.journalEvents("tree", null, null, null, null, null, "%", 0, 0).size)
+        } finally {
+            database.close()
+            context.deleteDatabase(name)
+        }
+        Unit
+    }
+
 }

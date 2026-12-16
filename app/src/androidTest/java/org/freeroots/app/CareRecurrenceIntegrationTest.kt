@@ -44,6 +44,7 @@ class CareRecurrenceIntegrationTest {
             assertTrue(runCatching { database.recordCare(event.copy(id = newId()), plan = plan) }.isFailure)
             assertEquals(1, dao.allEvents().size)
             database.recordCare(event.copy(id = newId(), corrects = event.id, durationMinutes = 12.0))
+            assertEquals(plan.id, dao.allEvents().single { it.corrects == event.id }.planId)
             assertEquals(12.0, dao.careMinutes(), 0.0)
             val file = File.createTempFile("care-roundtrip", ".json", context.cacheDir)
             val restored = Room.inMemoryDatabaseBuilder(context, InventoryDatabase::class.java).build()

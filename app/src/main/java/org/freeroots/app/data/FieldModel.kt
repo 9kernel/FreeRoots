@@ -58,16 +58,22 @@ class FieldModel(application: Application) : AndroidViewModel(application) {
     }
 
     suspend fun saveTree(candidate: Tree, new: Boolean): Tree {
-        validate(candidate)
         return database.withTransaction {
-            val tree = if (new) candidate.copy(sequence = dao.nextSequence()) else candidate
+            val sequence = if (new) dao.nextSequence() else candidate.sequence
+            val name = candidate.name.ifBlank {
+                getApplication<Application>().getString(org.freeroots.app.R.string.default_tree_name, sequence)
+            }
+            val tree = candidate.copy(sequence = sequence, name = name)
+            validate(tree)
             val previous = if (new) null else dao.tree(candidate.id)
             dao.save(tree)
             if (new || previous?.point() != tree.point()) {
                 val plantedAt = LocalDate.parse(tree.date).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
                 dao.add(CareEvent(treeId = tree.id, areaId = tree.areaId,
                     timestamp = if (new) plantedAt else Instant.now().toEpochMilli(),
-                    kind = if (new) EventKind.PLANTING else EventKind.RELOCATION,
+                    kind = if (new && tree.recordType == TreeRecordType.PLANTED) EventKind.PLANTING
+                    else if (new) EventKind.INSPECTION else EventKind.RELOCATION,
+                    projectId = tree.projectId,
                     latitude = tree.latitude, longitude = tree.longitude))
             }
             tree

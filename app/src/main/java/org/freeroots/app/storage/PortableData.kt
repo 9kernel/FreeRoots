@@ -34,11 +34,12 @@ import javax.crypto.spec.SecretKeySpec
 
 @Serializable
 data class InventorySnapshot(
-    val version: Int = 3, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
+    val version: Int = 4, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
     val batches: List<PlantingBatch>, val species: List<Species>, val events: List<CareEvent>,
     val plans: List<ActivityPlan>, val photos: List<Photo>, val routePoints: List<RoutePoint> = emptyList(),
     val audio: List<AudioNote> = emptyList(), val stations: List<PhotoStation> = emptyList(),
-    val stationPhotos: List<StationPhoto> = emptyList()
+    val stationPhotos: List<StationPhoto> = emptyList(), val groups: List<TreeGroup> = emptyList(),
+    val groupMembers: List<TreeGroupMember> = emptyList()
 )
 
 enum class ExportFormat(val extension: String) { JSON("json"), CSV("csv"), GEOJSON("geojson"), KML("kml"), GPX("gpx") }
@@ -55,7 +56,8 @@ class PortableData(private val context: Context, private val database: Inventory
             batches = dao.allBatches(), species = dao.allSpecies(), events = dao.allEvents(), plans = dao.allPlans(),
             photos = if (includePhotos) dao.allPhotos() else emptyList(), routePoints = dao.routePoints(),
             audio = if (includeAudio) dao.allAudio() else emptyList(), stations = dao.photoStations(),
-            stationPhotos = if (includePhotos) dao.allStationPhotos() else emptyList())
+            stationPhotos = if (includePhotos) dao.allStationPhotos() else emptyList(),
+            groups = dao.allTreeGroups(), groupMembers = dao.allGroupMembers())
     }
 
     suspend fun backup(uri: Uri, includePhotos: Boolean, password: CharArray?, includeAudio: Boolean = true) = withContext(Dispatchers.IO) {
@@ -163,14 +165,24 @@ class PortableData(private val context: Context, private val database: Inventory
     }
 
     private suspend fun merge(data: InventorySnapshot, entries: Map<String, File>): Pair<Int, Int> {
-        require(data.version in 1..3)
+        require(data.version in 1..4)
+        require(data.version >= 4 || data.groups.isEmpty() && data.groupMembers.isEmpty() &&
+            data.events.all { it.groupId == null && it.projectId == null && it.planId == null } &&
+            data.trees.all { it.recordType == TreeRecordType.PLANTED })
+        data.groups.forEach(::validate)
+        require(data.groupMembers.distinct().size == data.groupMembers.size)
+        data.groupMembers.forEach { member ->
+            require(UUID.fromString(member.groupId).toString() == member.groupId)
+            require(UUID.fromString(member.treeId).toString() == member.treeId)
+        }
         require(data.version != 1 || data.stations.isEmpty() && data.stationPhotos.isEmpty())
         require(data.version >= 3 || data.events.all { it.title.isEmpty() && it.durationMinutes == null } &&
             data.plans.all { it.title.isEmpty() && it.repeatDays == null && it.seriesId == null })
         val ids = listOf(data.trees.map(Tree::id), data.projects.map(Project::id), data.areas.map(PlantingArea::id),
             data.batches.map(PlantingBatch::id), data.species.map(Species::id), data.events.map(CareEvent::id),
             data.plans.map(ActivityPlan::id), data.photos.map(Photo::id), data.routePoints.map(RoutePoint::id),
-            data.audio.map(AudioNote::id), data.stations.map(PhotoStation::id), data.stationPhotos.map(StationPhoto::photoId))
+            data.audio.map(AudioNote::id), data.stations.map(PhotoStation::id), data.stationPhotos.map(StationPhoto::photoId),
+            data.groups.map(TreeGroup::id))
         ids.forEach { list ->
             require(list.size == list.toSet().size)
             list.forEach { require(UUID.fromString(it).toString() == it) }
@@ -226,8 +238,10 @@ class PortableData(private val context: Context, private val database: Inventory
                     if (tree.sequence > 0) tree else tree.copy(sequence = sequence++)
                 }
                 val inserted = dao.mergeTrees(importedTrees).count { it != -1L }
-                dao.mergeEvents(data.events)
+                dao.mergeGroups(data.groups)
+                dao.mergeGroupMembers(data.groupMembers)
                 dao.mergePlans(data.plans)
+                dao.mergeEvents(data.events)
                 val existing = dao.photoIds().toHashSet()
                 for (item in data.photos) {
                     if (item.id in existing) continue
@@ -239,6 +253,8 @@ class PortableData(private val context: Context, private val database: Inventory
                     target.parentFile?.mkdirs()
                     newFiles.add(target)
                     file.copyTo(target, overwrite = true)
+                    newFiles.add(photos.thumbnail(item.id))
+                    photos.recreateThumbnail(item.id)
                     dao.add(item)
                 }
                 val existingAudio = dao.allAudio().map(AudioNote::id).toHashSet()
@@ -295,8 +311,14 @@ class PortableData(private val context: Context, private val database: Inventory
                             notes = it.notes.takeIf { _ -> includeNotes }.orEmpty(),
                             title = it.title.takeIf { _ -> includeNotes }.orEmpty())
                     }
-                    writer.write(json.encodeToString(data.copy(trees = if (treeIds == null) trees else trees.map { it.copy(areaId = null, batchId = null) },
-                        events = if (treeIds == null) events else events.map { it.copy(areaId = null) },
+                    val members = data.groupMembers.filter { treeIds == null || it.treeId in treeIds }
+                    val groups = data.groups.filter { treeIds == null || members.any { member -> member.groupId == it.id } }
+                        .map { it.copy(notes = it.notes.takeIf { _ -> includeNotes }.orEmpty()) }
+                    val groupIds = groups.map(TreeGroup::id).toSet()
+                    writer.write(json.encodeToString(data.copy(groups = groups, groupMembers = members,
+                        trees = if (treeIds == null) trees else trees.map { it.copy(areaId = null, batchId = null) },
+                        events = if (treeIds == null) events else events.map { it.copy(areaId = null, projectId = null,
+                            groupId = it.groupId.takeIf { id -> id in groupIds }) },
                         projects = data.projects.filter { treeIds == null || trees.any { tree -> tree.projectId == it.id } }
                             .map { it.copy(description = it.description.takeIf { _ -> includeNotes }.orEmpty()) },
                         areas = data.areas.filter { treeIds == null }.map { it.copy(geometry = it.geometry.takeIf { _ -> includeLocation }.orEmpty(),

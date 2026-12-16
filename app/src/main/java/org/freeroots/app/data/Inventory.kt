@@ -16,6 +16,9 @@ fun today(): String = LocalDate.now().toString()
 enum class Health { UNKNOWN, ALIVE, STRESSED, DEAD, REMOVED, MISSING }
 
 @Serializable
+enum class TreeRecordType { PLANTED, OBSERVED }
+
+@Serializable
 enum class EventKind {
     PLANTING, WATERING, FERTILIZING, PRUNING, MEASUREMENT, INSPECTION, PHOTO,
     FLOWERING, FRUITING, GERMINATION, PROTECTION, PROTECTION_REMOVAL, PEST_CONTROL,
@@ -77,27 +80,52 @@ data class Tree(
     val health: Health = Health.UNKNOWN, val waterDays: Long? = null, val litres: Double? = null,
     val nextWater: String? = null, val maintenance: String? = null, val tags: String = "",
     val archived: Boolean = false, val wateringWeekdays: String = "", val waterEnd: String? = null,
-    val waterSuspendedUntil: String? = null, val waterTime: String? = null, val reminderAdvance: Int = 0
+    val waterSuspendedUntil: String? = null, val waterTime: String? = null, val reminderAdvance: Int = 0,
+    @ColumnInfo(defaultValue = "'PLANTED'") val recordType: TreeRecordType = TreeRecordType.PLANTED
 ) {
     fun point(): Point? = latitude?.let { lat -> longitude?.let { Point(lat, it) } }
 }
 
 @Serializable
+@Entity(indices = [Index(value = ["archived", "nextWater"])])
+data class TreeGroup(
+    @PrimaryKey val id: String = newId(), val name: String, val notes: String = "",
+    val waterDays: Long? = null, val litres: Double? = null, val nextWater: String? = null,
+    val wateringWeekdays: String = "", val waterEnd: String? = null, val waterSuspendedUntil: String? = null,
+    val waterTime: String? = null, val reminderAdvance: Int = 0, val archived: Boolean = false
+)
+
+@Serializable
+@Entity(
+    primaryKeys = ["groupId", "treeId"],
+    foreignKeys = [
+        ForeignKey(entity = TreeGroup::class, parentColumns = ["id"], childColumns = ["groupId"], onDelete = ForeignKey.CASCADE),
+        ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"], onDelete = ForeignKey.CASCADE)
+    ],
+    indices = [Index("treeId")]
+)
+data class TreeGroupMember(val groupId: String, val treeId: String)
+
+@Serializable
 @Entity(
     foreignKeys = [
         ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"]),
-        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"])
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"]),
+        ForeignKey(entity = TreeGroup::class, parentColumns = ["id"], childColumns = ["groupId"]),
+        ForeignKey(entity = Project::class, parentColumns = ["id"], childColumns = ["projectId"], onDelete = ForeignKey.SET_NULL),
+        ForeignKey(entity = ActivityPlan::class, parentColumns = ["id"], childColumns = ["planId"], onDelete = ForeignKey.SET_NULL)
     ],
     indices = [Index(value = ["treeId", "timestamp", "id"], orders = [Index.Order.ASC, Index.Order.DESC, Index.Order.ASC]),
         Index(value = ["areaId", "timestamp"]), Index(value = ["timestamp", "id"], orders = [Index.Order.DESC, Index.Order.ASC]),
-        Index("corrects")]
+        Index("corrects"), Index("groupId"), Index(value = ["projectId", "timestamp"]), Index("planId")]
 )
 data class CareEvent(
     @PrimaryKey val id: String = newId(), val treeId: String? = null, val areaId: String? = null,
     val kind: EventKind, val timestamp: Long = Instant.now().toEpochMilli(), val notes: String = "",
     val amount: Double? = null, val heightCm: Double? = null, val diameterCm: Double? = null,
     val latitude: Double? = null, val longitude: Double? = null, val corrects: String? = null,
-    @ColumnInfo(defaultValue = "''") val title: String = "", val durationMinutes: Double? = null
+    @ColumnInfo(defaultValue = "''") val title: String = "", val durationMinutes: Double? = null, val groupId: String? = null,
+    val projectId: String? = null, val planId: String? = null, val amountUnit: String? = null
 )
 
 @Serializable
@@ -164,10 +192,13 @@ data class RoutePoint(@PrimaryKey val id: String = newId(), val label: String, v
 
 data class Totals(val total: Int, val alive: Int, val dead: Int, val removed: Int, val missing: Int, val unknown: Int,
     val waterDue: Int, val maintenanceDue: Int, val species: Int)
-data class WaterTotals(val count: Int, val litres: Double)
+data class WaterTotals(val count: Int, val litres: Double, val known: Int)
+data class CareOverview(val planted: Int, val observed: Int, val plantedAlive: Int, val plantedDead: Int, val waterToday: Int, val waterLate: Int)
 data class GroupCount(val label: String, val count: Int)
 data class BatchTotals(val seedlings: Long, val estimate: Long, val estimatedGroups: Int)
 data class LatestWatering(val treeId: String, val timestamp: Long)
+data class JournalDay(val day: String, val kind: String, val count: Int)
+data class ScheduleDay(val day: String, val count: Int)
 data class GrowthMonth(
     val month: String, val meanHeight: Double?, val heightCount: Int,
     val meanDiameter: Double?, val diameterCount: Int
@@ -193,11 +224,61 @@ interface InventoryDao {
     @Query("SELECT * FROM Tree WHERE id IN (:ids)")
     suspend fun treesByIds(ids: List<String>): List<Tree>
 
+    @Query("SELECT * FROM TreeGroup WHERE archived = 0 ORDER BY name COLLATE NOCASE, id")
+    suspend fun treeGroups(): List<TreeGroup>
+
+    @Query("SELECT * FROM TreeGroup WHERE id = :id")
+    suspend fun treeGroup(id: String): TreeGroup?
+
+    @Query("SELECT * FROM TreeGroup")
+    suspend fun allTreeGroups(): List<TreeGroup>
+
+    @Query("SELECT * FROM TreeGroupMember")
+    suspend fun allGroupMembers(): List<TreeGroupMember>
+
+    @Query("SELECT treeId FROM TreeGroupMember WHERE groupId = :group")
+    suspend fun groupMemberIds(group: String): List<String>
+
+    @Query("SELECT t.* FROM Tree t JOIN TreeGroupMember m ON t.id = m.treeId WHERE m.groupId = :group ORDER BY t.name COLLATE NOCASE, t.id LIMIT 100 OFFSET :offset")
+    suspend fun groupTrees(group: String, offset: Int): List<Tree>
+
+    @Query("SELECT t.id FROM Tree t JOIN TreeGroupMember m ON t.id = m.treeId WHERE m.groupId = :group AND t.archived = 0")
+    suspend fun activeGroupTreeIds(group: String): List<String>
+
+    @Query("SELECT * FROM TreeGroup WHERE archived = 0 AND nextWater IS NOT NULL AND (:from IS NULL OR nextWater >= :from) AND (:until IS NULL OR nextWater <= :until) ORDER BY nextWater, id")
+    suspend fun groupsInRange(from: String?, until: String?): List<TreeGroup>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM TreeGroup WHERE archived = 0 AND nextWater IS NOT NULL AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) AND date(nextWater, '-' || reminderAdvance || ' days') <= :date AND (waterTime IS NULL OR waterTime <= :time))")
+    suspend fun groupWaterDue(date: String, time: String): Boolean
+
+    @Query("SELECT COUNT(*) FROM ActivityPlan WHERE done = 0 AND date <= :date")
+    suspend fun duePlanCount(date: String): Int
+
+    @Query("SELECT COUNT(*) FROM Tree WHERE archived = 0 AND maintenance IS NOT NULL AND maintenance <= :date")
+    suspend fun dueMaintenanceCount(date: String): Int
+
+    @Query("SELECT COUNT(*) FROM Tree WHERE archived = 0 AND nextWater IS NOT NULL AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) AND date(nextWater, '-' || reminderAdvance || ' days') <= :date AND (waterTime IS NULL OR waterTime <= :time)")
+    suspend fun dueWaterCount(date: String, time: String): Int
+
+    @Query("SELECT MAX(timestamp) FROM CareEvent WHERE groupId = :group AND kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
+    suspend fun latestGroupWatering(group: String): Long?
+
     @Query("SELECT COALESCE(MAX(sequence), 0) + 1 FROM Tree")
     suspend fun nextSequence(): Long
 
     @Query("SELECT * FROM Tree WHERE archived = 0 AND latitude BETWEEN :south AND :north AND ((:west <= :east AND longitude BETWEEN :west AND :east) OR (:west > :east AND (longitude >= :west OR longitude <= :east))) ORDER BY latitude, longitude, id LIMIT :limit OFFSET :offset")
     suspend fun spatial(south: Double, north: Double, west: Double, east: Double, limit: Int, offset: Int): List<Tree>
+
+    @Query("""
+        SELECT * FROM Tree WHERE archived = 0 AND latitude BETWEEN :south AND :north
+        AND ((:west <= :east AND longitude BETWEEN :west AND :east) OR (:west > :east AND (longitude >= :west OR longitude <= :east)))
+        AND (name LIKE :query ESCAPE '\' OR scientific LIKE :query ESCAPE '\' OR common LIKE :query ESCAPE '\' OR tags LIKE :query ESCAPE '\')
+        AND (:health IS NULL OR health = :health)
+        AND (:due = 0 OR (nextWater <= :date AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date)) OR maintenance <= :date)
+        ORDER BY latitude, longitude, id LIMIT :limit
+    """)
+    suspend fun spatialFiltered(south: Double, north: Double, west: Double, east: Double, query: String,
+        health: Health?, due: Boolean, date: String, limit: Int): List<Tree>
 
     @Query("SELECT * FROM Tree WHERE archived = 0 AND latitude IS NOT NULL AND longitude IS NOT NULL ORDER BY date DESC, id LIMIT :limit")
     suspend fun mapped(limit: Int): List<Tree>
@@ -209,14 +290,31 @@ interface InventoryDao {
         SELECT COUNT(*) AS total, COUNT(CASE WHEN health IN ('ALIVE','STRESSED') THEN 1 END) AS alive,
         COUNT(CASE WHEN health = 'DEAD' THEN 1 END) AS dead, COUNT(CASE WHEN health = 'REMOVED' THEN 1 END) AS removed,
         COUNT(CASE WHEN health = 'MISSING' THEN 1 END) AS missing, COUNT(CASE WHEN health = 'UNKNOWN' THEN 1 END) AS unknown,
-        COUNT(CASE WHEN nextWater <= :date THEN 1 END) AS waterDue,
+        COUNT(CASE WHEN nextWater <= :date AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) THEN 1 END) AS waterDue,
         COUNT(CASE WHEN maintenance < :date THEN 1 END) AS maintenanceDue,
         COUNT(DISTINCT NULLIF(TRIM(scientific), '') COLLATE NOCASE) AS species FROM Tree WHERE archived = 0
     """)
     suspend fun totals(date: String): Totals
 
-    @Query("SELECT COUNT(*) AS count, COALESCE(SUM(amount), 0.0) AS litres FROM CareEvent WHERE kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
+    @Query("""
+        SELECT COUNT(CASE WHEN recordType = 'PLANTED' THEN 1 END) AS planted,
+        COUNT(CASE WHEN recordType = 'OBSERVED' THEN 1 END) AS observed,
+        COUNT(CASE WHEN recordType = 'PLANTED' AND health IN ('ALIVE','STRESSED') THEN 1 END) AS plantedAlive,
+        COUNT(CASE WHEN recordType = 'PLANTED' AND health = 'DEAD' THEN 1 END) AS plantedDead,
+        COUNT(CASE WHEN nextWater = :date AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) THEN 1 END) AS waterToday,
+        COUNT(CASE WHEN nextWater < :date AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) THEN 1 END) AS waterLate
+        FROM Tree WHERE archived = 0
+    """)
+    suspend fun careOverview(date: String): CareOverview
+
+    @Query("SELECT COUNT(*) FROM CareEvent WHERE kind = 'NOTE' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
+    suspend fun noteCount(): Int
+
+    @Query("SELECT COUNT(*) AS count, COALESCE(SUM(amount), 0.0) AS litres, COUNT(amount) AS known FROM CareEvent WHERE kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
     suspend fun waterTotals(): WaterTotals
+
+    @Query("SELECT amount FROM CareEvent WHERE treeId = :tree AND kind = 'WATERING' AND amount IS NOT NULL AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) ORDER BY timestamp DESC LIMIT 1")
+    suspend fun latestWaterAmount(tree: String): Double?
 
     @Query("SELECT timestamp FROM CareEvent WHERE treeId = :tree AND kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) ORDER BY timestamp DESC LIMIT 1")
     suspend fun latestWatering(tree: String): Long?
@@ -226,6 +324,120 @@ interface InventoryDao {
 
     @Query("UPDATE Tree SET maintenance = :date WHERE id = :tree")
     suspend fun rescheduleMaintenance(tree: String, date: String)
+
+    @Query("SELECT * FROM PlantingArea WHERE id = :id")
+    suspend fun area(id: String): PlantingArea?
+
+    @Query("SELECT * FROM CareEvent WHERE id = :id")
+    suspend fun event(id: String): CareEvent?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM CareEvent WHERE corrects = :id)")
+    suspend fun isSuperseded(id: String): Boolean
+
+    @Query("SELECT * FROM Photo WHERE id = :id")
+    suspend fun photo(id: String): Photo?
+
+    @Query("SELECT * FROM AudioNote WHERE id = :id")
+    suspend fun audio(id: String): AudioNote?
+
+    @Query("""
+        WITH RECURSIVE mediaEvents(id) AS (
+            SELECT eventId FROM Photo WHERE :media IN (1, 3) AND eventId IS NOT NULL
+            UNION
+            SELECT eventId FROM AudioNote WHERE :media IN (2, 3)
+            UNION
+            SELECT e.id FROM CareEvent e JOIN mediaEvents m ON e.corrects = m.id
+        )
+        SELECT e.* FROM CareEvent e WHERE e.id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)
+        AND (:tree IS NULL OR e.treeId = :tree)
+        AND (:area IS NULL OR e.areaId = :area OR e.treeId IN (SELECT id FROM Tree WHERE areaId = :area))
+        AND (:project IS NULL OR e.projectId = :project OR e.treeId IN (SELECT id FROM Tree WHERE projectId = :project)
+             OR e.areaId IN (SELECT id FROM PlantingArea WHERE projectId = :project))
+        AND (:kind IS NULL OR e.kind = :kind)
+        AND (:from IS NULL OR e.timestamp >= :from) AND (:until IS NULL OR e.timestamp < :until)
+        AND (e.notes LIKE :query ESCAPE '\' OR e.title LIKE :query ESCAPE '\')
+        AND (:media = 0 OR EXISTS(SELECT 1 FROM mediaEvents m WHERE m.id = e.id))
+        ORDER BY e.timestamp DESC, e.id LIMIT 50 OFFSET :offset
+    """)
+    suspend fun journalEvents(tree: String?, area: String?, project: String?, kind: EventKind?, from: Long?,
+        until: Long?, query: String, media: Int, offset: Int): List<CareEvent>
+
+    @Query("""
+        SELECT strftime('%Y-%m-%d', e.timestamp / 1000.0, 'unixepoch', 'localtime') AS day,
+        e.kind AS kind, COUNT(*) AS count FROM CareEvent e
+        WHERE e.timestamp >= :from AND e.timestamp < :until
+        AND e.id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)
+        AND (:tree IS NULL OR e.treeId = :tree)
+        AND (:area IS NULL OR e.areaId = :area OR e.treeId IN (SELECT id FROM Tree WHERE areaId = :area))
+        AND (:project IS NULL OR e.projectId = :project OR e.treeId IN (SELECT id FROM Tree WHERE projectId = :project)
+             OR e.areaId IN (SELECT id FROM PlantingArea WHERE projectId = :project))
+        AND (:kind IS NULL OR e.kind = :kind)
+        GROUP BY day, e.kind ORDER BY day
+    """)
+    suspend fun journalDays(from: Long, until: Long, tree: String?, area: String?, project: String?,
+        kind: EventKind?): List<JournalDay>
+
+    @Query("""
+        SELECT date AS day, COUNT(*) AS count FROM ActivityPlan WHERE done = 0 AND date >= :from AND date < :until
+        AND (:tree IS NULL OR treeId = :tree)
+        AND (:area IS NULL OR treeId IN (SELECT id FROM Tree WHERE areaId = :area))
+        AND (:project IS NULL OR treeId IN (SELECT id FROM Tree WHERE projectId = :project))
+        AND (:kind IS NULL OR kind = :kind) GROUP BY date
+        UNION ALL
+        SELECT nextWater AS day, COUNT(*) AS count FROM Tree WHERE archived = 0 AND nextWater >= :from AND nextWater < :until
+        AND (waterSuspendedUntil IS NULL OR nextWater >= waterSuspendedUntil)
+        AND (:tree IS NULL OR id = :tree) AND (:area IS NULL OR areaId = :area)
+        AND (:project IS NULL OR projectId = :project) AND (:kind IS NULL OR :kind = 'WATERING') GROUP BY nextWater
+        UNION ALL
+        SELECT nextWater AS day, COUNT(*) AS count FROM TreeGroup WHERE archived = 0 AND nextWater >= :from AND nextWater < :until
+        AND (waterSuspendedUntil IS NULL OR nextWater >= waterSuspendedUntil)
+        AND :tree IS NULL AND :area IS NULL AND :project IS NULL AND (:kind IS NULL OR :kind = 'WATERING') GROUP BY nextWater
+        UNION ALL
+        SELECT maintenance AS day, COUNT(*) AS count FROM Tree WHERE archived = 0 AND maintenance >= :from AND maintenance < :until
+        AND (:tree IS NULL OR id = :tree) AND (:area IS NULL OR areaId = :area)
+        AND (:project IS NULL OR projectId = :project) AND (:kind IS NULL OR :kind = 'INSPECTION') GROUP BY maintenance
+    """)
+    suspend fun scheduleDays(from: String, until: String, tree: String?, area: String?, project: String?,
+        kind: EventKind?): List<ScheduleDay>
+
+    @Query("SELECT * FROM CareEvent WHERE corrects = :id OR id = :id ORDER BY timestamp DESC, id")
+    suspend fun correctionNeighbors(id: String): List<CareEvent>
+
+    @Query("SELECT * FROM Photo WHERE eventId IN (:events) ORDER BY timestamp DESC")
+    suspend fun photosForEvents(events: List<String>): List<Photo>
+
+    @Query("SELECT * FROM AudioNote WHERE eventId IN (:events) ORDER BY timestamp DESC")
+    suspend fun audioForEvents(events: List<String>): List<AudioNote>
+
+    @Query("SELECT * FROM PlantingArea WHERE id IN (:ids)")
+    suspend fun areasByIds(ids: List<String>): List<PlantingArea>
+
+    @Query("SELECT * FROM Project WHERE id IN (:ids)")
+    suspend fun projectsByIds(ids: List<String>): List<Project>
+
+    @Query("""
+        SELECT * FROM ActivityPlan WHERE done = 0
+        AND (:from IS NULL OR date >= :from) AND (:until IS NULL OR date < :until)
+        AND (:tree IS NULL OR treeId = :tree)
+        AND (:area IS NULL OR treeId IN (SELECT id FROM Tree WHERE areaId = :area))
+        AND (:project IS NULL OR treeId IN (SELECT id FROM Tree WHERE projectId = :project))
+        AND (:kind IS NULL OR kind = :kind) ORDER BY date, id LIMIT 100 OFFSET :offset
+    """)
+    suspend fun plannedRange(from: String?, until: String?, tree: String?, area: String?, project: String?,
+        kind: EventKind?, offset: Int): List<ActivityPlan>
+
+    @Query("""
+        SELECT * FROM Tree WHERE archived = 0 AND
+        ((nextWater IS NOT NULL AND (:from IS NULL OR nextWater >= :from) AND (:until IS NULL OR nextWater < :until)
+          AND (waterSuspendedUntil IS NULL OR nextWater >= waterSuspendedUntil) AND (:kind IS NULL OR :kind = 'WATERING'))
+         OR (maintenance IS NOT NULL AND (:from IS NULL OR maintenance >= :from) AND (:until IS NULL OR maintenance < :until)
+          AND (:kind IS NULL OR :kind = 'INSPECTION')))
+        AND (:tree IS NULL OR id = :tree) AND (:area IS NULL OR areaId = :area)
+        AND (:project IS NULL OR projectId = :project)
+        ORDER BY COALESCE(nextWater, maintenance), id LIMIT 100 OFFSET :offset
+    """)
+    suspend fun scheduledRange(from: String?, until: String?, tree: String?, area: String?, project: String?,
+        kind: EventKind?, offset: Int): List<Tree>
 
     @Query("SELECT * FROM CareEvent ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
     suspend fun generalEvents(offset: Int): List<CareEvent>
@@ -294,7 +506,7 @@ interface InventoryDao {
     @Query("SELECT * FROM Tree WHERE archived = 0 AND nextWater IS NOT NULL AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) AND date(nextWater, '-' || reminderAdvance || ' days') <= :date AND (waterTime IS NULL OR waterTime <= :time) LIMIT 1")
     suspend fun wateringReminder(date: String, time: String): Tree?
 
-    @Query("SELECT SUBSTR(date, 1, 7) AS label, COUNT(*) AS count FROM Tree WHERE archived = 0 GROUP BY SUBSTR(date, 1, 7) ORDER BY label DESC LIMIT 36")
+    @Query("SELECT SUBSTR(date, 1, 7) AS label, COUNT(*) AS count FROM Tree WHERE archived = 0 AND recordType = 'PLANTED' GROUP BY SUBSTR(date, 1, 7) ORDER BY label DESC LIMIT 36")
     suspend fun plantingMonths(): List<GroupCount>
 
     @Query("SELECT kind AS label, COUNT(*) AS count FROM CareEvent WHERE id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) GROUP BY kind")
@@ -438,6 +650,12 @@ interface InventoryDao {
     @Upsert suspend fun save(species: Species)
     @Upsert suspend fun save(plan: ActivityPlan)
     @Upsert suspend fun save(station: PhotoStation)
+    @Upsert suspend fun save(group: TreeGroup)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeGroups(items: List<TreeGroup>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun addGroupMembers(items: List<TreeGroupMember>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeGroupMembers(items: List<TreeGroupMember>)
+    @Query("DELETE FROM TreeGroupMember WHERE groupId = :group AND treeId = :tree")
+    suspend fun removeGroupMember(group: String, tree: String)
     @Insert suspend fun add(event: CareEvent)
     @Insert suspend fun addEvents(items: List<CareEvent>)
     @Insert suspend fun add(photo: Photo)
@@ -462,7 +680,7 @@ interface InventoryDao {
 @Database(
     entities = [Tree::class, Project::class, PlantingArea::class, PlantingBatch::class, Species::class,
         CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class,
-        PhotoStation::class, StationPhoto::class], version = 3
+        PhotoStation::class, StationPhoto::class, TreeGroup::class, TreeGroupMember::class], version = 4
 )
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun inventory(): InventoryDao
@@ -472,7 +690,7 @@ abstract class InventoryDatabase : RoomDatabase() {
 
         fun get(context: Context): InventoryDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, InventoryDatabase::class.java, "inventory.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
         }
     }
 }

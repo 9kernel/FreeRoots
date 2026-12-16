@@ -47,6 +47,9 @@ def folder(tag):
 
 def main():
     base = read(RES / "values/strings.xml") | read(RES / "values/plurals.xml")
+    fallback = {("string", key) for key in (ROOT / "translations/fallback-keys.txt").read_text().split()}
+    if fallback - base.keys():
+        errors.append(f"Unknown fallback resources: {sorted(fallback - base.keys())}")
     tags = (ROOT / "translations/locales.txt").read_text().split()
     available = {entry.text for entry in ET.parse(RES / "values/languages.xml").getroot()[0]}
     report = ["# Translation coverage", "", "Identical values include product names, symbols and shared terms.",
@@ -56,8 +59,9 @@ def main():
         file = RES / folder(tag) / "strings.xml"
         catalog = (read(file) | read(file.with_name("plurals.xml"))) if file.exists() else {}
         found = base.keys() & catalog.keys()
-        if tag in available and found != base.keys():
-            errors.append(f"{tag}: missing {sorted(base.keys() - found)}")
+        missing = base.keys() - found - fallback
+        if tag in available and missing:
+            errors.append(f"{tag}: missing {sorted(missing)}")
         if found and tag not in available:
             errors.append(f"{tag}: resources are absent from the picker")
         for key in found:
