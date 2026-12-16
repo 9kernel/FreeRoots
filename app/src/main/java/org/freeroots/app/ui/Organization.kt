@@ -20,15 +20,14 @@ internal fun MainActivity.dashboard() {
     paragraph(getString(R.string.dashboard_subtitle))
     load {
         val totals = dao.totals(today())
+        val overview = dao.careOverview(today())
         val metrics = LinearLayout(this@dashboard).apply {
             orientation = LinearLayout.HORIZONTAL
             setBackgroundColor(getColor(R.color.panel))
             setPadding(dp(10), dp(12), dp(10), dp(12))
         }
         content.addView(metrics, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(12) })
-        val survival = survivalRate(totals.alive, totals.dead)?.let {
-            NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(it)
-        } ?: getString(R.string.none)
+        val survival = survivalLabel(overview.plantedAlive, overview.plantedDead)
         listOf(R.string.total to count(totals.total), R.string.alive to count(totals.alive), R.string.survival to survival)
             .forEach { (label, value) ->
                 val cell = stack()
@@ -37,7 +36,11 @@ internal fun MainActivity.dashboard() {
                 paragraph(getString(label), cell, 14f)
             }
         button(R.string.add_tree, primary = true) { treeEditor(returnTo = { dashboard() }) }
-        rowValue(R.string.water_due, count(totals.waterDue))
+        button(R.string.quick_note) { eventEditor { dashboard() } }
+        rowValue(R.string.planted_tree, count(overview.planted))
+        rowValue(R.string.observed_tree, count(overview.observed))
+        rowValue(R.string.today, count(overview.waterToday))
+        rowValue(R.string.late, count(overview.waterLate))
         rowValue(R.string.maintenance_due, count(totals.maintenanceDue))
         button(R.string.routes) { routeScreen() }
         button(R.string.nearby) { nearbyScreen() }
@@ -48,9 +51,14 @@ internal fun MainActivity.dashboard() {
         if (plans.isEmpty()) paragraph(getString(R.string.empty_items))
         for (plan in plans) button(getString(R.string.tree_summary, dates(plan.date), plan.title.ifBlank { getString(plan.kind.label) })) { agendaScreen() }
         subheading(R.string.recent)
-        val trees = dao.search("%", false, null, null, null, false, 4, 0)
-        if (trees.isEmpty()) paragraph(getString(R.string.empty_trees))
-        trees.forEach { tree -> treeRow(tree) { treeDetails(tree.id) { dashboard() } } }
+        val events = dao.journalEvents(null, null, null, null, null, null, "%", 0, 0).take(4)
+        if (events.isEmpty()) paragraph(getString(R.string.empty_items))
+        events.forEach { event ->
+            button(getString(R.string.tree_summary, getString(event.kind.label), datetime(event.timestamp))) { openTab(R.string.journal) }
+        }
+        plantingSessions().resume()?.let { session ->
+            button(R.string.resume_planting) { plantingSessionScreen(session) { dashboard() } }
+        }
         val projects = dao.projects().take(4)
         subheading(R.string.active_projects)
         if (projects.isEmpty()) paragraph(getString(R.string.empty_items))
@@ -60,6 +68,10 @@ internal fun MainActivity.dashboard() {
 
 private fun MainActivity.rowValue(label: Int, value: String) = paragraph(getString(R.string.stat_line, getString(label), value))
 
+private fun MainActivity.survivalLabel(alive: Int, dead: Int): String =
+    survivalRate(alive, dead)?.let { NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(it) }
+        ?: getString(R.string.none)
+
 internal fun MainActivity.statistics() {
     page(R.string.stats) { dashboard() }
     button(R.string.export_report) { reportScreen(ReportSelection(ReportKind.STATISTICS)) { statistics() } }
@@ -67,15 +79,21 @@ internal fun MainActivity.statistics() {
     load {
         val totals = dao.totals(today())
         val water = dao.waterTotals()
+        val overview = dao.careOverview(today())
         rowValue(R.string.care_duration, count(dao.careMinutes()))
         listOf(R.string.total to totals.total, R.string.alive to totals.alive, R.string.dead to totals.dead,
             R.string.removed to totals.removed, R.string.missing to totals.missing, R.string.unknown to totals.unknown,
-            R.string.different_species to totals.species, R.string.watering_count to water.count,
-            R.string.total_water to water.litres).forEach { (label, value) -> rowValue(label, count(value)) }
+            R.string.different_species to totals.species, R.string.watering_count to water.count)
+            .forEach { (label, value) -> rowValue(label, count(value)) }
+        val volume = units().volume
+        rowValue(R.string.total_water, if (water.known == 0) getString(R.string.none)
+            else getString(R.string.stat_line, count(volume.measure.fromBase(water.litres)), getString(volume.label)))
         val batches = dao.batchTotals()
         rowValue(R.string.stats_batch_count, count(batches.seedlings))
         if (batches.estimatedGroups > 0) rowValue(R.string.stats_estimated, count(batches.estimate))
-        rowValue(R.string.survival, survivalRate(totals.alive, totals.dead)?.let {
+        rowValue(R.string.planted_tree, count(overview.planted))
+        rowValue(R.string.observed_tree, count(overview.observed))
+        rowValue(R.string.survival, survivalRate(overview.plantedAlive, overview.plantedDead)?.let {
             NumberFormat.getPercentInstance(resources.configuration.locales[0]).format(it)
         } ?: getString(R.string.none))
         subheading(R.string.stats_planting_month)
@@ -99,7 +117,6 @@ internal fun MainActivity.statistics() {
 }
 
 internal fun MainActivity.agendaScreen(index: Int = 0) {
-    currentTab = R.string.agenda
     page(R.string.agenda)
     button(R.string.agenda_add, primary = true) { activityEditor(null) { agendaScreen(index) } }
     val labels = listOf(R.string.today, R.string.upcoming, R.string.week, R.string.month, R.string.late, R.string.completed)
@@ -165,7 +182,7 @@ internal fun MainActivity.agendaScreen(index: Int = 0) {
     append()
 }
 
-private fun MainActivity.activityEditor(existing: ActivityPlan?, after: () -> Unit) {
+internal fun MainActivity.activityEditor(existing: ActivityPlan?, contextTree: Tree? = null, selectedDate: LocalDate? = null, after: () -> Unit) {
     act {
         val trees = dao.search("%", false, null, null, null, true, 250, 0).toMutableList()
         existing?.treeId?.let { id ->
@@ -173,9 +190,9 @@ private fun MainActivity.activityEditor(existing: ActivityPlan?, after: () -> Un
         }
         val form = stack()
         val tree = choices(R.string.trees, listOf(getString(R.string.none)) + trees.map(Tree::name),
-            trees.indexOfFirst { it.id == existing?.treeId } + 1, form)
+            trees.indexOfFirst { it.id == (existing?.treeId ?: contextTree?.id) } + 1, form)
         val type = choices(R.string.event_type, EventKind.entries.map { getString(it.label) }, existing?.kind?.ordinal ?: 0, form)
-        val date = input(R.string.schedule_date, existing?.date ?: today(), form)
+        val date = dateField(R.string.schedule_date, existing?.date ?: selectedDate?.toString() ?: today(), form)
         val title = input(R.string.activity_title, existing?.title, form)
         val repeat = input(R.string.repeat_days, existing?.repeatDays, form, DECIMAL)
         paragraph(getString(R.string.repeat_help), form)
@@ -191,7 +208,8 @@ private fun MainActivity.activityEditor(existing: ActivityPlan?, after: () -> Un
             val candidate = ActivityPlan(id = id, treeId = trees.getOrNull(tree.selectedItemPosition - 1)?.id,
                 kind = kind, date = LocalDate.parse(date.value()).toString(), notes = notes.value(),
                 title = title.value(), repeatDays = days, seriesId = series)
-            act { dao.save(candidate); after() }
+            dao.save(candidate)
+            after()
             true
         }
     }
@@ -215,12 +233,13 @@ private fun MainActivity.projectEditor(project: Project?, after: (Project) -> Un
     formDialog(if (project == null) R.string.create_project else R.string.edit, form) {
         require(name.value().isNotBlank())
         val record = Project(project?.id ?: newId(), name.value(), notes.value(), LocalDate.parse(date.value()).toString())
-        act { dao.save(record); after(record) }
+        dao.save(record)
+        after(record)
         true
     }
 }
 
-private fun MainActivity.projectDetails(project: Project) {
+internal fun MainActivity.projectDetails(project: Project) {
     page(R.string.project) { projectsScreen() }
     heading(project.name, size = 25f)
     paragraph(dates(project.start))
@@ -279,13 +298,14 @@ private fun MainActivity.areaEditor(area: PlantingArea?, selected: Project?, aft
             val record = PlantingArea(id = area?.id ?: newId(), name = name.value(),
                 projectId = projects.getOrNull(project.selectedItemPosition - 1)?.id,
                 parentId = possible.getOrNull(parent.selectedItemPosition - 1)?.id, geometry = geometry.value(), notes = notes.value())
-            act { dao.save(record); after(record) }
+            dao.save(record)
+            after(record)
             true
         }
     }
 }
 
-private fun MainActivity.areaDetails(area: PlantingArea, back: () -> Unit) {
+internal fun MainActivity.areaDetails(area: PlantingArea, back: () -> Unit) {
     page(R.string.area, back)
     heading(area.name, size = 25f)
     if (area.notes.isNotBlank()) paragraph(area.notes)
@@ -326,7 +346,8 @@ private fun MainActivity.batchEditor(area: PlantingArea, after: () -> Unit) {
         require(count in 1..Int.MAX_VALUE && (estimate == null || estimate in 0..count))
         val batch = PlantingBatch(areaId = area.id, count = count.toInt(), species = species.value(),
             date = LocalDate.parse(date.value()).toString(), survivors = estimate?.toInt())
-        act { dao.save(batch); after() }
+        dao.save(batch)
+        after()
         true
     }
 }
@@ -372,14 +393,12 @@ internal fun MainActivity.speciesScreen() {
         formDialog(R.string.species_lookup, form, R.string.search_action) {
             val query = name.value()
             require(query.length in 2..120)
-            act {
-                require(settings.data.first()[networkDisabledPref] != true)
-                val results = org.freeroots.app.field.GbifCatalog.suggest(query)
-                if (results.isEmpty()) message(R.string.no_results)
-                else com.google.android.material.dialog.MaterialAlertDialogBuilder(this@speciesScreen).setTitle(R.string.species_source)
-                    .setItems(results.map(Species::scientific).toTypedArray()) { _, index -> speciesEditor(results[index]) }
-                    .setNegativeButton(R.string.cancel, null).show()
-            }
+            require(settings.data.first()[networkDisabledPref] != true)
+            val results = org.freeroots.app.field.GbifCatalog.suggest(query)
+            if (results.isEmpty()) message(R.string.no_results)
+            else com.google.android.material.dialog.MaterialAlertDialogBuilder(this@speciesScreen).setTitle(R.string.species_source)
+                .setItems(results.map(Species::scientific).toTypedArray()) { _, index -> speciesEditor(results[index]) }
+                .setNegativeButton(R.string.cancel, null).show()
             true
         }
     }
@@ -418,7 +437,8 @@ private fun MainActivity.speciesEditor(existing: Species?) {
         require(scientific.value().isNotBlank())
         val item = Species(existing?.id ?: newId(), scientific.value(), common.value(), family.value(),
             genus.value(), origin.value(), synonyms.value(), existing?.source)
-        act { dao.save(item); speciesScreen() }
+        dao.save(item)
+        speciesScreen()
         true
     }
 }

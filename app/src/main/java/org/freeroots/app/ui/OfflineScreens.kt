@@ -25,10 +25,8 @@ internal fun MainActivity.offlineScreen(visible: TileRegion? = null) {
             val name = input(R.string.region_name, parent = form)
             formDialog(R.string.import_map, form) {
                 require(name.value().isNotBlank())
-                act {
-                    library.import(name.value(), uri)
-                    offlineScreen(visible)
-                }
+                library.import(name.value(), uri)
+                offlineScreen(visible)
                 true
             }
         }
@@ -68,13 +66,11 @@ private fun MainActivity.downloadRegion(area: TileRegion, replace: OfflineRegion
         require(name.value().isNotBlank() && estimate() in 1..OfflineRegions.MAX_TILES)
         val region = chosen()
         val title = name.value()
-        act {
-            val prefs = settings.data.first()
-            if (prefs[networkDisabledPref] == true) settingsScreen()
-            else if (prefs[onlinePref] == true) beginDownload(title, region, replace)
-            else confirm(R.string.maps_consent, R.string.online_map) {
-                act { settings.edit { it[onlinePref] = true }; beginDownload(title, region, replace) }
-            }
+        val prefs = settings.data.first()
+        if (prefs[networkDisabledPref] == true) settingsScreen()
+        else if (prefs[onlinePref] == true) beginDownload(title, region, replace)
+        else confirm(R.string.maps_consent, R.string.online_map) {
+            act { settings.edit { it[onlinePref] = true }; beginDownload(title, region, replace) }
         }
         true
     }

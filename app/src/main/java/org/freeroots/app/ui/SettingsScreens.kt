@@ -100,16 +100,14 @@ internal fun MainActivity.exportScreen(ids: Set<String>? = null, returnTo: () ->
 
 internal fun MainActivity.settingsScreen() {
     page(R.string.settings) { dashboard() }
-    button(R.string.language) {
-        val tags = resources.getStringArray(R.array.supported_languages)
-        val choices = listOf(getString(R.string.system_default)) + tags.map {
-            val locale = Locale.forLanguageTag(it)
-            locale.getDisplayName(locale).replaceFirstChar { character -> character.titlecase(locale) }
-        }
-        MaterialAlertDialogBuilder(this).setTitle(R.string.language).setItems(choices.toTypedArray()) { _, index ->
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tags.getOrNull(index - 1).orEmpty()))
-        }.show()
-    }
+    button(R.string.language) { languagePicker { tag ->
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag.orEmpty()))
+    } }
+    button(R.string.microphone_behavior) { microphoneSettings() }
+    paragraph(getString(R.string.speech_unavailable))
+    button(R.string.speech_language) { languagePicker { tag ->
+        getSharedPreferences("display", MODE_PRIVATE_VALUE).edit().putString("speech_language", tag).apply()
+    } }
     button(R.string.theme) {
         val themes = listOf(R.string.system_default, R.string.theme_light, R.string.theme_dark).map(::getString)
         MaterialAlertDialogBuilder(this).setTitle(R.string.theme).setItems(themes.toTypedArray()) { _, index ->
@@ -119,6 +117,8 @@ internal fun MainActivity.settingsScreen() {
         }.show()
     }
     val prefs = getSharedPreferences("display", MODE_PRIVATE_VALUE)
+    button(R.string.quick_water_values) { quickWaterSettings() }
+    button(R.string.reminder_preferences) { reminderSettings() }
     button(R.string.units) {
         val labels = listOf(R.string.metric, R.string.us_units, R.string.imperial).map(::getString)
         MaterialAlertDialogBuilder(this).setTitle(R.string.units).setSingleChoiceItems(labels.toTypedArray(), units().ordinal) { dialog, index ->
@@ -161,6 +161,45 @@ internal fun MainActivity.settingsScreen() {
     }
 }
 
+internal fun MainActivity.quickWaterAmounts(): List<Double> =
+    getSharedPreferences("display", MODE_PRIVATE_VALUE).getString("quick_water_litres", null)
+        ?.split(',')?.mapNotNull(String::toDoubleOrNull)?.filter { it.isFinite() && it > 0 }?.take(4)
+        ?.takeIf { it.isNotEmpty() } ?: listOf(1.0, 2.0, 5.0, 10.0)
+
+private fun MainActivity.quickWaterSettings() {
+    val unit = units().volume
+    val form = stack()
+    val values = quickWaterAmounts()
+    val fields = (0 until 4).map { index ->
+        input(R.string.amount, unit.display(values.getOrNull(index)), form, DECIMAL, labelUnit(R.string.water_label, unit))
+    }
+    formDialog(R.string.quick_water_values, form) {
+        val litres = fields.mapNotNull { unit.read(it.decimal()) }
+        require(litres.isNotEmpty() && litres.all { it.isFinite() && it > 0 } && litres.distinct().size == litres.size)
+        getSharedPreferences("display", MODE_PRIVATE_VALUE).edit().putString("quick_water_litres", litres.joinToString(",")).apply()
+        true
+    }
+}
+
+private fun MainActivity.reminderSettings() {
+    val prefs = getSharedPreferences("display", MODE_PRIVATE_VALUE)
+    val form = stack()
+    val types = listOf(R.string.reminder_water, R.string.reminder_maintenance, R.string.reminder_plans, R.string.reminder_photos)
+        .zip(listOf("reminder_water", "reminder_maintenance", "reminder_plans", "reminder_photos"))
+        .map { (label, key) -> key to check(label, prefs.getBoolean(key, true), form) }
+    val time = TimeField(this, R.string.reminder_time, prefs.getString("reminder_time", null)
+        ?.let(java.time.LocalTime::parse) ?: java.time.LocalTime.of(8, 0), form, false)
+    val silence = dateField(R.string.reminder_silence, prefs.getString("reminder_silence", null), form, true)
+    formDialog(R.string.reminder_preferences, form) {
+        prefs.edit().apply {
+            types.forEach { (key, box) -> putBoolean(key, box.isChecked) }
+            putString("reminder_time", time.value().toString())
+            putString("reminder_silence", silence.value().ifBlank { null })
+        }.apply()
+        true
+    }
+}
+
 internal fun MainActivity.helpScreen() {
     page(R.string.help) { dashboard() }
     button(R.string.getting_started) { gettingStarted { helpScreen() } }
@@ -181,4 +220,39 @@ internal fun MainActivity.gettingStarted(returnTo: () -> Unit = { dashboard() })
     paragraph(getString(R.string.restore_explain))
     button(R.string.backup) { backupScreen() }
     button(R.string.home) { dashboard() }
+}
+
+
+internal fun MainActivity.languagePicker(selected: (String?) -> Unit) {
+    val tags = resources.getStringArray(R.array.supported_languages)
+    val labels = tags.map { tag ->
+        val locale = Locale.forLanguageTag(tag)
+        locale.getDisplayName(locale).replaceFirstChar { it.titlecase(locale) }
+    }
+    val form = stack()
+    val query = input(R.string.language_search, parent = form)
+    val list = stack()
+    form.addView(list)
+    val scroll = android.widget.ScrollView(this).apply { addView(form) }
+    val dialog = MaterialAlertDialogBuilder(this).setTitle(R.string.language).setView(scroll)
+        .setNegativeButton(R.string.cancel, null).create()
+    fun render() {
+        list.removeAllViews()
+        val filter = query.value()
+        if (getString(R.string.system_default).contains(filter, ignoreCase = true)) {
+            button(R.string.system_default, list) { dialog.dismiss(); selected(null) }
+        }
+        tags.forEachIndexed { index, tag ->
+            if (labels[index].contains(filter, ignoreCase = true) || tag.contains(filter, ignoreCase = true)) {
+                button(labels[index], list) { dialog.dismiss(); selected(tag) }
+            }
+        }
+    }
+    query.addTextChangedListener(object : android.text.TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = render()
+        override fun afterTextChanged(s: android.text.Editable?) = Unit
+    })
+    render()
+    dialog.show()
 }

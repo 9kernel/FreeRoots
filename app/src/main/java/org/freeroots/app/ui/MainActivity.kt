@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.first
 import org.freeroots.app.R
 import org.freeroots.app.data.*
 import org.freeroots.app.databinding.ActivityMainBinding
+import org.freeroots.app.storage.JournalDrafts
 import org.freeroots.app.storage.PhotoFiles
 import org.freeroots.app.storage.PortableData
 import org.freeroots.core.Point
@@ -49,12 +50,36 @@ class MainActivity : AppCompatActivity() {
     internal val dao get() = model.dao
     internal val photoFiles by lazy { PhotoFiles(this, model.database) }
     internal val portable by lazy { PortableData(this, model.database) }
+    internal val drafts by lazy { JournalDrafts(applicationContext, model.database) }
+    internal var activeDraftId: String? = null
+    internal var pendingDraftId: String? = null
+    internal var draftCameraPath: String? = null
+    internal var draftRefresh: (() -> Unit)? = null
+    internal val draftImages = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        val id = pendingDraftId
+        pendingDraftId = null
+        if (id != null && uris.isNotEmpty()) receiveDraftPhotos(id, uris)
+    }
+    internal val draftCamera = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+        val id = pendingDraftId
+        val path = draftCameraPath
+        pendingDraftId = null
+        draftCameraPath = null
+        if (path != null) {
+            val file = java.io.File(path)
+            if (saved && id != null) receiveDraftPhotos(id, listOf(Uri.fromFile(file))) { file.delete() }
+            else file.delete()
+        }
+    }
     internal lateinit var binding: ActivityMainBinding
     internal val content get() = binding.content
-    private var currentJob: Job? = null
+    private val pageJobs = mutableSetOf<Job>()
     private var pageGeneration = 0
     private var backAction: (() -> Unit)? = null
     internal var currentTab = R.string.home
+    internal var quickScope = JournalScope()
+    private var rootGeneration = -1
+    private val tabScroll = mutableMapOf<Int, Int>()
     private var positionCallback: ((Location) -> Unit)? = null
     internal var documentCallback: ((Uri) -> Unit)? = null
     internal var photosCallback: ((List<Uri>) -> Unit)? = null
@@ -115,7 +140,7 @@ class MainActivity : AppCompatActivity() {
             view.updatePadding(safe.left, safe.top, safe.right, maxOf(safe.bottom, ime.bottom))
             insets
         }
-        binding.menu.setOnClickListener { showMenu() }
+        binding.quickAction.setOnClickListener { quickActions(quickScope) }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val previous = backAction
@@ -124,27 +149,25 @@ class MainActivity : AppCompatActivity() {
                 else finish()
             }
         })
-        val tab = savedInstanceState?.getInt("tab") ?: if (intent.getBooleanExtra("agenda", false)) R.string.agenda else R.string.home
-        val photoStations = intent.getBooleanExtra("photo_stations", false)
-        if (photoStations) photoStationsScreen() else openTab(tab)
-        val onboarding = getSharedPreferences("onboarding", MODE_PRIVATE)
-        if (savedInstanceState == null && !photoStations && tab == R.string.home) {
-            if (!onboarding.getBoolean("seen", false)) {
-                val initialPage = pageGeneration
-                lifecycleScope.launch {
-                    val empty = dao.inventorySize().first() == 0
-                    if (!empty) onboarding.edit().putBoolean("seen", true).apply()
-                    else if (pageGeneration == initialPage) {
-                        onboarding.edit().putBoolean("seen", true).apply()
-                        gettingStarted()
-                    }
-                }
-            }
+        savedInstanceState?.getBundle("tabScroll")?.let { positions ->
+            for (key in positions.keySet()) key.toIntOrNull()?.let { tabScroll[it] = positions.getInt(key) }
         }
+        val tab = savedInstanceState?.getInt("tab") ?: if (intent.getBooleanExtra("agenda", false)) R.string.journal else R.string.home
+        val photoStations = intent.getBooleanExtra("photo_stations", false)
+        pendingDraftId = savedInstanceState?.getString("pendingDraft")
+        draftCameraPath = savedInstanceState?.getString("draftCamera")
+        if (photoStations) photoStationsScreen() else openTab(tab)
+        savedInstanceState?.getString("activeDraft")?.let { resumeJournalDraft(it) { openTab(R.string.journal) } }
+
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt("tab", currentTab)
+        outState.putString("activeDraft", activeDraftId)
+        outState.putString("pendingDraft", pendingDraftId)
+        outState.putString("draftCamera", draftCameraPath)
+        if (pageGeneration == rootGeneration) tabScroll[currentTab] = binding.scroll.scrollY
+        outState.putBundle("tabScroll", Bundle().apply { tabScroll.forEach { (tab, y) -> putInt(tab.toString(), y) } })
         super.onSaveInstanceState(outState)
     }
 
@@ -161,19 +184,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     internal fun openTab(@StringRes tab: Int) {
+        if (pageGeneration == rootGeneration) tabScroll[currentTab] = binding.scroll.scrollY
         currentTab = tab
         when (tab) {
             R.string.trees -> treeList()
             R.string.map -> mapScreen()
-            R.string.routes -> routeScreen()
-            R.string.agenda -> agendaScreen()
-            else -> dashboard()
+            R.string.journal -> journalScreen()
+            R.string.more -> moreScreen()
+            R.string.agenda -> { currentTab = R.string.journal; journalScreen() }
+            else -> { currentTab = R.string.home; dashboard() }
         }
+        rootGeneration = pageGeneration
+        val y = tabScroll[currentTab] ?: 0
+        binding.scroll.post { if (pageGeneration == rootGeneration) binding.scroll.scrollTo(0, y) }
     }
 
     internal fun page(@StringRes title: Int, previous: (() -> Unit)? = null) {
         pageGeneration++
-        currentJob?.cancel()
+        quickScope = JournalScope()
+        activeDraftId = null
+        draftRefresh = null
+        binding.quickAction.visibility = View.VISIBLE
+        pageJobs.toList().forEach(Job::cancel)
+        pageJobs.clear()
         screenCleanup?.invoke()
         screenCleanup = null
         activeMap?.apply { onPause(); onStop(); onDestroy() }
@@ -192,9 +225,9 @@ class MainActivity : AppCompatActivity() {
         val nav = binding.navigation
         nav.removeAllViews()
         listOf(
-            R.string.home to R.drawable.ic_home, R.string.trees to R.drawable.ic_tree,
-            R.string.map to R.drawable.ic_map, R.string.routes to R.drawable.ic_route,
-            R.string.agenda to R.drawable.ic_agenda
+            R.string.home to R.drawable.ic_home, R.string.map to R.drawable.ic_map,
+            R.string.trees to R.drawable.ic_tree, R.string.journal to R.drawable.ic_agenda,
+            R.string.more to R.drawable.ic_more
         ).forEach { (label, icon) ->
             val active = label == currentTab
             val ink = getColor(if (active) R.color.on_accent else R.color.ink)
@@ -233,22 +266,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun showMenu() {
-        val entries = listOf(
-            R.string.journal to { journalScreen() }, R.string.projects to { projectsScreen() },
-            R.string.areas to { areasScreen() }, R.string.species to { speciesScreen() },
-            R.string.stats to { statistics() }, R.string.gallery to { galleryScreen() },
-            R.string.photo_stations to { photoStationsScreen() },
-            R.string.backup to { backupScreen() }, R.string.interchange to { exportScreen() },
-            R.string.settings to { settingsScreen() }, R.string.help to { helpScreen() }
-        )
-        MaterialAlertDialogBuilder(this).setTitle(R.string.menu)
-            .setItems(entries.map { getString(it.first) }.toTypedArray()) { _, index -> entries[index].second() }.show()
-    }
 
-    internal fun load(operation: suspend () -> Unit) {
-        currentJob?.cancel()
-        currentJob = lifecycleScope.launch {
+    internal fun load(operation: suspend () -> Unit): Job {
+        val job = lifecycleScope.launch {
             try {
                 operation()
             } catch (error: CancellationException) {
@@ -258,6 +278,9 @@ class MainActivity : AppCompatActivity() {
                 message(R.string.operation_failed)
             }
         }
+        pageJobs.add(job)
+        job.invokeOnCompletion { pageJobs.remove(job) }
+        return job
     }
 
     internal fun act(@StringRes errorMessage: Int = R.string.operation_failed, operation: suspend () -> Unit) {
@@ -313,7 +336,7 @@ class MainActivity : AppCompatActivity() {
     internal fun stack(): LinearLayout = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
     internal fun formDialog(@StringRes title: Int, fields: LinearLayout, @StringRes action: Int = R.string.save,
-        submit: () -> Boolean) {
+        submit: suspend () -> Boolean) {
         val scroll = ScrollView(this).apply {
             addView(fields)
             setPadding(dp(20), dp(4), dp(20), dp(4))
@@ -321,13 +344,24 @@ class MainActivity : AppCompatActivity() {
         val dialog = MaterialAlertDialogBuilder(this).setTitle(title).setView(scroll).setNegativeButton(R.string.cancel, null)
             .setPositiveButton(action, null).create()
         dialog.show()
-        dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
-            try {
-                if (submit()) dialog.dismiss()
-            } catch (error: IllegalArgumentException) {
-                message(R.string.invalid_input)
-            } catch (error: java.time.DateTimeException) {
-                message(R.string.invalid_input)
+        val positive = dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE)
+        positive.setOnClickListener {
+            positive.isEnabled = false
+            lifecycleScope.launch {
+                try {
+                    if (submit()) dialog.dismiss()
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: IllegalArgumentException) {
+                    message(R.string.invalid_input)
+                } catch (error: java.time.DateTimeException) {
+                    message(R.string.invalid_input)
+                } catch (error: Exception) {
+                    android.util.Log.w("FreeRoots", "Form operation failed: ${error.javaClass.simpleName}")
+                    message(R.string.operation_failed)
+                } finally {
+                    positive.isEnabled = true
+                }
             }
         }
     }

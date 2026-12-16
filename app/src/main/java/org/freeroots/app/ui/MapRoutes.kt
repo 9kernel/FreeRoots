@@ -32,6 +32,7 @@ import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.expressions.Expression.*
 import org.maplibre.android.style.layers.CircleLayer
@@ -75,17 +76,23 @@ internal fun MainActivity.mapScreen(region: OfflineRegion? = null) {
         content.addView(filters)
         val due = check(R.string.route_due, parent = filters)
         val health = choices(R.string.health, listOf(getString(R.string.all)) + Health.entries.map { getString(it.label) }, parent = filters)
+        val query = input(R.string.search, parent = filters)
         val textBox = stack()
         content.addView(textBox)
         fun attach() {
             load {
-                val records = (if (due.isChecked) dao.dueOnMap(today(), MAP_LIMIT) else dao.mapped(MAP_LIMIT))
-                    .filter { health.selectedItemPosition == 0 || it.health.ordinal == health.selectedItemPosition - 1 }
+                val filter = MapTreeFilter(query.value(), Health.entries.getOrNull(health.selectedItemPosition - 1), due.isChecked)
+                val candidates = when {
+                    query.value().isNotBlank() -> dao.search(filter.pattern, false, filter.health, null, null, true, MAP_LIMIT, 0)
+                    due.isChecked -> dao.dueOnMap(today(), MAP_LIMIT)
+                    else -> dao.mapped(MAP_LIMIT)
+                }
+                val records = candidates.filter(filter::matches)
                 val areas = dao.areas()
                 val route = model.routeShape.ifEmpty { listOfNotNull(model.routeOrigin) + model.routeIds.mapNotNull { dao.tree(it)?.point() } }
                 mapBox.removeAllViews()
                 activeMap?.apply { onPause(); onStop(); onDestroy() }
-                renderMap(online, records, areas, route, mapBox, region)
+                renderMap(online, records, areas, route, mapBox, region, filter)
                 textBox.removeAllViews()
                 paragraph(getString(R.string.map_legend), textBox)
                 if (!model.routeOnRoads && route.size > 1) paragraph(getString(R.string.routing_estimated), textBox)
@@ -134,7 +141,7 @@ internal fun MainActivity.mapScreen(region: OfflineRegion? = null) {
 }
 
 private fun MainActivity.renderMap(online: Boolean, trees: List<Tree>, areas: List<PlantingArea>, route: List<Point>,
-    parent: LinearLayout, region: OfflineRegion?) {
+    parent: LinearLayout, region: OfflineRegion?, filter: MapTreeFilter) {
     MapLibre.getInstance(this)
     MapLibre.setConnected(online)
     val mapView = MapView(this)
@@ -150,49 +157,10 @@ private fun MainActivity.renderMap(online: Boolean, trees: List<Tree>, areas: Li
         val local = Style.Builder().fromJson(region?.let { OfflineRegions(this).style(it, dark()) } ?: LocalMap.localStyle(dark()))
         val builder = if (online) Style.Builder().fromUri(OpenFreeMap.style(dark())) else local
         val overlay = Style.OnStyleLoaded { style ->
-            val shapes = areas.mapNotNull { area ->
-                val boundary = runCatching { areaPoints(area.geometry) }.getOrNull().orEmpty().map { it.geo() }
-                when {
-                    boundary.size >= 3 -> Feature.fromGeometry(Polygon.fromLngLats(listOf(boundary + boundary.first())))
-                    boundary.size == 1 -> Feature.fromGeometry(boundary.first())
-                    else -> null
-                }
-            }
-            style.addSource(GeoJsonSource("areas", FeatureCollection.fromFeatures(shapes)))
-            style.addLayer(FillLayer("area_fill", "areas").withProperties(fillColor("#588D53"), fillOpacity(0.29f)))
-            style.addLayer(CircleLayer("area_points", "areas").withProperties(circleColor("#588D53"), circleRadius(7f)))
-            val features = trees.mapNotNull { tree ->
-                tree.point()?.let {
-                    Feature.fromGeometry(it.geo(), null, tree.id).apply {
-                        val color = when {
-                            tree.nextWater?.let { date -> date <= today() } == true || tree.maintenance?.let { date -> date <= today() } == true -> "#096C9A"
-                            tree.health in listOf(Health.DEAD, Health.REMOVED) -> "#A24732"
-                            tree.health == Health.ALIVE -> "#397347"
-                            else -> "#8C6931"
-                        }
-                        addStringProperty("color", color)
-                    }
-                }
-            }
-            style.addSource(GeoJsonSource("trees", FeatureCollection.fromFeatures(features),
-                GeoJsonOptions().withCluster(true).withClusterRadius(38).withClusterMaxZoom(16)))
-            style.addLayer(CircleLayer("clusters", "trees").withFilter(has("point_count"))
-                .withProperties(circleColor("#365E46"), circleRadius(14f), circleStrokeWidth(2f), circleStrokeColor("#FFFFFF")))
-            style.addLayer(CircleLayer("tree_points", "trees").withFilter(not(has("point_count")))
-                .withProperties(circleColor(toColor(get("color"))), circleRadius(8f), circleStrokeWidth(2f), circleStrokeColor("#FFFFFF")))
-            if (route.size > 1) {
-                style.addSource(GeoJsonSource("route", Feature.fromGeometry(LineString.fromLngLats(route.map { it.geo() }))))
-                style.addLayerBelow(LineLayer("route_line", "route").withProperties(lineColor("#096C9A"), lineWidth(3f),
-                    lineDasharray(if (model.routeOnRoads) arrayOf(1f, 0f) else arrayOf(1f, 2f))), "tree_points")
-            }
-            map.addOnMapClickListener { point ->
-                val pixel = map.projection.toScreenLocation(point)
-                val tree = map.queryRenderedFeatures(pixel, "tree_points").firstOrNull()?.id()
-                val cluster = map.queryRenderedFeatures(pixel, "clusters").isNotEmpty()
-                if (tree != null) treeDetails(tree) { mapScreen() }
-                else if (cluster) map.animateCamera(CameraUpdateFactory.newLatLngZoom(point, map.cameraPosition.zoom + 2))
-                tree != null || cluster
-            }
+            style.addInventoryLayers(trees, areas)
+            bindTreeViewport(mapView, map, style, filter)
+            style.addRouteLayer(route, model.routeOnRoads)
+            bindMapTreeClicks(map)
         }
         if (online) {
             var fallback = false
@@ -204,6 +172,47 @@ private fun MainActivity.renderMap(online: Boolean, trees: List<Tree>, areas: Li
             }
         }
         map.setStyle(builder, overlay)
+    }
+}
+
+private fun Style.addInventoryLayers(trees: List<Tree>, areas: List<PlantingArea>) {
+    val shapes = areas.mapNotNull { area ->
+        val boundary = runCatching { areaPoints(area.geometry) }.getOrNull().orEmpty().map { it.geo() }
+        when {
+            boundary.size >= 3 -> Feature.fromGeometry(Polygon.fromLngLats(listOf(boundary + boundary.first())))
+            boundary.size == 1 -> Feature.fromGeometry(boundary.first())
+            else -> null
+        }
+    }
+    addSource(GeoJsonSource("areas", FeatureCollection.fromFeatures(shapes)))
+    addLayer(FillLayer("area_fill", "areas").withProperties(fillColor("#588D53"), fillOpacity(0.29f)))
+    addLayer(CircleLayer("area_points", "areas").withProperties(circleColor("#588D53"), circleRadius(7f)))
+    addSource(GeoJsonSource("trees", treeFeatures(trees),
+        GeoJsonOptions().withCluster(true).withClusterRadius(38).withClusterMaxZoom(16)))
+    addLayer(CircleLayer("clusters", "trees").withFilter(has("point_count"))
+        .withProperties(circleColor("#365E46"), circleRadius(14f), circleStrokeWidth(2f), circleStrokeColor("#FFFFFF")))
+    addLayer(CircleLayer("due_ring", "trees").withFilter(all(not(has("point_count")), eq(get("due"), true)))
+        .withProperties(circleColor("#096C9A"), circleRadius(14f)))
+    addLayer(CircleLayer("tree_points", "trees").withFilter(not(has("point_count")))
+        .withProperties(circleColor(toColor(get("color"))), circleRadius(toNumber(get("radius"))),
+            circleStrokeWidth(2f), circleStrokeColor("#FFFFFF")))
+}
+
+private fun Style.addRouteLayer(route: List<Point>, onRoads: Boolean) {
+    if (route.size <= 1) return
+    addSource(GeoJsonSource("route", Feature.fromGeometry(LineString.fromLngLats(route.map { it.geo() }))))
+    addLayerBelow(LineLayer("route_line", "route").withProperties(lineColor("#096C9A"), lineWidth(3f),
+        lineDasharray(if (onRoads) arrayOf(1f, 0f) else arrayOf(1f, 2f))), "tree_points")
+}
+
+private fun MainActivity.bindMapTreeClicks(map: MapLibreMap) {
+    map.addOnMapClickListener { point ->
+        val pixel = map.projection.toScreenLocation(point)
+        val tree = map.queryRenderedFeatures(pixel, "tree_points").firstOrNull()?.id()
+        val cluster = map.queryRenderedFeatures(pixel, "clusters").isNotEmpty()
+        if (tree != null) mapTreeActions(tree) { mapScreen() }
+        else if (cluster) map.animateCamera(CameraUpdateFactory.newLatLngZoom(point, map.cameraPosition.zoom + 2))
+        tree != null || cluster
     }
 }
 
@@ -361,13 +370,14 @@ internal fun MainActivity.compassScreen(tree: Tree, back: () -> Unit) {
 }
 
 internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
-    currentTab = R.string.routes
     if (model.routeIds.isNotEmpty()) {
         activeRoute()
         return
     }
-    page(R.string.routes)
-    var origin: Point? = model.lastPosition?.point()
+    page(R.string.routes) { openTab(R.string.more) }
+    var origin: Point? = model.lastPosition?.takeIf {
+        android.os.SystemClock.elapsedRealtime() - it.elapsedRealtimeNanos / 1_000_000 < 120_000
+    }?.point()
     val start = paragraph(origin?.let { getString(R.string.coordinates, coordinate(it.latitude), coordinate(it.longitude)) }
         ?: getString(R.string.no_position))
     fun from(point: Point) {
@@ -395,22 +405,28 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
         val notes = input(R.string.notes, parent = form, mode = NOTES)
         formDialog(if (water) R.string.new_water_point else R.string.new_origin, form) {
             require(name.value().isNotBlank())
-            act { dao.save(RoutePoint(label = name.value(), latitude = point.latitude, longitude = point.longitude,
-                water = water, notes = notes.value())); message(R.string.record_saved) }
+            dao.save(RoutePoint(label = name.value(), latitude = point.latitude, longitude = point.longitude,
+                water = water, notes = notes.value()))
+            message(R.string.record_saved)
             true
         }
     }
     button(R.string.new_origin) { savePoint(false) }
     button(R.string.new_water_point) { savePoint(true) }
-    val round = check(R.string.round_trip)
-    val mode = choices(R.string.mode, listOf(R.string.walking, R.string.cycling, R.string.driving).map(::getString))
+    val options = stack().apply { visibility = android.view.View.GONE }
+    button(R.string.details) {
+        options.visibility = if (options.visibility == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE
+    }
+    content.addView(options)
+    val round = check(R.string.round_trip, parent = options)
+    val mode = choices(R.string.mode, listOf(R.string.walking, R.string.cycling, R.string.driving).map(::getString), parent = options)
     val engine = choices(R.string.routing_engine, listOf(R.string.routing_estimated, R.string.routing_offline,
-        R.string.routing_online).map(::getString))
-    val endpoint = input(R.string.routing_url, getSharedPreferences("display", MODE_PRIVATE_VALUE).getString("routing_endpoint", ""))
+        R.string.routing_online).map(::getString), parent = options)
+    val endpoint = input(R.string.routing_url, getSharedPreferences("display", MODE_PRIVATE_VALUE).getString("routing_endpoint", ""), options)
     endpoint.visibility = android.view.View.GONE
     (endpoint.parent.parent as android.view.View).visibility = android.view.View.GONE
-    val strategy = choices(R.string.strategy, listOf(R.string.shortest, R.string.priority, R.string.custom_order).map(::getString))
-    val roadCosts = check(R.string.road_costs)
+    val strategy = choices(R.string.strategy, listOf(R.string.shortest, R.string.priority, R.string.custom_order).map(::getString), parent = options)
+    val roadCosts = check(R.string.road_costs, parent = options)
     fun updateRoadOptions() {
         val available = engine.selectedItemPosition != 0 && strategy.selectedItemPosition == 0
         roadCosts.isEnabled = available
@@ -427,8 +443,8 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
     engine.onItemSelectedListener = optionListener
     strategy.onItemSelectedListener = optionListener
     updateRoadOptions()
-    val minutes = input(R.string.care_minutes, 5, mode = DECIMAL)
-    val capacity = input(R.string.water_capacity, mode = DECIMAL)
+    val minutes = input(R.string.care_minutes, 5, options, DECIMAL)
+    val capacity = input(R.string.water_capacity, parent = options, mode = DECIMAL)
     val selected = linkedSetOf<String>().apply { addAll(initial) }
     val summary = paragraph(getString(R.string.selected, selected.size))
     button(R.string.route_due) {
@@ -436,6 +452,17 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
             selected.addAll(dao.dueOnMap(today(), 250).map(Tree::id))
             summary.text = getString(R.string.selected, selected.size)
         }
+    }
+    button(R.string.nearby) {
+        fun selectNearby(point: Point) {
+            act {
+                selected.addAll(model.nearby(point, 5_000.0).map { it.first.id })
+                summary.text = getString(R.string.selected, selected.size)
+            }
+        }
+        val point = origin
+        if (point == null) locate { fix -> from(fix.point()); selectNearby(fix.point()) }
+        else selectNearby(point)
     }
     button(R.string.route_targets) {
         act {
@@ -502,8 +529,9 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
                 getString(R.string.route_time, (km / speed * 60).roundToInt(), (care * ordered.size).toInt()),
                 getString(R.string.stat_line, labelUnit(R.string.water_label, units().volume), count(units().volume.measure.fromBase(water)))) + (if (limit != null && water > limit)
                 listOf(getString(R.string.capacity_exceeded)) else emptyList()) + ordered.map { trees.getValue(it.id).name }
-            MaterialAlertDialogBuilder(this).setTitle(R.string.routes).setMessage(lines.joinToString("\n"))
-                .setNegativeButton(R.string.cancel, null).setPositiveButton(R.string.start_route) { _, _ ->
+            val dialog = MaterialAlertDialogBuilder(this).setTitle(R.string.routes).setMessage(lines.joinToString("\n"))
+                .setNegativeButton(R.string.cancel, null)
+            dialog.setPositiveButton(R.string.start_route) { _, _ ->
                     model.routeIds = ordered.map(Stop::id).toMutableList()
                     model.skippedIds.clear()
                     model.routeOrigin = point
@@ -512,7 +540,8 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
                     model.paused = false
                     model.preserveRoute()
                     activeRoute()
-                }.show()
+            }
+            dialog.show()
         }
     }
     binding.primaryActions.visibility = android.view.View.VISIBLE
@@ -526,8 +555,12 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
 private fun MainActivity.activeRoute() {
     page(R.string.routes)
     fun advance() {
-        if (model.routeIds.isNotEmpty()) model.routeIds.removeAt(0)
-        if (model.routeIds.isEmpty()) message(R.string.route_finished)
+        if (model.routeIds.isNotEmpty()) {
+            model.routeIds.removeAt(0)
+        }
+        if (model.routeIds.isEmpty()) {
+            message(R.string.route_finished)
+        }
         model.preserveRoute()
         activeRoute()
     }
@@ -547,8 +580,9 @@ private fun MainActivity.activeRoute() {
             button(R.string.gps) {
                 locate { fix ->
                     val metres = fix.point().distanceTo(requireNotNull(tree.point()))
-                    val near = if (fix.hasAccuracy() && fix.accuracy <= 25 && metres <= maxOf(12f, fix.accuracy))
-                        getString(R.string.near_stop) + "\n" else ""
+                    val near = if (fix.hasAccuracy() && fix.accuracy <= 25 && metres <= maxOf(12f, fix.accuracy)) {
+                        getString(R.string.near_stop) + "\n"
+                    } else ""
                     status.text = near + distanceLabel(metres) +
                         "\n" + getString(R.string.accuracy, count(fix.accuracy))
                 }
@@ -565,7 +599,8 @@ private fun MainActivity.activeRoute() {
                 val date = input(R.string.schedule_date, LocalDate.now().plusDays(1), form)
                 formDialog(R.string.adjourn, form) {
                     val day = LocalDate.parse(date.value())
-                    act { dao.rescheduleMaintenance(tree.id, day.toString()); advance() }
+                    dao.rescheduleMaintenance(tree.id, day.toString())
+                    advance()
                     true
                 }
             }

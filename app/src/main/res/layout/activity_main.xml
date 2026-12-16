@@ -8,16 +8,18 @@
         <TextView android:id="@+id/brand" android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:paddingHorizontal="10dp" android:textAlignment="viewStart" android:text="@string/app_name" android:textSize="25sp"
             android:textStyle="bold" android:textColor="@color/ink"/>
-        <com.google.android.material.button.MaterialButton android:id="@+id/menu"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
-            android:text="@string/menu"/>
     </LinearLayout>
-    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="1" android:fillViewport="true">
-        <LinearLayout android:id="@+id/content" android:orientation="vertical" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="14dp" android:paddingBottom="20dp"/>
-    </ScrollView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:clipToPadding="false">
+            <LinearLayout android:id="@+id/content" android:orientation="vertical" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingTop="14dp" android:paddingBottom="88dp"/>
+        </ScrollView>
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/quickAction" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end" android:layout_margin="16dp"
+            android:contentDescription="@string/quick_record" android:src="@android:drawable/ic_input_add"/>
+    </FrameLayout>
     <LinearLayout android:id="@+id/primaryActions" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal"
         android:paddingHorizontal="20dp" android:background="@color/paper" android:visibility="gone"/>

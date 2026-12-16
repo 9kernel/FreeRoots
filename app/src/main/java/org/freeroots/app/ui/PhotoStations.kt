@@ -110,7 +110,8 @@ private fun MainActivity.photoStationEditor(
             require(selectedProject == null || selectedArea?.projectId == null || selectedArea.projectId == selectedProject.id)
             val record = PhotoStation(station?.id ?: newId(), name.value(), selectedProject?.id, selectedArea?.id,
                 point?.latitude, point?.longitude, direction, days, next, notes.value())
-            act { dao.save(record); after() }
+            dao.save(record)
+            after()
             true
         }
     }
