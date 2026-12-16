@@ -83,21 +83,42 @@ data class Tree(
 }
 
 @Serializable
+@Entity(indices = [Index(value = ["archived", "nextWater"])])
+data class TreeGroup(
+    @PrimaryKey val id: String = newId(), val name: String, val notes: String = "",
+    val waterDays: Long? = null, val litres: Double? = null, val nextWater: String? = null,
+    val wateringWeekdays: String = "", val waterEnd: String? = null, val waterSuspendedUntil: String? = null,
+    val waterTime: String? = null, val reminderAdvance: Int = 0, val archived: Boolean = false
+)
+
+@Serializable
+@Entity(
+    primaryKeys = ["groupId", "treeId"],
+    foreignKeys = [
+        ForeignKey(entity = TreeGroup::class, parentColumns = ["id"], childColumns = ["groupId"], onDelete = ForeignKey.CASCADE),
+        ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"], onDelete = ForeignKey.CASCADE)
+    ],
+    indices = [Index("treeId")]
+)
+data class TreeGroupMember(val groupId: String, val treeId: String)
+
+@Serializable
 @Entity(
     foreignKeys = [
         ForeignKey(entity = Tree::class, parentColumns = ["id"], childColumns = ["treeId"]),
-        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"])
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"]),
+        ForeignKey(entity = TreeGroup::class, parentColumns = ["id"], childColumns = ["groupId"])
     ],
     indices = [Index(value = ["treeId", "timestamp", "id"], orders = [Index.Order.ASC, Index.Order.DESC, Index.Order.ASC]),
         Index(value = ["areaId", "timestamp"]), Index(value = ["timestamp", "id"], orders = [Index.Order.DESC, Index.Order.ASC]),
-        Index("corrects")]
+        Index("corrects"), Index("groupId")]
 )
 data class CareEvent(
     @PrimaryKey val id: String = newId(), val treeId: String? = null, val areaId: String? = null,
     val kind: EventKind, val timestamp: Long = Instant.now().toEpochMilli(), val notes: String = "",
     val amount: Double? = null, val heightCm: Double? = null, val diameterCm: Double? = null,
     val latitude: Double? = null, val longitude: Double? = null, val corrects: String? = null,
-    @ColumnInfo(defaultValue = "''") val title: String = "", val durationMinutes: Double? = null
+    @ColumnInfo(defaultValue = "''") val title: String = "", val durationMinutes: Double? = null, val groupId: String? = null
 )
 
 @Serializable
@@ -192,6 +213,36 @@ interface InventoryDao {
 
     @Query("SELECT * FROM Tree WHERE id IN (:ids)")
     suspend fun treesByIds(ids: List<String>): List<Tree>
+
+    @Query("SELECT * FROM TreeGroup WHERE archived = 0 ORDER BY name COLLATE NOCASE, id")
+    suspend fun treeGroups(): List<TreeGroup>
+
+    @Query("SELECT * FROM TreeGroup WHERE id = :id")
+    suspend fun treeGroup(id: String): TreeGroup?
+
+    @Query("SELECT * FROM TreeGroup")
+    suspend fun allTreeGroups(): List<TreeGroup>
+
+    @Query("SELECT * FROM TreeGroupMember")
+    suspend fun allGroupMembers(): List<TreeGroupMember>
+
+    @Query("SELECT treeId FROM TreeGroupMember WHERE groupId = :group")
+    suspend fun groupMemberIds(group: String): List<String>
+
+    @Query("SELECT t.* FROM Tree t JOIN TreeGroupMember m ON t.id = m.treeId WHERE m.groupId = :group ORDER BY t.name COLLATE NOCASE, t.id LIMIT 100 OFFSET :offset")
+    suspend fun groupTrees(group: String, offset: Int): List<Tree>
+
+    @Query("SELECT t.id FROM Tree t JOIN TreeGroupMember m ON t.id = m.treeId WHERE m.groupId = :group AND t.archived = 0")
+    suspend fun activeGroupTreeIds(group: String): List<String>
+
+    @Query("SELECT * FROM TreeGroup WHERE archived = 0 AND nextWater IS NOT NULL AND (:from IS NULL OR nextWater >= :from) AND (:until IS NULL OR nextWater <= :until) ORDER BY nextWater, id")
+    suspend fun groupsInRange(from: String?, until: String?): List<TreeGroup>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM TreeGroup WHERE archived = 0 AND nextWater IS NOT NULL AND (waterSuspendedUntil IS NULL OR waterSuspendedUntil <= :date) AND date(nextWater, '-' || reminderAdvance || ' days') <= :date AND (waterTime IS NULL OR waterTime <= :time))")
+    suspend fun groupWaterDue(date: String, time: String): Boolean
+
+    @Query("SELECT MAX(timestamp) FROM CareEvent WHERE groupId = :group AND kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)")
+    suspend fun latestGroupWatering(group: String): Long?
 
     @Query("SELECT COALESCE(MAX(sequence), 0) + 1 FROM Tree")
     suspend fun nextSequence(): Long
@@ -438,6 +489,11 @@ interface InventoryDao {
     @Upsert suspend fun save(species: Species)
     @Upsert suspend fun save(plan: ActivityPlan)
     @Upsert suspend fun save(station: PhotoStation)
+    @Upsert suspend fun save(group: TreeGroup)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeGroups(items: List<TreeGroup>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun addGroupMembers(items: List<TreeGroupMember>)
+    @Query("DELETE FROM TreeGroupMember WHERE groupId = :group AND treeId = :tree")
+    suspend fun removeGroupMember(group: String, tree: String)
     @Insert suspend fun add(event: CareEvent)
     @Insert suspend fun addEvents(items: List<CareEvent>)
     @Insert suspend fun add(photo: Photo)
@@ -462,7 +518,7 @@ interface InventoryDao {
 @Database(
     entities = [Tree::class, Project::class, PlantingArea::class, PlantingBatch::class, Species::class,
         CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class,
-        PhotoStation::class, StationPhoto::class], version = 3
+        PhotoStation::class, StationPhoto::class, TreeGroup::class, TreeGroupMember::class], version = 4
 )
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun inventory(): InventoryDao
@@ -472,7 +528,7 @@ abstract class InventoryDatabase : RoomDatabase() {
 
         fun get(context: Context): InventoryDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, InventoryDatabase::class.java, "inventory.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
         }
     }
 }

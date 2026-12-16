@@ -37,3 +37,27 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
         db.execSQL("ALTER TABLE `ActivityPlan` ADD COLUMN `seriesId` TEXT")
     }
 }
+
+val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("""
+            CREATE TABLE IF NOT EXISTS `TreeGroup` (
+                `id` TEXT NOT NULL, `name` TEXT NOT NULL, `notes` TEXT NOT NULL,
+                `waterDays` INTEGER, `litres` REAL, `nextWater` TEXT, `wateringWeekdays` TEXT NOT NULL,
+                `waterEnd` TEXT, `waterSuspendedUntil` TEXT, `waterTime` TEXT,
+                `reminderAdvance` INTEGER NOT NULL, `archived` INTEGER NOT NULL, PRIMARY KEY(`id`)
+            )
+        """.trimIndent())
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_TreeGroup_archived_nextWater` ON `TreeGroup` (`archived`, `nextWater`)")
+        db.execSQL("""
+            CREATE TABLE IF NOT EXISTS `TreeGroupMember` (
+                `groupId` TEXT NOT NULL, `treeId` TEXT NOT NULL, PRIMARY KEY(`groupId`, `treeId`),
+                FOREIGN KEY(`groupId`) REFERENCES `TreeGroup`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE,
+                FOREIGN KEY(`treeId`) REFERENCES `Tree`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+            )
+        """.trimIndent())
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_TreeGroupMember_treeId` ON `TreeGroupMember` (`treeId`)")
+        db.execSQL("ALTER TABLE `CareEvent` ADD COLUMN `groupId` TEXT REFERENCES `TreeGroup`(`id`) ON UPDATE NO ACTION ON DELETE NO ACTION")
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_CareEvent_groupId` ON `CareEvent` (`groupId`)")
+    }
+}

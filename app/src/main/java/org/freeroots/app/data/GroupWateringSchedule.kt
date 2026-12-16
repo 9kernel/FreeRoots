@@ -43,7 +43,7 @@ suspend fun InventoryDatabase.scheduleGroupWatering(ids: Set<String>, schedule: 
     }
 
 suspend fun InventoryDatabase.recordGroupWatering(
-    ids: Set<String>, timestamp: Long, litresPerTree: Double?, notes: String
+    ids: Set<String>, timestamp: Long, litresPerTree: Double?, notes: String, groupId: String? = null
 ) = withTransaction {
     require(litresPerTree == null || litresPerTree.isFinite() && litresPerTree >= 0)
     val dao = inventory()
@@ -51,7 +51,7 @@ suspend fun InventoryDatabase.recordGroupWatering(
     for (page in trees.chunked(500)) {
         dao.addEvents(page.map { tree ->
             CareEvent(treeId = tree.id, areaId = tree.areaId, kind = EventKind.WATERING,
-                timestamp = timestamp, amount = litresPerTree, notes = notes)
+                timestamp = timestamp, amount = litresPerTree, notes = notes, groupId = groupId)
         })
         val latest = dao.latestWaterings(page.map(Tree::id)).associate { it.treeId to it.timestamp }
         dao.saveTrees(page.map { tree ->

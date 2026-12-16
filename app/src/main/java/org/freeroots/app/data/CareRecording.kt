@@ -20,6 +20,7 @@ suspend fun InventoryDatabase.recordCare(
         }
         dao.add(event)
         dao.updateTreeAfterCare(event, health, clearMaintenance)
+        event.groupId?.let { dao.refreshGroupWater(it) }
         if (currentPlan != null) dao.completeCarePlan(currentPlan, event.timestamp)
     }
 }

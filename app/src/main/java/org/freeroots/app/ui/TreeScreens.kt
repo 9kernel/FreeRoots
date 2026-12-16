@@ -356,7 +356,7 @@ internal fun MainActivity.eventEditor(
         val record = CareEvent(treeId = correction?.treeId ?: tree?.id, areaId = correction?.areaId ?: area?.id ?: tree?.areaId,
             kind = selected, timestamp = timestamp, notes = note.value(), amount = if (selected == EventKind.WATERING && waterEvent) units.volume.read(amount.decimal()) else amount.decimal(),
             heightCm = units.height.read(height.decimal()), diameterCm = units.height.read(diameter.decimal()), corrects = correction?.id,
-            title = title.value(), durationMinutes = minutes)
+            title = title.value(), durationMinutes = minutes, groupId = correction?.groupId)
         act {
             model.record(record, changed, plan, clearMaintenance)
             message(R.string.record_saved)
