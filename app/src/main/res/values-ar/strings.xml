@@ -312,4 +312,15 @@
     <string name="audio_denied">إذن الميكروفون غير متاح.</string>
     <string name="backup_audio">إدراج ملاحظات سمعية</string>
     <string name="details">تفاصيل زراعة أكثر</string>
+    <string name="group_water_schedule">جدولة الري لبعض الأشجار المختارة</string>
+    <string name="group_water_record">إضافة قيودات يوميات الري للأشجار المختارة</string>
+    <string name="group_water_explain">يستبدل هذا الجدول الزمني للري لكل شجرة مختارة، ويُحتفظ بقيودات اليومية القائمة.</string>
+    <string name="group_water_confirm">أكد أن كل شجرة مختارة قد سُقيت. كل شجرة ستتلقى قيد اليومية الخاص بها.</string>
+    <string name="water_per_tree">الماء لكل شجرة</string>
+    <string name="growth_by_species">قياسات النمو حسب الأنواع</string>
+    <string name="growth_mean_height">متوسط الطول الشهري</string>
+    <string name="growth_mean_diameter">المتوسط الشهري للقطر</string>
+    <string name="growth_mean_explain">ويحسب متوسط كل شهر من القياسات المسجلة لهذا النوع، ويمكن أن تختلف الأشجار المقيسة من شهر إلى آخر.</string>
+    <string name="growth_counts">%1$d :: قياسات الطول %2$d قياسات القطر</string>
+    <string name="getting_started">البدء</string>
 </resources>

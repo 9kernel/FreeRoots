@@ -311,4 +311,15 @@
     <string name="audio_denied">A permissão do microfone não está disponível.</string>
     <string name="backup_audio">Incluir notas de áudio</string>
     <string name="details">Mais detalhes do plantio</string>
+    <string name="group_water_schedule">Programar rega para as árvores selecionadas</string>
+    <string name="group_water_record">Adicionar registros de rega às árvores selecionadas</string>
+    <string name="group_water_explain">Isso substitui a programação de rega de cada árvore selecionada. Os registros existentes no diário são mantidos.</string>
+    <string name="group_water_confirm">Confirme que todas as árvores selecionadas foram regadas. Cada árvore receberá seu próprio registro no diário.</string>
+    <string name="water_per_tree">Água por árvore</string>
+    <string name="growth_by_species">Medições de crescimento por espécie</string>
+    <string name="growth_mean_height">Altura média mensal</string>
+    <string name="growth_mean_diameter">Diâmetro médio mensal</string>
+    <string name="growth_mean_explain">Cada mês apresenta a média das medições registradas para esta espécie. As árvores medidas podem variar entre os meses.</string>
+    <string name="growth_counts">%1$d medições de altura · %2$d medições de diâmetro</string>
+    <string name="getting_started">Primeiros passos</string>
 </resources>

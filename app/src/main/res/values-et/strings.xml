@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofoni luba pole saadaval.</string>
     <string name="backup_audio">Kaasa helimärkmed</string>
     <string name="details">Rohkem istutusandmeid</string>
+    <string name="group_water_schedule">Valitud puude kastmise ajastamine</string>
+    <string name="group_water_record">Lisa kastmispäeviku kirjed valitud puude kohta</string>
+    <string name="group_water_explain">See asendab iga valitud puu kastmisgraafiku. Olemasolevad päevikukirjed jäävad alles.</string>
+    <string name="group_water_confirm">Kontrollige, et kõiki valitud puid oleks kastetud. Iga puu saab oma päeviku kannet.</string>
+    <string name="water_per_tree">Vesi puu kohta</string>
+    <string name="growth_by_species">Kasvumõõtmised liikide kaupa</string>
+    <string name="growth_mean_height">Kuu keskmine kõrgus</string>
+    <string name="growth_mean_diameter">Kuu keskmine läbimõõt</string>
+    <string name="growth_mean_explain">Iga kuu keskmine on selle liigi registreeritud mõõtmiste keskmine, kuid mõõdetud puud võivad kuude lõikes erineda.</string>
+    <string name="growth_counts">%1$d Kõrguse mõõtmised · %2$d Diameetrite mõõtmised</string>
+    <string name="getting_started">Alustamine</string>
 </resources>

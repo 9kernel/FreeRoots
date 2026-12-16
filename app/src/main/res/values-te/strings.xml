@@ -312,4 +312,15 @@
     <string name="audio_denied">మాక్రిఫోన్ అనుమతి అందుబాటులో లేదు.</string>
     <string name="backup_audio">ఆడియో నోట్సును చేర్చుము</string>
     <string name="details">మరిన్ని వివరాలు</string>
+    <string name="group_water_schedule">ఎంపికచేసిన వృక్షముల కొరకు నీటిని పంపడం షెడ్యూల్ చేయుము</string>
+    <string name="group_water_record">ఎంపికచేసిన వృక్షముల కొరకు నీటిని పోయుట జర్నల్ ప్రవేశములను జతచేయుము</string>
+    <string name="group_water_explain">ఇది ఎంపికచేసిన ప్రతి వృక్షము యొక్క నీటిని పోయుట యొక్క షెడ్యూలును పునఃస్థాపించును. ప్రస్తుత జర్నల్ ప్రవేశాలు ఉంచబడతాయి.</string>
+    <string name="group_water_confirm">ఎంపికచేసిన ప్రతి వృక్షము నీరు పోయబడిందని నిర్ధారించుము. ప్రతి వృక్షము దాని స్వంత జర్నల్ ప్రవేశమును పొందును.</string>
+    <string name="water_per_tree">ఒక చెట్టుకు నీరు</string>
+    <string name="growth_by_species">జాతుల వారీగా వృద్ధి పరిమాణాలు</string>
+    <string name="growth_mean_height">నెలవారీ సగటు ఎత్తు</string>
+    <string name="growth_mean_diameter">నెలవారీ సగటు పరిమాణం</string>
+    <string name="growth_mean_explain">ప్రతి నెల ఈ జాతి కొరకు రికార్డుచేసిన కొలతలను సగటుగా చేస్తుంది. కొలత వేసిన వృక్షాలు నెలల మధ్యలో వేరుగా ఉండవచ్చు.</string>
+    <string name="growth_counts">%1$d ఎత్తు లెక్కింపు %2$d పరిమాణము</string>
+    <string name="getting_started">మొదలుపెట్టు</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Igunya le-microphone alikhona.</string>
     <string name="backup_audio">Faka amabhukwana omsindo</string>
     <string name="details">Iminingwane eminingi yokutshala</string>
+    <string name="group_water_schedule">Ihlela ukuwashwa kwezihlahla ezikhethiwe</string>
+    <string name="group_water_record">Engeza izingeniso ze-journal zokuhlanza izihlahla ezikhethiwe</string>
+    <string name="group_water_explain">Le ngxenye ishintsha isikhashana sokudla komthi ngamunye okhethiwe. Izingeniso zencwadi yezindaba ezikhona zigcinwa.</string>
+    <string name="group_water_confirm">Qinisekisa ukuthi wonke umhlahla okhethiwe uphuziwe. Umhlahla ngamunye uzothola umngenisi wakhe we-journal.</string>
+    <string name="water_per_tree">Umanzi ngomhlahla</string>
+    <string name="growth_by_species">Ukulinganiselwa kokukhula ngokwezinhlobo</string>
+    <string name="growth_mean_height">Ubude obuphakathi inyanga</string>
+    <string name="growth_mean_diameter">Ibanga eliphakathi nendawo lonyaka</string>
+    <string name="growth_mean_explain">Unyaka ngamunye ubeka umphakathi wokulinganisa okurekhodiwe kule zinhlobo. Imihlahla elinganiswe ingahluka phakathi kwezinyanga.</string>
+    <string name="growth_counts">%1$d ukuphakama kokuhlolwa · %2$d ubukhulu be-diameter</string>
+    <string name="getting_started">Ukuqagela</string>
 </resources>

@@ -1,6 +1,7 @@
 package org.freeroots.app.ui
 
 import android.widget.LinearLayout
+import androidx.room.withTransaction
 import org.freeroots.app.R
 import org.freeroots.app.data.*
 import org.freeroots.core.Point
@@ -9,7 +10,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-private val eventInputFormat = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm", java.util.Locale.ROOT)
+internal val eventInputFormat = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm", java.util.Locale.ROOT)
     .withResolverStyle(java.time.format.ResolverStyle.STRICT)
 
 internal fun MainActivity.treeList() {
@@ -28,6 +29,11 @@ internal fun MainActivity.treeList() {
     val bar = stack()
     content.addView(bar)
     content.addView(rows)
+    val selectionCount = paragraph(getString(R.string.selected, 0), bar).apply { visibility = android.view.View.GONE }
+    fun updateSelection() {
+        selectionCount.text = getString(R.string.selected, selected.size)
+        selectionCount.visibility = if (selecting) android.view.View.VISIBLE else android.view.View.GONE
+    }
     val archived = check(R.string.archived, parent = filters)
     val byName = check(R.string.by_name, parent = filters)
     filters.visibility = android.view.View.GONE
@@ -49,20 +55,7 @@ internal fun MainActivity.treeList() {
                 val records = dao.search("%$pattern%", archived.isChecked, Health.entries.getOrNull(health.selectedItemPosition - 1),
                     projects.getOrNull(project.selectedItemPosition - 1)?.id, areas.getOrNull(area.selectedItemPosition - 1)?.id,
                     byName.isChecked, 30, offset)
-                if (records.isEmpty() && offset == 0) paragraph(getString(R.string.empty_trees), rows)
-                for (tree in records) {
-                    if (selecting) {
-                        val selection = android.widget.CheckBox(this@treeList).apply {
-                            text = tree.name
-                            isChecked = tree.id in selected
-                            minHeight = dp(48)
-                            setOnCheckedChangeListener { _, checked ->
-                                if (checked) selected.add(tree.id) else selected.remove(tree.id)
-                            }
-                        }
-                        rows.addView(selection)
-                    } else treeRow(tree, rows) { treeDetails(tree.id) { treeList() } }
-                }
+                appendTreeRows(records, rows, offset == 0, selecting, selected, ::updateSelection)
                 offset += records.size
                 if (records.size == 30) {
                     val more = button(R.string.next_page, rows) { refresh(false) }
@@ -71,18 +64,92 @@ internal fun MainActivity.treeList() {
             }
         }
         button(R.string.filters, bar) { filters.visibility = if (filters.isShown) android.view.View.GONE else android.view.View.VISIBLE }
-        button(R.string.search_action, bar) { selected.clear(); refresh(true) }
-        button(R.string.select, bar) { selecting = !selecting; selected.clear(); refresh(true) }
+        button(R.string.search_action, bar) { selected.clear(); updateSelection(); refresh(true) }
+        val selectButton = button(R.string.select, bar) {}
+        selectionControls(bar, selectButton, toggle = {
+            selecting = !selecting
+            selected.clear()
+            updateSelection()
+            refresh(true)
+            selecting
+        }, selectAll = {
+            act {
+                val ids = dao.matchingIds(query.value(), archived.isChecked, Health.entries.getOrNull(health.selectedItemPosition - 1),
+                    projects.getOrNull(project.selectedItemPosition - 1)?.id, areas.getOrNull(area.selectedItemPosition - 1)?.id,
+                    byName.isChecked)
+                selected.clear()
+                selected.addAll(ids)
+                updateSelection()
+                refresh(true)
+            }
+        }, selection = { selected.toSet() })
         button(R.string.archive, bar) {
             if (selected.isNotEmpty()) act {
-                dao.archive(selected.toList(), !archived.isChecked)
+                model.database.withTransaction {
+                    selected.toList().chunked(500).forEach { dao.archive(it, !archived.isChecked) }
+                }
                 selected.clear()
+                updateSelection()
                 refresh(true)
             }
         }
         button(R.string.export, bar) { if (selected.isNotEmpty()) exportScreen(selected.toSet()) { treeList() } }
         button(R.string.routes, bar) { if (selected.isNotEmpty()) routeScreen(selected.toList()) }
         refresh(true)
+    }
+}
+
+private fun MainActivity.appendTreeRows(
+    records: List<Tree>, rows: LinearLayout, firstPage: Boolean, selecting: Boolean,
+    selected: MutableSet<String>, updateSelection: () -> Unit
+) {
+    if (records.isEmpty() && firstPage) paragraph(getString(R.string.empty_trees), rows)
+    for (tree in records) {
+        if (selecting) {
+            val selection = android.widget.CheckBox(this).apply {
+                text = tree.name
+                isChecked = tree.id in selected
+                minHeight = dp(48)
+                setOnCheckedChangeListener { _, checked ->
+                    if (checked) selected.add(tree.id) else selected.remove(tree.id)
+                    updateSelection()
+                }
+            }
+            rows.addView(selection)
+        } else treeRow(tree, rows) { treeDetails(tree.id) { treeList() } }
+    }
+}
+
+private suspend fun InventoryDao.matchingIds(
+    query: String, archived: Boolean, health: Health?, project: String?, area: String?, byName: Boolean
+): Set<String> {
+    val escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    val ids = linkedSetOf<String>()
+    var offset = 0
+    while (true) {
+        val page = search("%$escaped%", archived, health, project, area, byName, 250, offset)
+        ids.addAll(page.map(Tree::id))
+        if (page.size < 250) return ids
+        offset += page.size
+    }
+}
+
+private fun MainActivity.selectionControls(
+    parent: LinearLayout, selectButton: com.google.android.material.button.MaterialButton,
+    toggle: () -> Boolean, selectAll: () -> Unit, selection: () -> Set<String>
+) {
+    val actions = stack()
+    parent.addView(actions)
+    actions.visibility = android.view.View.GONE
+    button(R.string.all, actions, action = selectAll)
+    button(R.string.group_water_schedule, actions) {
+        selection().takeIf(Set<String>::isNotEmpty)?.let { groupWateringScreen(it, schedule = true) }
+    }
+    button(R.string.group_water_record, actions) {
+        selection().takeIf(Set<String>::isNotEmpty)?.let { groupWateringScreen(it, schedule = false) }
+    }
+    selectButton.setOnClickListener {
+        actions.visibility = if (toggle()) android.view.View.VISIBLE else android.view.View.GONE
     }
 }
 

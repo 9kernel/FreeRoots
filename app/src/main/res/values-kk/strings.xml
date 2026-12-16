@@ -312,4 +312,15 @@
     <string name="audio_denied">Микрофонға рұқсат жоқ.</string>
     <string name="backup_audio">Аудио жазбаларды қосу</string>
     <string name="details">Тұрғын үй құрылысы</string>
+    <string name="group_water_schedule">Таңдалған ағаштарды суару жоспары</string>
+    <string name="group_water_record">Таңдалған ағаштардың суару журналын қосу</string>
+    <string name="group_water_explain">Бұл таңдалған ағаштардың суару жоспарын ауыстырады. Бар журнал жазулары сақталады.</string>
+    <string name="group_water_confirm">Таңдалған барлық ағаш суарылғанын тексеру. Әрбір ағаш өзінің журнал жазуын алады.</string>
+    <string name="water_per_tree">Бір ағашқа су</string>
+    <string name="growth_by_species">Өсу өлшемдері түр бойынша</string>
+    <string name="growth_mean_height">Айлық орташа биіктігі</string>
+    <string name="growth_mean_diameter">Айлық орташа диаметрі</string>
+    <string name="growth_mean_explain">Әрбір ай үшін осы түрдің өлшеулерінің орташасы есептеледі. Өлшенген ағаштар ай сайын өзгеруі мүмкін.</string>
+    <string name="growth_counts">%1$d биіктік өлшемдері · %2$d диаметр өлшемдері</string>
+    <string name="getting_started">Бастау</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Kāore te whakaaetanga o te pūkoro i te wātea.</string>
     <string name="backup_audio">Kei roto ko ngā tuhipoka oro</string>
     <string name="details">He nui ake ngā taipitopito o te tipu</string>
+    <string name="group_water_schedule">Ka whakaritea te wai mo nga rākau kua tīpakohia</string>
+    <string name="group_water_record">Hoatu ngā tāurunga pukapuka wai mo ngā rākau i tīpakohia</string>
+    <string name="group_water_explain">Ka whakakapia e tēnei te raupapa wai o ia rākau i tīpakohia. Ka pupuritia ngā tāurunga pukapuka tīariari.</string>
+    <string name="group_water_confirm">Whakamau kua waiuhia ia rākau i tīpakohia. Ka whiwhi a ia rākau i tōna ake tāurunga pukapuka.</string>
+    <string name="water_per_tree">Wai ki ia rākau</string>
+    <string name="growth_by_species">Ko ngā inenga o te tipu e ai ki te momo</string>
+    <string name="growth_mean_height">Te tiketike o te tau</string>
+    <string name="growth_mean_diameter">Te tawhiti ā-whārangi o te marama</string>
+    <string name="growth_mean_explain">Ka whakawaengatia ia marama e ngā inenga e whakarārangitia ana mō tēnei momo. Ka rerekē pea ngā rākau i inetia i waenganui i ngā marama.</string>
+    <string name="growth_counts">%1$d · ngā inenga tiketike %2$d ngā inenga rārangi</string>
+    <string name="getting_started">Ka tīmata</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Дозвољено је само микрофонско праћење.</string>
     <string name="backup_audio">Укључи аудио белешке</string>
     <string name="details">Више детаља о раду</string>
+    <string name="group_water_schedule">Распореди заливање изабраног дрвећа</string>
+    <string name="group_water_record">Додај унос у дневник заливања за изабрана стабла</string>
+    <string name="group_water_explain">Ово замењује распоред заливања сваког изабраног стабла. Постојећи уноси у дневник се задржавају.</string>
+    <string name="group_water_confirm">Потврдите да је свако изабрано дрво заливано. Свако дрво ће добити свој унос у дневник.</string>
+    <string name="water_per_tree">Вода по дрвету</string>
+    <string name="growth_by_species">Појам по врстама</string>
+    <string name="growth_mean_height">Просечна висина</string>
+    <string name="growth_mean_diameter">Месечни просек пречника</string>
+    <string name="growth_mean_explain">Сваки месец је просечан измерених мерења за ову врсту. Измерена стабла могу се разликовати између месеци.</string>
+    <string name="growth_counts">%1$d Мерење висине · %2$d пречник</string>
+    <string name="getting_started">Почетак</string>
 </resources>

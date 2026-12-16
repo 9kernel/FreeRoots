@@ -312,4 +312,15 @@
     <string name="audio_denied">Lejet e mikrofonit nuk janë në dispozicion.</string>
     <string name="backup_audio">Përfshi shënimet audio</string>
     <string name="details">Më shumë hollësi mbi mbjelljen</string>
+    <string name="group_water_schedule">Programo ujitjen për pemët e zgjedhura</string>
+    <string name="group_water_record">Shto hyrjet e ditarit të ujitjes për pemët e zgjedhura</string>
+    <string name="group_water_explain">Kjo zëvendëson planin e ujit të çdo peme të zgjedhur. Hyrje ekzistuese të ditarit ruhen.</string>
+    <string name="group_water_confirm">Konfirmo që çdo pemë e zgjedhur është ujëruar. Çdo pemë do të marrë hyrjen e vet të ditarit.</string>
+    <string name="water_per_tree">Ujë për pemë</string>
+    <string name="growth_by_species">Matjet e rritjes sipas specieve</string>
+    <string name="growth_mean_height">Lartësia mesatare mujore</string>
+    <string name="growth_mean_diameter">Diametri mesatar mujor</string>
+    <string name="growth_mean_explain">Çdo muaj mesatarisht mat matjet e regjistruara për këtë specie. Pemët e matur mund të ndryshojnë mes muajve.</string>
+    <string name="growth_counts">%1$d Matjet e lartësisë · %2$d matje diametri</string>
+    <string name="getting_started">Duke filluar</string>
 </resources>

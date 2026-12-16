@@ -312,4 +312,15 @@
     <string name="audio_denied">Xuquuqda micruufka ma jirto.</string>
     <string name="backup_audio">Ku dar qoraallo maqal ah</string>
     <string name="details">Faahfaahin dheeraad ah oo ku saabsan beerta</string>
+    <string name="group_water_schedule">Waqtiga biyaha loogu talagalay geedo la doortay</string>
+    <string name="group_water_record">Ku dar qorayaasha warshadaynta ee geedka la doortay</string>
+    <string name="group_water_explain">Tani waxay bedeshaa qorshaha biyaha ee geed kasta oo la doortay. Qoraalka joogo ayaa la hayaa.</string>
+    <string name="group_water_confirm">xaqiiji in geed kasta oo la doortay waxaa la waraabiyey. geed kasta oo ka heli doonaa soo galinta journal gaar ah.</string>
+    <string name="water_per_tree">Biyo geed kasta</string>
+    <string name="growth_by_species">Miisaanka koritaanka noocyada</string>
+    <string name="growth_mean_height">Dhererka billaha ah</string>
+    <string name="growth_mean_diameter">Biloodlaha dhexroorka</string>
+    <string name="growth_mean_explain">Bilood kasta wuxuu dhexdhexaadiyaa miisaanka la diiwaangeliyey ee noocyadan. Geedaha la miisaamiyey waxay kala duwanaan karaan bilood dhexdooda.</string>
+    <string name="growth_counts">%1$d dhererka tirakoobyada · %2$d Miisaanka dhererka</string>
+    <string name="getting_started">Bilow</string>
 </resources>

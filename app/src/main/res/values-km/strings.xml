@@ -312,4 +312,15 @@
     <string name="audio_denied">សិទ្ធិ​មីក្រូហ្វូន​មិន​អាច​ប្រើ​បាន​ទេ &amp; # 160; ។</string>
     <string name="backup_audio">រួម​បញ្ចូល​ចំណាំ​អូឌីយ៉ូ</string>
     <string name="details">លម្អិត​បន្ថែម​ទៀត</string>
+    <string name="group_water_schedule">កំណត់​ពេល​ចាក់​ទឹក​សម្រាប់​ដើម​ឈើ​ដែល​បាន​ជ្រើស</string>
+    <string name="group_water_record">បន្ថែម​ធាតុ​ទិនានុប្បវត្តិ​ទឹក​សម្រាប់​មែកធាង​ដែល​បាន​ជ្រើស</string>
+    <string name="group_water_explain">វា​ជំនួស​កាលវិភាគ​ទឹក​របស់​មែកធាង​ដែល​បាន​ជ្រើស​នីមួយៗ &amp; # 160; ។ ធាតុ​ទិនានុប្បវត្តិ​ដែល​មាន​ស្រាប់​ត្រូវ​បាន​រក្សា​ទុក &amp; # 160; ។</string>
+    <string name="group_water_confirm">អះអាង​ថា​មែកធាង​ដែល​បាន​ជ្រើស​ទាំងអស់​ត្រូវ​បាន​ស្រោច​ទឹក &amp; # 160; ។ មែកធាង​នីមួយៗ​នឹង​ទទួល​ធាតុ​ទិនានុប្បវត្តិ​របស់​វា​ផ្ទាល់ &amp; # 160; ។</string>
+    <string name="water_per_tree">ទឹក​ក្នុង​មួយ​ដើម​ឈើ</string>
+    <string name="growth_by_species">ការ​វាស់វែង​ការ​លូតលាស់​តាម​ប្រភេទ</string>
+    <string name="growth_mean_height">កម្ពស់​មធ្យម​ប្រចាំ​ខែ</string>
+    <string name="growth_mean_diameter">អង្កត់ផ្ចិត​មធ្យម​ប្រចាំ​ខែ</string>
+    <string name="growth_mean_explain">រាល់​ខែ​មាន​មធ្យម​ការ​វាស់​ដែល​បាន​ថត​សម្រាប់​ប្រភេទ​នេះ &amp; # 160; ។ ដើម​ដែល​បាន​វាស់​អាច​ខុស​គ្នា​រវាង​ខែ &amp; # 160; ។</string>
+    <string name="growth_counts">%1$d ការវាស់វែងកម្ពស់ · %2$d ការ​វាស់​អង្កត់ផ្ចិត</string>
+    <string name="getting_started">ចាប់ផ្ដើម</string>
 </resources>

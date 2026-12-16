@@ -311,4 +311,15 @@
     <string name="audio_denied">Microphone permission is unavailable.</string>
     <string name="backup_audio">Include audio notes</string>
     <string name="details">More planting details</string>
+    <string name="group_water_schedule">Schedule watering for selected trees</string>
+    <string name="group_water_record">Add watering journal entries for selected trees</string>
+    <string name="group_water_explain">This replaces the watering schedule of each selected tree. Existing journal entries are kept.</string>
+    <string name="group_water_confirm">Confirm that every selected tree was watered. Each tree will receive its own journal entry.</string>
+    <string name="water_per_tree">Water per tree</string>
+    <string name="growth_by_species">Growth measurements by species</string>
+    <string name="growth_mean_height">Monthly mean height</string>
+    <string name="growth_mean_diameter">Monthly mean diameter</string>
+    <string name="growth_mean_explain">Each month averages the recorded measurements for this species. The trees measured can differ between months.</string>
+    <string name="growth_counts">%1$d height measurements · %2$d diameter measurements</string>
+    <string name="getting_started">Getting started</string>
 </resources>

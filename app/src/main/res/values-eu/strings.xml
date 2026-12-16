@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofonoaren baimenak ez daude erabilgarri.</string>
     <string name="backup_audio">Sartu audio-oharrak</string>
     <string name="details">Landaketaren xehetasun gehiago</string>
+    <string name="group_water_schedule">Hautatutako zuhaitzen ureztapena programatzen du</string>
+    <string name="group_water_record">Gehitu hautatutako zuhaitzen ureztatze-egutegiko sarrerak</string>
+    <string name="group_water_explain">Honek hautatutako zuhaitz bakoitzaren ureztatze-egutegia ordezkatzen du. Egunkari-sarrerak mantentzen dira.</string>
+    <string name="group_water_confirm">Berretsi hautatutako zuhaitz guztiak ureztatu direla. Zuhaitz bakoitzak bere egunkari-sarrera jasoko du.</string>
+    <string name="water_per_tree">Ura zuhaitz bakoitzeko</string>
+    <string name="growth_by_species">Espezieen araberako hazkunde-neurketak</string>
+    <string name="growth_mean_height">Hileko batez besteko altuera</string>
+    <string name="growth_mean_diameter">Hileko batez besteko diametroa</string>
+    <string name="growth_mean_explain">Hilabete bakoitzak espezie honetarako erregistratutako neurketak batez bestekatzen ditu. Neurtutako zuhaitzak hilabetez hilabete desberdinak izan daitezke.</string>
+    <string name="growth_counts">%1$d altuera-neurketak · %2$d diametro-neurketak</string>
+    <string name="getting_started">Hasiera</string>
 </resources>

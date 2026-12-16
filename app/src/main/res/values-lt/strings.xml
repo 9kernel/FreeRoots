@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofono leidimas yra nepasiekiamas.</string>
     <string name="backup_audio">Įtraukti garso pastabas</string>
     <string name="details">Daugiau sodinimo detalių</string>
+    <string name="group_water_schedule">Planuokite pasirinktų medžių laistymą</string>
+    <string name="group_water_record">Pridėti laistymo žurnalo įrašus pasirinktiems medžiams</string>
+    <string name="group_water_explain">Tai pakeičia kiekvieno pasirinkto medžio laistymo tvarkaraštį. Esami žurnalo įrašai išsaugomi.</string>
+    <string name="group_water_confirm">Patvirtinkite, kad visi pasirinkti medžiai buvo pabarstyti. Kiekvienas medis gaus savo žurnalo įrašą.</string>
+    <string name="water_per_tree">Vanduo vienam medžiui</string>
+    <string name="growth_by_species">Augimo matavimai pagal rūšis</string>
+    <string name="growth_mean_height">Mėnesio vidutinis aukštis</string>
+    <string name="growth_mean_diameter">Mėnesio vidutinis skersmuo</string>
+    <string name="growth_mean_explain">Kiekvienas mėnuo vidutiniškai matuojamas pagal šios rūšies išmatuotus duomenis, todėl išmatuoti medžiai gali skirtis.</string>
+    <string name="growth_counts">%1$d aukščio matavimai · %2$d skersmens matavimai</string>
+    <string name="getting_started">Pradedant darbą</string>
 </resources>

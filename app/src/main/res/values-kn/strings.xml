@@ -312,4 +312,15 @@
     <string name="audio_denied">ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಲಭ್ಯವಿಲ್ಲ.</string>
     <string name="backup_audio">ಆಡಿಯೊ ಟಿಪ್ಪಣಿಗಳನ್ನು ಒಳಗೊಂಡಿರು</string>
     <string name="details">ಹೆಚ್ಚುವರಿ ವಿವರಗಳು</string>
+    <string name="group_water_schedule">ಆಯ್ದ ಮರಗಳಿಗೆ ನೀರುಣಿಸುವಿಕೆಯನ್ನು ಶಿಫಾರಸು ಮಾಡು</string>
+    <string name="group_water_record">ಆಯ್ದ ಮರಗಳಿಗೆ ನೀರಾವರಿ ದಿನಚರಿ ನಮೂದುಗಳನ್ನು ಸೇರಿಸಿ</string>
+    <string name="group_water_explain">ಇದು ಆಯ್ಕೆ ಮಾಡಲಾದ ಪ್ರತಿಯೊಂದು ಮರದ ನೀರಾವರಿ ಶಿಫಾರಸ್ಸನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ. ಹಾಲಿ ಇರುವ ದಿನಚರಿಯಲ್ಲಿನ ನಮೂದುಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="group_water_confirm">ಆಯ್ಕೆ ಮಾಡಲಾದ ಪ್ರತಿಯೊಂದು ಮರವನ್ನೂ ನೀರು ಹಾಕಲಾಗಿದೆಯೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ಪ್ರತಿಯೊಂದು ಮರವೂ ತನ್ನದೇ ಆದ ದಿನಚರಿಯನ್ನು ಪಡೆಯುತ್ತದೆ.</string>
+    <string name="water_per_tree">ಮರಕ್ಕೆ ನೀರು</string>
+    <string name="growth_by_species">ಜಾತಿಗಳ ಆಧಾರದ ಮೇಲೆ ಬೆಳೆವಣಿಗೆಯ ಅಳತೆ</string>
+    <string name="growth_mean_height">ತಿಂಗಳ ಸರಾಸರಿ ಎತ್ತರ</string>
+    <string name="growth_mean_diameter">ತಿಂಗಳಿನ ಸರಾಸರಿ ಅಗಲ</string>
+    <string name="growth_mean_explain">ಪ್ರತಿ ತಿಂಗಳು ಈ ಜಾತಿಯ ದಾಖಲಾದ ಅಳತೆಗಳನ್ನು ಸರಾಸರಿಗೊಳಿಸುತ್ತದೆ. ಅಳತೆ ಮಾಡಲಾದ ಮರಗಳು ತಿಂಗಳುಗಳ ನಡುವೆ ಭಿನ್ನವಾಗಿರಬಹುದು.</string>
+    <string name="growth_counts">%1$d ಎತ್ತರ ಅಳತೆಗಳು · %2$d ಅಕ್ಷಾಂಶಗಳು:</string>
+    <string name="getting_started">ಆರಂಭಿಸುತ್ತಿದೆ</string>
 </resources>

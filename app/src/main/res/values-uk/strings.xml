@@ -312,4 +312,15 @@
     <string name="audio_denied">Дозволи на використання мікрофона недоступні.</string>
     <string name="backup_audio">Включити аудіо нотатки</string>
     <string name="details">Додаткові відомості про посадку</string>
+    <string name="group_water_schedule">Розклад поливу для вибраних дерев</string>
+    <string name="group_water_record">Додати записи журналу поливу для вибраних дерев</string>
+    <string name="group_water_explain">Цей пункт замінить розклад поливу для кожного з вибраних дерев. Існуючі записи журналу буде збережено.</string>
+    <string name="group_water_confirm">Підтверджує, що всі вибрані дерева було полито. Кожне дерево отримає власний запис журналу.</string>
+    <string name="water_per_tree">Вода на дерево</string>
+    <string name="growth_by_species">Вимірювання зростання за видами</string>
+    <string name="growth_mean_height">Середня висота за місяць</string>
+    <string name="growth_mean_diameter">Середній місячний діаметр</string>
+    <string name="growth_mean_explain">Кожен місяць показує середнє значення записаних вимірювань для цього виду. Виміряні дерева можуть відрізнятися між місяцями.</string>
+    <string name="growth_counts">%1$d вимірювання висоти · %2$d вимірювання діаметра</string>
+    <string name="getting_started">Почати</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Микрофонго уруксат жок.</string>
     <string name="backup_audio">Аудио жазуулар</string>
     <string name="details">Дагы бир маалымат</string>
+    <string name="group_water_schedule">Белгиленген дарактарды сугаруу убактысын белгилөө</string>
+    <string name="group_water_record">Тандалган дарактар үчүн сугаруу журналынын жазууларын кошуу</string>
+    <string name="group_water_explain">Бул тандалган ар бир даракты сугаруу графикин алмаштырат. Бар болгон журнал жазуулары сакталат.</string>
+    <string name="group_water_confirm">Бардык тандалган дарактар сугарылганын текшерүү. Ар бир даракка өздүк журнал жазуу берилет.</string>
+    <string name="water_per_tree">Суу бир дарак үчүн</string>
+    <string name="growth_by_species">Өсүү өлчөмү түрлөр боюнча</string>
+    <string name="growth_mean_height">Айлык орточо бийиктик</string>
+    <string name="growth_mean_diameter">Айлык орточо диаметр</string>
+    <string name="growth_mean_explain">Ар бир ай үчүн бул түр үчүн катталган өлчөөлөр орточо эсептелет. Өлчөнгөн дарак айлардын ортосунда айырмаланып турушу мүмкүн.</string>
+    <string name="growth_counts">%1$d бийиктик өлчөмү · %2$d диаметри</string>
+    <string name="getting_started">Баштоо</string>
 </resources>

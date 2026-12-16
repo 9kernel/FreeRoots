@@ -312,4 +312,15 @@
     <string name="audio_denied">Hljóðnemaheimild er ekki tiltæk.</string>
     <string name="backup_audio">Inniheldur hljóðskýringar</string>
     <string name="details">Meira gróðursetningu upplýsingar</string>
+    <string name="group_water_schedule">Skipuleggja vökvun fyrir valin tré</string>
+    <string name="group_water_record">Bæta við vökva dagbók færslur fyrir valin tré</string>
+    <string name="group_water_explain">Þetta kemur í stað vökvunaráætlunar fyrir hvert valið tré. Núverandi dagbókarfærslur eru geymdar.</string>
+    <string name="group_water_confirm">Staðfesta að öll valin tré hafi verið vökvuð. Hvert tré fær sína eigin dagbók.</string>
+    <string name="water_per_tree">Vatn á tré</string>
+    <string name="growth_by_species">Vöxtur mælingar eftir tegundum</string>
+    <string name="growth_mean_height">Mánaðarleg meðalhæð</string>
+    <string name="growth_mean_diameter">Mánaðarleg meðalþvermál</string>
+    <string name="growth_mean_explain">Hver mánuður er meðaltal mælinga fyrir þessa tegund og geta trén verið mismunandi milli mánaða.</string>
+    <string name="growth_counts">%1$d Hæð mælingar · %2$d Mælingar á þvermáli</string>
+    <string name="getting_started">Byrjað</string>
 </resources>

@@ -50,6 +50,7 @@ jobs:
           FREEROOTS_ACCEPT_ANDROID_LICENSES: '1'
         run: |
           scripts/setup-environment.sh
+          source scripts/local-env.sh
           scripts/validate-translations.sh
           version_code=$((200000 + GITHUB_RUN_NUMBER))
           ./gradlew test lint detekt :app:assembleRelease :app:bundleRelease \
@@ -58,7 +59,7 @@ jobs:
           mkdir -p dist/release
           cp app/build/outputs/apk/release/app-release.apk "dist/release/freeroots-${FREEROOTS_RELEASE_VERSION}.apk"
           cp app/build/outputs/bundle/release/app-release.aab "dist/release/freeroots-${FREEROOTS_RELEASE_VERSION}.aab"
-          apksigner verify --verbose --print-certs "dist/release/freeroots-${FREEROOTS_RELEASE_VERSION}.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "dist/release/freeroots-${FREEROOTS_RELEASE_VERSION}.apk"
           jarsigner -verify "dist/release/freeroots-${FREEROOTS_RELEASE_VERSION}.aab"
           (cd dist/release && sha256sum ./* > SHA256SUMS)
       - name: Publish release assets on GitHub

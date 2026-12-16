@@ -312,4 +312,15 @@
     <string name="audio_denied">A mikrofon engedélye nem érhető el.</string>
     <string name="backup_audio">Hangjegyzetek hozzáadása</string>
     <string name="details">További ültetési részletek</string>
+    <string name="group_water_schedule">Öntözés ütemezése a kiválasztott fákhoz</string>
+    <string name="group_water_record">Öntözési naplóbejegyzések hozzáadása a kiválasztott fákhoz</string>
+    <string name="group_water_explain">Ez felülírja az egyes kiválasztott fák öntözési ütemezését. A meglévő naplóbejegyzések megmaradnak.</string>
+    <string name="group_water_confirm">Ellenőrizze, hogy minden kiválasztott fát öntözött-e. Minden fa saját naplóbejegyzést kap.</string>
+    <string name="water_per_tree">Víz fánként</string>
+    <string name="growth_by_species">Növekedési mérések fajonként</string>
+    <string name="growth_mean_height">Havi átlagos magasság</string>
+    <string name="growth_mean_diameter">Havi átlagos átmérő</string>
+    <string name="growth_mean_explain">Minden hónapban átlagolja a mért értékeket, a mért fák hónapról hónapra eltérhetnek.</string>
+    <string name="growth_counts">%1$d Magasságmérés · %2$d Átmérő mérések</string>
+    <string name="getting_started">Kezdéshez szükséges információk</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Àwọn ìkúndùǹ míḱrí́tì kò wa ní àwọn.</string>
     <string name="backup_audio">Fi àwọn àmì-ìwé àìgbọ́n pamọ́</string>
     <string name="details">Àwọn Àwọn Àkọ́lé</string>
+    <string name="group_water_schedule">Àwọn ààtòjọ-ètò ìṣàmúlò-ètò fún àwọn ìyẹ̀wò tí a yàn</string>
+    <string name="group_water_record">Fi àwọn àgbèwọlé ìtàn àwọn àwọn ìṣàmúlò-ètò ìṣàfihàn pamọ́ fún àwọn ìrísí-lẹ́tà tí a yàn</string>
+    <string name="group_water_explain">Ó fi àwọn ààtò àwọn ìṣàmúlò-ètò ìṣàmúlò-ètò tí a yàn lọ́wọ́lọ́wọ́ pamọ́. Àwọn àtòjọ-ẹ̀yàn ìtàn tí wa ní pàtó.</string>
+    <string name="group_water_confirm">Ṣàfikún pé àwọn ìyẹ̀wò tí a yàn nípa. Àwọn ìyẹ̀wò tókan nípa àwọn àgbèwọlé ìtàn wọn.</string>
+    <string name="water_per_tree">Àwọn Ìgbà</string>
+    <string name="growth_by_species">Àwọn ìṣàmúlò-ètò ìgbàdúnró</string>
+    <string name="growth_mean_height">Ìjánu-ìṣàmúlò-ètò</string>
+    <string name="growth_mean_diameter">Àwọn àwọn àwọn àwọn àwọn àwọn àwọn</string>
+    <string name="growth_mean_explain">Oṣu kọkanla kan kọ́pọ̀ àwọn ìṣàmúlò-ètò tí a kọ̀kọ́ fún irúgbin yìí. Àwọn ẹ̀yàn tí a kọ́pọ̀ lè yatọ láti inú oṣù.</string>
+    <string name="growth_counts">%1$d àwọn ìṣàmúlò-ètò ìgà · %2$d àwọn ìṣàmúlò-ètò ìwọ̀n</string>
+    <string name="getting_started">Ìṣàfilọ́lẹ̀</string>
 </resources>

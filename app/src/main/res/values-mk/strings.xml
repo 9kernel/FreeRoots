@@ -312,4 +312,15 @@
     <string name="audio_denied">Дозволата за микрофонот не е достапна.</string>
     <string name="backup_audio">Вклучи аудио белешки</string>
     <string name="details">Повеќе детали за садењето</string>
+    <string name="group_water_schedule">Закажи наводнување за избраните дрвја</string>
+    <string name="group_water_record">Додај записи во дневник за наводнување за избраните дрвја</string>
+    <string name="group_water_explain">Ова го заменува распоредот за наводнување на секое избрано дрво. Постоечките записи во дневникот се задржуваат.</string>
+    <string name="group_water_confirm">Потврди дека секое избрано дрво е напоено. Секое дрво ќе добие свој внес во дневник.</string>
+    <string name="water_per_tree">Вода по дрво</string>
+    <string name="growth_by_species">Список на видови на алги</string>
+    <string name="growth_mean_height">Просечна висина</string>
+    <string name="growth_mean_diameter">Месечен просек</string>
+    <string name="growth_mean_explain">Секој месец ги пресметува просечниот број на мерењата за овој вид. Измерените дрвја може да се разликуваат помеѓу месеците.</string>
+    <string name="growth_counts">%1$d висина %2$d дијаметар</string>
+    <string name="getting_started">Започнување</string>
 </resources>

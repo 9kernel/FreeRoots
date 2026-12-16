@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofoon regte is nie beskikbaar nie.</string>
     <string name="backup_audio">Sluit oudio-notas in</string>
     <string name="details">Meer plantdetails</string>
+    <string name="group_water_schedule">Skeduleer water vir gekose bome</string>
+    <string name="group_water_record">Voeg waterjoernaal inskrywings by vir gekose bome</string>
+    <string name="group_water_explain">Hierdie vervang die water skedule van elke gekose boom. Bestaande dagboek inskrywings word gehou.</string>
+    <string name="group_water_confirm">Bevestig wat elke gekose boom was watered. Elke boom sal ontvang sy eie dagboek inskrywing.</string>
+    <string name="water_per_tree">Water per boom</string>
+    <string name="growth_by_species">Groeimetings volgens spesies</string>
+    <string name="growth_mean_height">Maandelikse gemiddelde hoogte</string>
+    <string name="growth_mean_diameter">Maandelikse gemiddelde diameter</string>
+    <string name="growth_mean_explain">Elke maand gee \'n gemiddelde van die opgetekende metings vir hierdie spesie. Die gemete bome kan tussen maande verskil.</string>
+    <string name="growth_counts">%1$d hoogtemetings · %2$d Diameter</string>
+    <string name="getting_started">Begin</string>
 </resources>

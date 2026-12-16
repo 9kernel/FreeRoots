@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofonpermeso ne estas disponebla.</string>
     <string name="backup_audio">Enhavi sonajn notojn</string>
     <string name="details">Pliaj detaloj pri la planto</string>
+    <string name="group_water_schedule">Plani akvumadon por elektitaj arboj</string>
+    <string name="group_water_record">Aldoni akvo- ĵurnalajn erojn por elektitaj arboj</string>
+    <string name="group_water_explain">Tio anstataŭigas la akvoplanon de ĉiu elektita arbo. La ekzistantaj ĵurnalaj eroj estas konservitaj.</string>
+    <string name="group_water_confirm">@ info: status</string>
+    <string name="water_per_tree">Akvo por arbo</string>
+    <string name="growth_by_species">Specioj de la genro</string>
+    <string name="growth_mean_height">Alteco:</string>
+    <string name="growth_mean_diameter">Monthly average diameter</string>
+    <string name="growth_mean_explain">Ĉiu monato averaĝas la registritajn mezurojn por tiu specio. La mezurita arbo povas diferenci inter monatoj.</string>
+    <string name="growth_counts">%1$d alteco mezuroj · %2$d diametro</string>
+    <string name="getting_started">Komenco</string>
 </resources>

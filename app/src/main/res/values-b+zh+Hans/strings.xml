@@ -312,4 +312,15 @@
     <string name="audio_denied">麦克风权限不可用。</string>
     <string name="backup_audio">包括音频笔记</string>
     <string name="details">更多种植详情</string>
+    <string name="group_water_schedule">为选定的树木安排浇水</string>
+    <string name="group_water_record">为选定的树木添加浇水日志条目</string>
+    <string name="group_water_explain">这将替换每棵选定树木的浇水时间表。 现有的日志条目将保留。</string>
+    <string name="group_water_confirm">确认每棵选定的树都浇水了。 每棵树都会收到自己的日记条目。</string>
+    <string name="water_per_tree">每棵树的水量</string>
+    <string name="growth_by_species">物種生長測量</string>
+    <string name="growth_mean_height">月平均高度</string>
+    <string name="growth_mean_diameter">月平均直径</string>
+    <string name="growth_mean_explain">每个月的平均值是该物种的记录测量值。 测量的树木在不同月份可能有所不同。</string>
+    <string name="growth_counts">%1$d 高度测量 · %2$d 直径测量</string>
+    <string name="getting_started">开始使用</string>
 </resources>

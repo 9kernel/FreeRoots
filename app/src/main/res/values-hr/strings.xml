@@ -312,4 +312,15 @@
     <string name="audio_denied">Dozvola za mikrofon nije dostupna.</string>
     <string name="backup_audio">Uključivanje audio bilješki</string>
     <string name="details">Više detalja o sadnji</string>
+    <string name="group_water_schedule">Raspored zalijevanje za odabrana stabla</string>
+    <string name="group_water_record">Dodavanje unosa u dnevnik zalijevanja za odabrana stabla</string>
+    <string name="group_water_explain">Time se zamjenjuje raspored zalijevanja svakog odabranog stabla. Postojeći unos u dnevnik se zadržava.</string>
+    <string name="group_water_confirm">Potvrdite da je svako odabrano stablo zalijevano. Svako stablo će dobiti vlastiti unos u dnevnik.</string>
+    <string name="water_per_tree">Voda po stablu</string>
+    <string name="growth_by_species">Mjerenje rasta po vrstama</string>
+    <string name="growth_mean_height">Mjesečna prosječna visina</string>
+    <string name="growth_mean_diameter">Mjesečni prosječni promjer</string>
+    <string name="growth_mean_explain">Svaki mjesec se prosjekuje zabilježena mjerenja za ovu vrstu, a izmjerena stabla mogu se razlikovati između mjeseci.</string>
+    <string name="growth_counts">%1$d Mjerenje visine · %2$d Mjerenja promjera</string>
+    <string name="getting_started">Početak rada</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">माइक्रोफोन अनुमति उपलब्ध छैन ।</string>
     <string name="backup_audio">अडियो द्रष्टब्य समावेश गर्नुहोस्</string>
     <string name="details">थप रोपण विवरण</string>
+    <string name="group_water_schedule">चयन गरिएका रूखहरूका लागि पानी दिन समय तालिकाबद्ध गर्नुहोस्</string>
+    <string name="group_water_record">चयन गरिएका वृक्षका लागि पानी हाल्ने जर्नल प्रविष्टि थप्नुहोस्</string>
+    <string name="group_water_explain">यसले प्रत्येक चयन गरिएको वृक्षको पानी दिनको तालिका प्रतिस्थापन गर्दछ । अवस्थित जर्नल प्रविष्टि राखिन्छ ।</string>
+    <string name="group_water_confirm">प्रत्येक चयन गरिएको ट्रीलाई पानी दिइएको छ भन्ने यकीन गर्नुहोस् । प्रत्येक ट्रीले यसको आफ्नै जर्नल प्रविष्टि प्राप्त गर्नेछ ।</string>
+    <string name="water_per_tree">प्रति वृक्ष पानी</string>
+    <string name="growth_by_species">प्रजातिद्वारा वृद्धि मापन</string>
+    <string name="growth_mean_height">मासिक औसत उचाइ</string>
+    <string name="growth_mean_diameter">मासिक औसत व्यास</string>
+    <string name="growth_mean_explain">प्रत्येक महिनाले यो प्रजातिका लागि रेकर्ड गरिएको मापनको औसत गर्दछ । मापन गरिएको वृक्ष महिनाहरू बीच फरक हुन सक्छ ।</string>
+    <string name="growth_counts">%1$d उचाइ मापन · %2$d व्यास मापनहरू</string>
+    <string name="getting_started">सुरुआत गर्दै</string>
 </resources>

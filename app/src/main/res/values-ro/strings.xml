@@ -312,4 +312,15 @@
     <string name="audio_denied">Permisiunea de microfon este indisponibilă.</string>
     <string name="backup_audio">Includeți note audio</string>
     <string name="details">Mai multe detalii despre plantare</string>
+    <string name="group_water_schedule">Programați udarea pentru copacii selectați</string>
+    <string name="group_water_record">Adăugați intrări în jurnalul de udare pentru copacii selectați</string>
+    <string name="group_water_explain">Acest lucru înlocuiește programul de udare al fiecărui copac selectat. Înregistrările existente din jurnal sunt păstrate.</string>
+    <string name="group_water_confirm">Confirmați că fiecare copac selectat a fost udat. Fiecare copac va primi propria intrare în jurnal.</string>
+    <string name="water_per_tree">Apă pe copac</string>
+    <string name="growth_by_species">Măsurători de creștere pe specii</string>
+    <string name="growth_mean_height">Înălțimea medie lunară</string>
+    <string name="growth_mean_diameter">Diametru mediu lunar</string>
+    <string name="growth_mean_explain">Fiecare lună este o medie a măsurătorilor înregistrate pentru această specie, iar copacii măsurați pot diferi de la o lună la alta.</string>
+    <string name="growth_counts">%1$d Măsurători de înălțime · %2$d Măsurători de diametru</string>
+    <string name="getting_started">Cum să începeți</string>
 </resources>

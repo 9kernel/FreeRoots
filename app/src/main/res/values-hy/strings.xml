@@ -312,4 +312,15 @@
     <string name="audio_denied">Միկրոֆոնի թույլտվությունը հասանելի չէ։</string>
     <string name="backup_audio">Առաջարկված ձայնային նշումներ</string>
     <string name="details">Ավելի շատ մանրամասներ</string>
+    <string name="group_water_schedule">Ընտրված ծառերի ջրման ժամանակացույցը</string>
+    <string name="group_water_record">Ընտրված ծառերի համար ջրման օրագրի գրառումներ ավելացնել</string>
+    <string name="group_water_explain">Սա փոխարինում է յուրաքանչյուր ընտրված ծառի ջրման ժամանակացույցը։ Կանոնավոր գրառումները պահպանվում են։</string>
+    <string name="group_water_confirm">Պարզել, որ ընտրված բոլոր ծառերը ջրվել են։ Յուրաքանչյուր ծառ կստանա իր սեփական օրագրի գրառումը։</string>
+    <string name="water_per_tree">Ջուր յուրաքանչյուր ծառի համար</string>
+    <string name="growth_by_species">Ծաղկման չափումները տեսակների համաձայն</string>
+    <string name="growth_mean_height">Մեկ ամսվա միջին բարձրությունը</string>
+    <string name="growth_mean_diameter">Օրվա սկիզբ</string>
+    <string name="growth_mean_explain">Յուրաքանչյուր ամիս հաշվարկվում է այս տեսակի համար գրանցված չափումների միջինը։ Մոտավորապես հաշվարկված ծառերը կարող են տարբերվել ամիսների ընթացքում։</string>
+    <string name="growth_counts">%1$d բարձրության չափումներ · %2$d Չափման ձև</string>
+    <string name="getting_started">Առաջարկում</string>
 </resources>

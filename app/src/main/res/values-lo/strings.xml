@@ -312,4 +312,15 @@
     <string name="audio_denied">ບໍ່ມີ​ສິດ​ເຂົ້າ​ເຖິງ​ໄມໂຄຣໂຟນ</string>
     <string name="backup_audio">ລວມ​ເອົາ​ຂໍ້​ຄວາມ​ສຽງ</string>
     <string name="details">ລາຍລະອຽດການປູກ</string>
+    <string name="group_water_schedule">ວາງ​ແຜນ​ການ​ຕົ້ມ​ນ້ຳ​ສຳລັບ​ຕົ້ນ​ໄມ້​ທີ່​ໄດ້​ເລືອກName</string>
+    <string name="group_water_record">ເພີ່ມ​ລາຍການ​ບັນທຶກ​ການ​ຕົ້ມ​ນ້ຳ​ສຳລັບ​ຕົ້ນ​ໄມ້​ທີ່​ໄດ້​ເລືອກ</string>
+    <string name="group_water_explain">ຕົວເລືອກ​ນີ້​ຈະ​ປ່ຽນ​ເວລາ​ໃຫ້​ນ້ຳ​ຂອງ​ຕົ້ນ​ໄມ້​ທີ່​ໄດ້​ເລືອກ​ໄວ້​ທຸກ​ຕົ້ນ. ລາຍການ​ບັນທຶກ​ປະຈຳວັນ​ທີ່​ມີ​ຢູ່​ແລ້ວ ຈະ​ຖືກ​ຮັກສາ​ໄວ້.</string>
+    <string name="group_water_confirm">ຍອມຮັບ​ວ່າ​ໄດ້​ໃຫ້​ນ້ຳ​ແກ່​ຕົ້ນ​ໄມ້​ທີ່​ໄດ້​ເລືອກ​ໄວ້​ແລ້ວ​ທຸກ​ຕົ້ນ. ຕົ້ນ​ໄມ້​ແຕ່ລະ​ຕົ້ນ​ຈະ​ໄດ້ຮັບ​ລາຍການ​ບັນທຶກ​ຂອງ​ຕົນ​ເອງ.</string>
+    <string name="water_per_tree">ນໍ້າຕໍ່ຕົ້ນໄມ້</string>
+    <string name="growth_by_species">ຂະໜາດການເຕີບໂຕໂດຍປະເພດ</string>
+    <string name="growth_mean_height">ສູງ​ສະເລ່ຍ​ຕໍ່​ເດືອນ</string>
+    <string name="growth_mean_diameter">ເສັ້ນຜ່າສູນກາງ​ສະເລ່ຍ​ຂອງ​ເດືອນ</string>
+    <string name="growth_mean_explain">ແຕ່ລະເດືອນ​ແມ່ນ​ສະເລ່ຍ​ການ​ວັດແທກ​ທີ່​ບັນທຶກ​ໄວ້​ສຳລັບ​ຊະນິດ​ນີ້. ຕົ້ນໄມ້​ທີ່​ໄດ້​ວັດແທກ​ສາມາດ​ແຕກຕ່າງ​ກັນ​ລະຫວ່າງ​ເດືອນ​ໄດ້.</string>
+    <string name="growth_counts">%1$d ການວັດແທກຄວາມສູງ · %2$d ເສັ້ນຜ່າສູນກາງ</string>
+    <string name="getting_started">ເລີ່ມ</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Η άδεια μικροφώνου δεν είναι διαθέσιμη.</string>
     <string name="backup_audio">Συμπερίληψη σημειώσεων ήχου</string>
     <string name="details">Περισσότερες λεπτομέρειες φύτευσης</string>
+    <string name="group_water_schedule">Προγραμματίστε το πότισμα για επιλεγμένα δέντρα</string>
+    <string name="group_water_record">Προσθήκη καταχωρήσεων ημερολογίου ποτίσματος για επιλεγμένα δέντρα</string>
+    <string name="group_water_explain">Αυτό αντικαθιστά το πρόγραμμα ποτίσματος για κάθε επιλεγμένο δέντρο. Οι υπάρχουσες καταχωρήσεις στο ημερολόγιο διατηρούνται.</string>
+    <string name="group_water_confirm">Επιβεβαιώστε ότι κάθε επιλεγμένο δέντρο έχει ποτιστεί.Κάθε δέντρο θα λάβει τη δική του καταχώρηση στο ημερολόγιο.</string>
+    <string name="water_per_tree">Νερό ανά δέντρο</string>
+    <string name="growth_by_species">Μετρήσεις ανάπτυξης ανά είδος</string>
+    <string name="growth_mean_height">Μηνιαίο μέσο ύψος</string>
+    <string name="growth_mean_diameter">Μηνιαία μέση διάμετρος</string>
+    <string name="growth_mean_explain">Κάθε μήνας υπολογίζει τον μέσο όρο των μετρήσεων που έχουν καταγραφεί για το συγκεκριμένο είδος.</string>
+    <string name="growth_counts">%1$d μετρήσεις ύψους · %2$d Μετρήσεις διαμέτρου αγωγών</string>
+    <string name="getting_started">Ξεκινώντας από τώρα</string>
 </resources>

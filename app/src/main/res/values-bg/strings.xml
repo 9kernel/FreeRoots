@@ -312,4 +312,15 @@
     <string name="audio_denied">Разрешението за микрофон е недостъпно.</string>
     <string name="backup_audio">Включване на аудио бележки</string>
     <string name="details">Повече подробности за засаждането</string>
+    <string name="group_water_schedule">График на поливане за избрани дървета</string>
+    <string name="group_water_record">Добавяне на записи в дневника за поливане за избрани дървета</string>
+    <string name="group_water_explain">Това замества графика за поливане на всяко избрано дърво. Съществуващите записи в дневника се запазват.</string>
+    <string name="group_water_confirm">Потвърдете, че всяко избрано дърво е било напоено.Всяко дърво ще получи свой собствен запис в дневника.</string>
+    <string name="water_per_tree">Вода на дърво</string>
+    <string name="growth_by_species">Измервания на растежа по видове</string>
+    <string name="growth_mean_height">Средна месечна височина</string>
+    <string name="growth_mean_diameter">Месечен среден диаметър</string>
+    <string name="growth_mean_explain">Всеки месец се усредняват записаните измервания за този вид, като измерените дървета могат да се различават между месеците.</string>
+    <string name="growth_counts">%1$d измервания на височината · %2$d Измервания на диаметъра</string>
+    <string name="getting_started">Как да започнем</string>
 </resources>

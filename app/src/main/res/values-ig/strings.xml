@@ -312,4 +312,15 @@
     <string name="audio_denied">Ikikere maka microphone adịghị.</string>
     <string name="backup_audio">Tinye ụda n\'ihe nchọgharị</string>
     <string name="details">Ndesịta ozi ndị ọzọ</string>
+    <string name="group_water_schedule">Nhazi mmiri maka mkpụrụ osisi ahụ a họọrọ</string>
+    <string name="group_water_record">Tinye nbanye jọọgín mmiri maka mkpụrụ osisi ahụ a họọrọ</string>
+    <string name="group_water_explain">Nke a na-akpụgharị oge mmezi mmiri nke ọbụla tree a họọrọ. A na-echekwa ndesịta ozi ndị dị ugbua.</string>
+    <string name="group_water_confirm">Nkwenye na ọbụla tree a họọrọ a na-ewere mmiri. Tree ọbụla ga-enweta ndesịta ozi ya.</string>
+    <string name="water_per_tree">mmiri kwa osisi</string>
+    <string name="growth_by_species">Nhazi mmepe site na ụdị</string>
+    <string name="growth_mean_height">Ogo nke ọnwa</string>
+    <string name="growth_mean_diameter">Mọnọdụ</string>
+    <string name="growth_mean_explain">Oge ọbụla na-emezigharị ihenhọrọ ndị ahụ echekwara maka ụdị a. Ụdị osisi ndị a na-emezigharị nwere ike ịdị iche n\'etiti ọnwa.</string>
+    <string name="growth_counts">%1$d ·Nkebi nke elu %2$d Diamita</string>
+    <string name="getting_started">N\'amalite</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Dovoljenje za mikrofon ni na voljo.</string>
     <string name="backup_audio">Vključi zvočne opombe</string>
     <string name="details">Več podrobnosti o sajenju</string>
+    <string name="group_water_schedule">Načrtujte zalivanje za izbrana drevesa</string>
+    <string name="group_water_record">Dodajanje vnosov v dnevnik zalivanja za izbrana drevesa</string>
+    <string name="group_water_explain">To nadomesti urnik zalivanja za vsako izbrano drevo. Obstoječi vnosi v dnevnik se ohranijo.</string>
+    <string name="group_water_confirm">Potrdite, da je bilo vsako izbrano drevo zalito. Vsako drevo bo prejelo svoj dnevniški vnos.</string>
+    <string name="water_per_tree">Voda na drevo</string>
+    <string name="growth_by_species">Meritve rasti po vrstah</string>
+    <string name="growth_mean_height">Mesečna povprečna višina</string>
+    <string name="growth_mean_diameter">Mesečni povprečni premer</string>
+    <string name="growth_mean_explain">Vsak mesec je povprečje zabeleženih meritev za to vrsto, izmerjena drevesa pa se lahko med meseci razlikujejo.</string>
+    <string name="growth_counts">%1$d Meritve višine · %2$d Meritve premera</string>
+    <string name="getting_started">Kako začeti</string>
 </resources>

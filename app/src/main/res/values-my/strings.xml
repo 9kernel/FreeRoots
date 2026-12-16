@@ -312,4 +312,15 @@
     <string name="audio_denied">မိုက်ခရိုဖုန်း ခွင့်ပြုချက် မရရှိပါ</string>
     <string name="backup_audio">အသံမှတ်စုများထည့်ပါ</string>
     <string name="details">ပိုပြီးစိုက်ပျိုးအသေးစိတ်</string>
+    <string name="group_water_schedule">ရွေးချယ်ထားသောအပင်များအတွက်ရေလောင်းခြင်းကိုစနစ်တကျလုပ်ပါ</string>
+    <string name="group_water_record">ရွေးချယ်ထားသောအပင်များအတွက်ရေလောင်းခြင်းဂျာနယ်ဝင်ရောက်မှုထည့်ပါ</string>
+    <string name="group_water_explain">ရွေးချယ်ထားသော သစ်ပင်တိုင်း၏ ရေပေးဝေမှု အစီအစဉ်ကို အစားထိုးသည်။ လက်ရှိရှိသော ဂျာနယ် မှတ်တမ်းများ သိမ်းဆည်းထားသည်။</string>
+    <string name="group_water_confirm">ရွေးချယ်ထားသော သစ်ပင်တိုင်းကို ရေလောင်းခဲ့ကြောင်းသေချာစေပါ။ သစ်ပင်တိုင်းသည် ၎င်း၏ကိုယ်ပိုင်ဂျာနယ်ဝင်ရောက်မှုကို ရရှိလိမ့်မည်။</string>
+    <string name="water_per_tree">သစ်ပင်တစ်ပင်လျှင် ရေ</string>
+    <string name="growth_by_species">မျိုးစိတ်များအလိုက် ကြီးထွားမှု တိုင်းတာမှုများ</string>
+    <string name="growth_mean_height">လစဉ်ပျမ်းမျှအမြင့်</string>
+    <string name="growth_mean_diameter">လစဉ်ပျမ်းမျှအချင်း</string>
+    <string name="growth_mean_explain">တစ်ခုချင်းစီကိုလအတွက်ဤမျိုးစိတ်များအတွက်မှတ်တမ်းတင်တိုင်းတာမှုပျမ်းမျှ. တိုင်းတာအပင်များလအကြားကွဲပြားခြားနားနိုင်ပါတယ်.</string>
+    <string name="growth_counts">%1$d အမြင့်တိုင်းတာခြင်း · %2$d အချင်းတိုင်းတာ</string>
+    <string name="getting_started">စတင်ခြင်း</string>
 </resources>

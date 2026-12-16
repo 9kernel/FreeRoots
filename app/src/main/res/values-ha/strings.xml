@@ -312,4 +312,15 @@
     <string name="audio_denied">QFileDialog</string>
     <string name="backup_audio">@ action</string>
     <string name="details">@ action</string>
+    <string name="group_water_schedule">Shirya ruwan sha ga itatuwan da aka zãɓa</string>
+    <string name="group_water_record">Ƙara shigarwar jaridu na ruwa ga itãcen da aka zãɓa</string>
+    <string name="group_water_explain">Wannan zai maye gurbin shirin shayar da ruwa na kowace itãciya da aka zãɓa. An riƙe shigarwar jarida da ke akwai.</string>
+    <string name="group_water_confirm">QDialogButtonBox</string>
+    <string name="water_per_tree">waters_ world- class. kgm</string>
+    <string name="growth_by_species">QPrintPreviewDialog</string>
+    <string name="growth_mean_height">Median monthly height</string>
+    <string name="growth_mean_diameter">@ item: inlistbox</string>
+    <string name="growth_mean_explain">A kowace wata ana auna adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin adadin ada</string>
+    <string name="growth_counts">%1$d · %2$d diameter measurements</string>
+    <string name="getting_started">@ action</string>
 </resources>

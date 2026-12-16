@@ -312,4 +312,15 @@
     <string name="audio_denied">اجازه میکروفون موجود نیست.</string>
     <string name="backup_audio">شامل یادداشت‌های صوتی</string>
     <string name="details">جزئيات بيشتري در مورد کاشت</string>
+    <string name="group_water_schedule">زمان‌بندی آبیاری برای درختان برگزیده</string>
+    <string name="group_water_record">افزودن مدخلهای روزنامه آبیاری برای درختان برگزیده</string>
+    <string name="group_water_explain">این ، زمان‌بندی آبیاری هر درخت برگزیده را جایگزین می‌کند. مدخلهای موجود روزنامه نگه داشته می‌شوند.</string>
+    <string name="group_water_confirm">تأیید اینکه هر درخت برگزیده آب داده شده است. هر درخت مدخل روزنامه خود را دریافت می‌کند.</string>
+    <string name="water_per_tree">آب به ازای هر درخت</string>
+    <string name="growth_by_species">اندازه‌گیری رشد بر اساس گونه‌ها</string>
+    <string name="growth_mean_height">میانگین ارتفاع ماهانه</string>
+    <string name="growth_mean_diameter">قطر متوسط ماهانه</string>
+    <string name="growth_mean_explain">هر ماه میانگین اندازه‌گیری‌های ثبت شده برای این گونه را نشان می‌دهد. درختان اندازه‌گیری شده ممکن است بین ماهها متفاوت باشند.</string>
+    <string name="growth_counts">%1$d اندازه‌گیری‌های ارتفاع %2$d اندازه‌گیری‌های قطر</string>
+    <string name="getting_started">شروع</string>
 </resources>

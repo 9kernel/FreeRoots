@@ -312,4 +312,15 @@
     <string name="audio_denied">മൈക്രോഫോണ്‍ അനുമതി ലഭ്യമല്ല.</string>
     <string name="backup_audio">ഓഡിയോ കുറിപ്പുകള്‍ ഉള്‍പ്പെടുത്തുക</string>
     <string name="details">കൂടുതല്‍ വിവരങ്ങള്‍</string>
+    <string name="group_water_schedule">തെരഞ്ഞെടുത്ത വൃക്ഷങ്ങള്‍ക്കു് വെള്ളം നല്‍കുന്നതിനുള്ള സമയക്രമം</string>
+    <string name="group_water_record">തെരഞ്ഞെടുത്ത വൃക്ഷങ്ങള്‍ക്കു് ജേര്‍ണല്‍ എന്‍ട്രികള്‍ ചേര്‍ക്കുക</string>
+    <string name="group_water_explain">തെരഞ്ഞെടുത്ത ഓരോ മരത്തിനും വെള്ളം കൊടുക്കാനുള്ള ക്രമീകരണം മാറ്റി എഴുതുന്നു. നിലവിലുള്ള ജേര്‍ണല്‍ എന്‍ട്രികള്‍ സൂക്ഷിക്കുന്നു.</string>
+    <string name="group_water_confirm">തെരഞ്ഞെടുത്ത എല്ലാ വൃക്ഷങ്ങളും വെള്ളം കുടിച്ചിട്ടുണ്ടെന്ന് ഉറപ്പു വരുത്തുക. ഓരോ വൃക്ഷത്തിനും അവയുടെ സ്വന്തം ജേര്‍ണല്‍ എന്‍ട്രി ലഭിക്കും.</string>
+    <string name="water_per_tree">ഒരു മരത്തിന് വെള്ളം</string>
+    <string name="growth_by_species">ഇംഗ്ലീഷ് വിലാസം species</string>
+    <string name="growth_mean_height">മാസംതോറും ശരാശരി ഉയരം</string>
+    <string name="growth_mean_diameter">മാസം</string>
+    <string name="growth_mean_explain">ഈ സസ്യവര്‍ഗ്ഗത്തിനായി രേഖപ്പെടുത്തിയിട്ടുള്ള തോതുകള്‍ ഓരോ മാസവും ശരാശരിയായി കാണിക്കുന്നു. തോതുകള്‍ വ്യത്യസ്തമാവാം.</string>
+    <string name="growth_counts">%1$d ഉയരം അളക്കുക %2$d ദ്രവ്യം</string>
+    <string name="getting_started">തുടങ്ങുന്നു</string>
 </resources>

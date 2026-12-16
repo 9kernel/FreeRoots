@@ -312,4 +312,15 @@
     <string name="audio_denied">Povolenie mikrofónu nie je k dispozícii.</string>
     <string name="backup_audio">Zahrnutie zvukových poznámok</string>
     <string name="details">Viac informácií o výsadbe</string>
+    <string name="group_water_schedule">Naplánujte zavlažovanie pre vybrané stromy</string>
+    <string name="group_water_record">Pridanie záznamov do denníka zavlažovania pre vybrané stromy</string>
+    <string name="group_water_explain">Tým sa nahradí plán zavlažovania každého vybraného stromu. Existujúce záznamy v denníku sa zachovávajú.</string>
+    <string name="group_water_confirm">Potvrďte, že každý vybraný strom bol poliaty. Každý strom dostane vlastný záznam v denníku.</string>
+    <string name="water_per_tree">Voda na strom</string>
+    <string name="growth_by_species">Meranie rastu podľa druhov</string>
+    <string name="growth_mean_height">Mesačná priemerná výška</string>
+    <string name="growth_mean_diameter">Mesačný priemer</string>
+    <string name="growth_mean_explain">Každý mesiac sa vypočíta priemer zaznamenaných meraní pre tento druh. Stromy sa môžu medzi mesiacmi líšiť.</string>
+    <string name="growth_counts">%1$d Meranie výšky · %2$d Meranie priemeru</string>
+    <string name="getting_started">Ako začať</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">மைக்ரோபோன் அனுமதி கிடைக்கவில்லை.</string>
     <string name="backup_audio">ஒலி குறிப்புகளை சேர்</string>
     <string name="details">மேலும் விதைப்பதற்கான விவரங்கள்</string>
+    <string name="group_water_schedule">தேர்ந்தெடுக்கப்பட்ட மரங்களுக்கு நீர் பாய்ச்சலை திட்டமிடு</string>
+    <string name="group_water_record">தேர்ந்தெடுக்கப்பட்ட மரங்களுக்கு நீர் பாய்ச்சல் பதிவுகளை சேர்</string>
+    <string name="group_water_explain">இது ஒவ்வொரு தேர்ந்தெடுக்கப்பட்ட மரத்தின் நீர் பாய்ச்சல் நேரத்தை மாற்றுகிறது. ஏற்கனவே உள்ள நாள்காட்டி உள்ளீடுகள் காக்கப்படும்.</string>
+    <string name="group_water_confirm">ஒவ்வொரு தேர்ந்தெடுக்கப்பட்ட மரமும் தண்ணீர் ஊற்றப்பட்டுள்ளதா என்பதை உறுதிசெய். ஒவ்வொரு மரமும் அதன் சொந்த தினசரி உள்ளீட்டை பெறும்.</string>
+    <string name="water_per_tree">மரத்திற்கு தண்ணீர்</string>
+    <string name="growth_by_species">இனங்களின் வளர்ச்சி அளவீடுகள்</string>
+    <string name="growth_mean_height">மாத சராசரி உயரம்</string>
+    <string name="growth_mean_diameter">மாத சராசரி அகலம்</string>
+    <string name="growth_mean_explain">ஒவ்வொரு மாதமும் இந்த வகைக்கான பதிவு செய்யப்பட்ட அளவீடுகளின் சராசரியை காட்டுகிறது. அளவிடப்பட்ட மரங்கள் மாதங்களுக்கு இடையே மாறுபடலாம்.</string>
+    <string name="growth_counts">%1$d உயரம் அளவீடுகள் %2$d அகலம் அளவீடுகள்</string>
+    <string name="getting_started">துவங்கு</string>
 </resources>

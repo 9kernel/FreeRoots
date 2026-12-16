@@ -14,6 +14,9 @@ import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
@@ -21,6 +24,58 @@ import java.util.zip.ZipOutputStream
 class InventoryIntegrationTest {
     private val context get() = ApplicationProvider.getApplicationContext<android.app.Application>()
     private fun database() = Room.inMemoryDatabaseBuilder(context, InventoryDatabase::class.java).build()
+
+    @Test fun growthSeriesUsesCurrentMeasurementsAndSeparatesSpecies() = runBlocking {
+        database().inTest { database ->
+            val dao = database.inventory()
+            val oak = Tree(name = "Oak", scientific = "Quercus alba")
+            val secondOak = Tree(name = "Oak 2", scientific = "Quercus alba")
+            val pine = Tree(name = "Pine", common = "Pine")
+            dao.saveTrees(listOf(oak, secondOak, pine))
+            val time = LocalDate.parse("2026-06-10").atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val original = CareEvent(treeId = oak.id, kind = EventKind.MEASUREMENT, timestamp = time, heightCm = 10.0)
+            dao.addEvents(listOf(original, original.copy(id = newId(), corrects = original.id, heightCm = 20.0),
+                CareEvent(treeId = secondOak.id, kind = EventKind.MEASUREMENT, timestamp = time, heightCm = 40.0, diameterCm = 4.0),
+                CareEvent(treeId = pine.id, kind = EventKind.MEASUREMENT, timestamp = time, heightCm = 100.0)))
+            assertEquals(setOf("Quercus alba", "Pine"), dao.growthSpecies(0).toSet())
+            val month = dao.growthMonths("Quercus alba", 0).single()
+            assertEquals("2026-06", month.month)
+            assertEquals(30.0, requireNotNull(month.meanHeight), 0.0)
+            assertEquals(2, month.heightCount)
+            assertEquals(4.0, requireNotNull(month.meanDiameter), 0.0)
+            assertEquals(1, month.diameterCount)
+        }
+        Unit
+    }
+
+    @Test fun groupWateringPreservesHistoryAndRejectsInvalidSelections() = runBlocking {
+        database().inTest { database ->
+            val dao = database.inventory()
+            val first = Tree(name = "First")
+            val second = Tree(name = "Second")
+            val archived = Tree(name = "Archived", archived = true)
+            dao.saveTrees(listOf(first, second, archived))
+            val note = CareEvent(treeId = first.id, kind = EventKind.NOTE, notes = "Original")
+            dao.add(note)
+            val schedule = GroupWateringSchedule(LocalDate.parse("2026-12-16"), 3, 5.0,
+                LocalDate.parse("2027-01-01"), LocalTime.of(8, 0), 1)
+            assertTrue(runCatching { database.scheduleGroupWatering(setOf(first.id, archived.id), schedule) }.isFailure)
+            assertNull(dao.tree(first.id)?.nextWater)
+            database.scheduleGroupWatering(setOf(first.id, second.id), schedule)
+            assertEquals("2026-12-16", dao.tree(first.id)?.nextWater)
+            assertEquals(5.0, requireNotNull(dao.tree(second.id)?.litres), 0.0)
+            val timestamp = LocalDate.parse("2026-12-17").atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            assertTrue(runCatching { database.recordGroupWatering(setOf(first.id, "missing"), timestamp, 2.0, "") }.isFailure)
+            assertEquals(0, dao.waterTotals().count)
+            database.recordGroupWatering(setOf(first.id, second.id), timestamp, 2.0, "Field visit")
+            assertEquals(2, dao.waterTotals().count)
+            assertEquals(4.0, dao.waterTotals().litres, 0.0)
+            assertEquals("2026-12-20", dao.tree(first.id)?.nextWater)
+            assertEquals("2026-12-20", dao.tree(second.id)?.nextWater)
+            assertTrue(dao.events(first.id, null, null, 0).any { it.id == note.id })
+        }
+        Unit
+    }
 
     @Test fun relationalInventorySearchAndJournal() = runBlocking {
         database().inTest { database ->

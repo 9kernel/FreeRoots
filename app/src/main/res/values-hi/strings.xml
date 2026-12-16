@@ -312,4 +312,15 @@
     <string name="audio_denied">माइक्रोफोन अनुमतियाँ उपलब्ध नहीं हैं.</string>
     <string name="backup_audio">ऑडियो नोट्स शामिल करें</string>
     <string name="details">अधिक जानकारी के लिए देखें</string>
+    <string name="group_water_schedule">चयनित पेड़ों के लिए सिंचाई की समय सारणी</string>
+    <string name="group_water_record">चयनित पेड़ों के लिए पानी देने की दैनिकी प्रविष्टियाँ जोड़ें</string>
+    <string name="group_water_explain">यह प्रत्येक चयनित वृक्ष के पानी देने के समय सारणी को बदलता है. मौज़ूदा दैनिकी प्रविष्टियाँ बनाए रखी जाती हैं.</string>
+    <string name="group_water_confirm">पुष्टि करें कि प्रत्येक चयनित पेड़ को पानी दिया गया है. प्रत्येक पेड़ को अपनी दैनिकी प्रविष्टि प्राप्त होगी.</string>
+    <string name="water_per_tree">प्रति वृक्ष पानी</string>
+    <string name="growth_by_species">वृक्षों की प्रजातियों की सूची</string>
+    <string name="growth_mean_height">मासिक औसत ऊंचाई</string>
+    <string name="growth_mean_diameter">मासिक औसत व्यास</string>
+    <string name="growth_mean_explain">प्रत्येक माह इस प्रजाति के लिए रिकॉर्ड किए गए मापों का औसत है. मापे गए पेड़ महीनों के बीच भिन्न हो सकते हैं.</string>
+    <string name="growth_counts">%1$d ऊंचाई माप · %2$d व्यास माप</string>
+    <string name="getting_started">प्रारंभ हो रहा है</string>
 </resources>

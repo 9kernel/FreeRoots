@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofoni ruhusa haipatikani.</string>
     <string name="backup_audio">Kujumuisha maelezo ya sauti</string>
     <string name="details">Zaidi ya maelezo ya kupanda</string>
+    <string name="group_water_schedule">Ratiba ya kumwagilia kwa ajili ya miti iliyochaguliwa</string>
+    <string name="group_water_record">Ongeza maji entries gazeti kwa miti iliyochaguliwa</string>
+    <string name="group_water_explain">Hii badala ya maji ratiba ya kila mti kuchaguliwa. Entries zilizopo gazeti ni kuhifadhiwa.</string>
+    <string name="group_water_confirm">Kuthibitisha kwamba kila mti kuchaguliwa alikuwa maji. Kila mti kupokea entries yake mwenyewe gazeti.</string>
+    <string name="water_per_tree">Maji kwa mti</string>
+    <string name="growth_by_species">Ukuaji vipimo kwa aina</string>
+    <string name="growth_mean_height">wastani wa kila mwezi urefu</string>
+    <string name="growth_mean_diameter">Mwezi wastani kipenyo</string>
+    <string name="growth_mean_explain">Kila mwezi wastani wa vipimo kumbukumbu kwa ajili ya aina hii. miti kupima inaweza kutofautiana kati ya miezi.</string>
+    <string name="growth_counts">%1$d urefu vipimo · %2$d kipenyo vipimo</string>
+    <string name="getting_started">Kuanza</string>
 </resources>

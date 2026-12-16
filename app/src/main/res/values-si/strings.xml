@@ -312,4 +312,15 @@
     <string name="audio_denied">මයික්‍රෆෝන අවසර නොමැත.</string>
     <string name="backup_audio">ශ්‍රව්‍ය සටහන් ඇතුළත් කරන්න</string>
     <string name="details">තව වගා විස්තර</string>
+    <string name="group_water_schedule">තෝරාගත් ගස් සඳහා ජලය සැලසුම්</string>
+    <string name="group_water_record">තෝරාගත් ගස් සඳහා ජල සටහන් ඇතුළත් කිරීම් එක් කරන්න</string>
+    <string name="group_water_explain">මෙය එක් එක් තෝරාගත් ගස සඳහා ජල සැපයුම් සටහන ප්‍රතිස්ථාපනය කරයි. දැනට ඇති ජර්නල් ඇතුළත් කිරීම් රඳවා තබයි.</string>
+    <string name="group_water_confirm">තෝරාගත් සෑම ගසක්ම ජලය දුන් බව තහවුරු කරන්න. සෑම ගසක්ම එහිම ජර්නල් ඇතුළත් කිරීමක් ලැබේ.</string>
+    <string name="water_per_tree">ගහකට වතුර</string>
+    <string name="growth_by_species">විශේෂය අනුව වර්ධනය මිනුම්</string>
+    <string name="growth_mean_height">මාසික සාමාන්ය උස</string>
+    <string name="growth_mean_diameter">මාසික සාමාන්ය විෂ්කම්භය</string>
+    <string name="growth_mean_explain">සෑම මාසයකම මෙම විශේෂය සඳහා වාර්තා මිනුම් සාමාන්ය. මැන ගස් මාස අතර වෙනස් විය හැක.</string>
+    <string name="growth_counts">%1$d උස මිනුම් · %2$d විෂ්කම්භය මිනුම්</string>
+    <string name="getting_started">ආරම්භ කිරීම</string>
 </resources>

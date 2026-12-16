@@ -312,4 +312,15 @@
     <string name="audio_denied">L\'autorizzazione del microfono non è disponibile.</string>
     <string name="backup_audio">Includere note audio</string>
     <string name="details">Più dettagli di piantagione</string>
+    <string name="group_water_schedule">Programma l\'irrigazione per gli alberi selezionati</string>
+    <string name="group_water_record">Aggiungere voci di diario di irrigazione per gli alberi selezionati</string>
+    <string name="group_water_explain">Questo sostituisce il programma di irrigazione di ogni albero selezionato. Le voci di diario esistenti vengono mantenute.</string>
+    <string name="group_water_confirm">Conferma che ogni albero selezionato sia stato annaffiato. Ogni albero riceverà la propria voce di diario.</string>
+    <string name="water_per_tree">Acqua per albero</string>
+    <string name="growth_by_species">Misure di crescita per specie</string>
+    <string name="growth_mean_height">Altezza media mensile</string>
+    <string name="growth_mean_diameter">Diametro medio mensile</string>
+    <string name="growth_mean_explain">Ogni mese fa la media delle misure registrate per questa specie, gli alberi misurati possono variare da mese a mese.</string>
+    <string name="growth_counts">%1$d Misure di altezza · %2$d Misure di diametro</string>
+    <string name="getting_started">Come iniziare</string>
 </resources>

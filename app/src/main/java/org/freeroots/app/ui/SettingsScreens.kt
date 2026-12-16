@@ -162,8 +162,22 @@ internal fun MainActivity.settingsScreen() {
 
 internal fun MainActivity.helpScreen() {
     page(R.string.help) { dashboard() }
+    button(R.string.getting_started) { gettingStarted { helpScreen() } }
     paragraph(getString(R.string.about_text))
     paragraph(getString(R.string.education))
     paragraph(getString(R.string.compass_help))
     paragraph(getString(R.string.restore_explain))
+}
+
+internal fun MainActivity.gettingStarted(returnTo: () -> Unit = { dashboard() }) {
+    page(R.string.getting_started) { returnTo() }
+    paragraph(getString(R.string.dashboard_subtitle))
+    paragraph(getString(R.string.about_text))
+    subheading(R.string.trees)
+    paragraph(getString(R.string.education))
+    button(R.string.add_tree, primary = true) { treeEditor(returnTo = { dashboard() }) }
+    subheading(R.string.backup)
+    paragraph(getString(R.string.restore_explain))
+    button(R.string.backup) { backupScreen() }
+    button(R.string.home) { dashboard() }
 }

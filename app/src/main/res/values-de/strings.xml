@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofonberechtigung ist nicht verfügbar.</string>
     <string name="backup_audio">Audionotizen einschließen</string>
     <string name="details">Mehr Pflanzdetails</string>
+    <string name="group_water_schedule">Planen Sie die Bewässerung für ausgewählte Bäume</string>
+    <string name="group_water_record">Bewässerungsjournal-Einträge für ausgewählte Bäume hinzufügen</string>
+    <string name="group_water_explain">Dies ersetzt den Bewässerungsplan für jeden ausgewählten Baum. Bestehende Journaleinträge bleiben erhalten.</string>
+    <string name="group_water_confirm">Bestätigen Sie, dass jeder ausgewählte Baum bewässert wurde. Jeder Baum erhält einen eigenen Journaleintrag.</string>
+    <string name="water_per_tree">Wasser pro Baum</string>
+    <string name="growth_by_species">Wachstumsmessungen nach Arten</string>
+    <string name="growth_mean_height">Monatliche durchschnittliche Höhe</string>
+    <string name="growth_mean_diameter">Monatlicher mittlerer Durchmesser</string>
+    <string name="growth_mean_explain">Jeder Monat bildet den Mittelwert der gemessenen Messungen für diese Art. Die gemessenen Bäume können zwischen den Monaten variieren.</string>
+    <string name="growth_counts">%1$d Höhenmessungen · %2$d Durchmessermessungen und -messung</string>
+    <string name="getting_started">Erste Schritte</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Nid yw caniatâd y microffon ar gael.</string>
     <string name="backup_audio">Cynnwys nodiadau sain</string>
     <string name="details">Mwy o fanylion plannu</string>
+    <string name="group_water_schedule">Trefnlennu dŵr ar gyfer coed a ddewiswyd</string>
+    <string name="group_water_record">Ychwanegu cofnodion cylchgrawn dŵr ar gyfer coed a ddewiswyd</string>
+    <string name="group_water_explain">Mae hyn yn amnewid y trefnlen yfed ar gyfer pob coeden ddewisiedig. Cedwir cofnodion y cylchlythyr cyfredol.</string>
+    <string name="group_water_confirm">Cadarnhau bod pob coeden ddewisiedig wedi ei dŵr. Bydd pob coeden yn derbyn ei chofnod diwrnodiadur ei hun.</string>
+    <string name="water_per_tree">Dŵr y goeden</string>
+    <string name="growth_by_species">Mesuriadau twf yn ôl rhywogaeth</string>
+    <string name="growth_mean_height">Uchder canolig misol</string>
+    <string name="growth_mean_diameter">Cyfartaledd lled mis</string>
+    <string name="growth_mean_explain">Mae pob mis yn cyfrifo\' r cyfartaledd o fesurau a gofnodwyd ar gyfer y rhywogaeth yma. Gall y coed a fesurir amrywio rhwng misoedd.</string>
+    <string name="growth_counts">%1$d mesuriadau uchder · %2$d mesuriadau diamedr</string>
+    <string name="getting_started">Dechrau</string>
 </resources>

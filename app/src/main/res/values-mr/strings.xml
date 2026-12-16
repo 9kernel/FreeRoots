@@ -312,4 +312,15 @@
     <string name="audio_denied">मायक्रोफोन परवानगी उपलब्ध नाही.</string>
     <string name="backup_audio">ऑडिओ टिपण्णी समाविष्ट करा</string>
     <string name="details">अधिक माहितीसाठी पहा</string>
+    <string name="group_water_schedule">निवडलेल्या वृक्ष करीता पाणी पुरवठा कार्यक्रम निश्चित करा</string>
+    <string name="group_water_record">निवडलेल्या वृक्ष करीता पाण्याने भरण्याचे नोंदणी जोडा</string>
+    <string name="group_water_explain">याने निवडलेले प्रत्येक वृक्ष करीता पाण्याची शिफारस बदलविली जाते. वर्तमान दैनंदिनी नोंदणी ठेवली जाते.</string>
+    <string name="group_water_confirm">प्रत्येक निवडलेले वृक्ष पाण्याने भरले गेले आहे याची खात्री करा. प्रत्येक वृक्षास स्वतःचे जर्नल नोंदणी प्राप्त होईल.</string>
+    <string name="water_per_tree">झाडामागे पाणी</string>
+    <string name="growth_by_species">वृक्षांची वाढ वेगवेगळी असते.</string>
+    <string name="growth_mean_height">महिन्यातील सरासरी उंची</string>
+    <string name="growth_mean_diameter">महिन्याचे सरासरी व्यास</string>
+    <string name="growth_mean_explain">प्रत्येक महिन्यात या प्रजातीसाठी नोंदविलेले मोजणीचे सरासरी असते. मोजलेले वृक्ष महिन्यांमधे भिन्न असू शकतात.</string>
+    <string name="growth_counts">%1$d उंची मोजणी · %2$d व्यास मोजणी</string>
+    <string name="getting_started">सुरू करत आहे</string>
 </resources>

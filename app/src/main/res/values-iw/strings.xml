@@ -312,4 +312,15 @@
     <string name="audio_denied">רשות המיקרופון אינה זמינה.</string>
     <string name="backup_audio">הוספת הודעות אודיו</string>
     <string name="details">פרטים נוספים על השתל.</string>
+    <string name="group_water_schedule">לוח זמנים להשקיה של עצים שנבחרו</string>
+    <string name="group_water_record">הוסף רשימות יומן השקיה לעצים הנבחרים</string>
+    <string name="group_water_explain">זה מחליף את לוח הזמנים של ההשקיה של כל עץ שנבחר. רשימות היומן הקיימות נשמרו.</string>
+    <string name="group_water_confirm">אישר שכל עץ שנבחר הושקע. כל עץ יקבל רשומה משל עצמו ביומן.</string>
+    <string name="water_per_tree">מים לכל עץ</string>
+    <string name="growth_by_species">מדידות גדילה לפי מינים</string>
+    <string name="growth_mean_height">גובה ממוצע חודשי</string>
+    <string name="growth_mean_diameter">קוטר ממוצע חודשי</string>
+    <string name="growth_mean_explain">כל חודש ממוצע את המדדים הרשומים עבור המין הזה העצים שנמדדו יכולים להשתנות בין חודשים.</string>
+    <string name="growth_counts">%1$d מדידות גובה %2$d מדידות קוטר</string>
+    <string name="getting_started">התחלה</string>
 </resources>

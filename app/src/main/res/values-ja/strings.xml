@@ -312,4 +312,15 @@
     <string name="audio_denied">マイクの許可がありません。</string>
     <string name="backup_audio">オーディオメモを含める</string>
     <string name="details">植え付けの詳細</string>
+    <string name="group_water_schedule">選択した木の水やりをスケジュール</string>
+    <string name="group_water_record">選択した木のための水やり日記エントリを追加</string>
+    <string name="group_water_explain">これは選択した木の水やりスケジュールを置き換えます。既存の日記エントリは保持されます。</string>
+    <string name="group_water_confirm">選択したすべての木に水をやったことを確認します。それぞれの木は独自の日記エントリを受け取ります。</string>
+    <string name="water_per_tree">木当たりの水量</string>
+    <string name="growth_by_species">種別別成長測定</string>
+    <string name="growth_mean_height">月平均高度</string>
+    <string name="growth_mean_diameter">月平均直径</string>
+    <string name="growth_mean_explain">各月はこの種の記録された測定値の平均値です。測定された木は月ごとに異なる可能性があります。</string>
+    <string name="growth_counts">%1$d 身長測定 %2$d 直径の測定</string>
+    <string name="getting_started">始める</string>
 </resources>

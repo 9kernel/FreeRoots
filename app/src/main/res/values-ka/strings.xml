@@ -312,4 +312,15 @@
     <string name="audio_denied">მიკროფონის უფლება არ არსებობს.</string>
     <string name="backup_audio">აუდიო ჩანაწერების ჩართვა</string>
     <string name="details">ოჲგვფვ ევრალთ ჱა ჱაჟაზეანვრჲ</string>
+    <string name="group_water_schedule">მონიშნული ხეების დასვენების დაგეგმვა</string>
+    <string name="group_water_record">მონიშნული ხეების ჟურნალის ჩანაწერების დამატება</string>
+    <string name="group_water_explain">ეს ყველა მონიშნული ხის დასველების გრაფიკს ჩაანაცვლებს. არსებული ჟურნალის ჩანაწერები რჩება.</string>
+    <string name="group_water_confirm">დადასტურება, რომ ყველა მონიშნული ხე დამუშავებულია. ყოველი ხე მიიღებს თავის ჟურნალის ჩანაწერს.</string>
+    <string name="water_per_tree">გჲეა ნა ეპგჲ</string>
+    <string name="growth_by_species">ზრდის მაჩვენებლები სახეობების მიხედვით</string>
+    <string name="growth_mean_height">თვე</string>
+    <string name="growth_mean_diameter">თვე</string>
+    <string name="growth_mean_explain">ყოველი თვე ამ სახეობისთვის ჩაწერილი ზომების საშუალოა. ზომული ხეები შეიძლება თვეებს შორის განსხვავდებოდეს.</string>
+    <string name="growth_counts">%1$d სიმაღლის ზომები · %2$d დიამეტრი</string>
+    <string name="getting_started">დაწყება</string>
 </resources>

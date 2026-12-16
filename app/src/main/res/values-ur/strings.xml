@@ -312,4 +312,15 @@
     <string name="audio_denied">مائیکرو فون اجازت نامہ دستیاب نہیں ہے.</string>
     <string name="backup_audio">آڈیو نوٹ شامل کریں</string>
     <string name="details">زیادہ پلانٹنگ تفصیلات</string>
+    <string name="group_water_schedule">منتخب درختوں کے ليے پانی پلان کريں</string>
+    <string name="group_water_record">منتخب درختوں کے لیے پانی دینے کے جرنل انٹرے شامل کریں</string>
+    <string name="group_water_explain">یہ ہر منتخب درخت کے پانی دینے کے شیڈول کو بدلتا ہے. موجودہ جرنل انٹرے محفوظ رکھے جاتے ہیں.</string>
+    <string name="group_water_confirm">اس کا تائيد کريں کہ ہر منتخب درخت کو پانی دیا جا چکا هے ہر درخت کو اس کا اپنا جريجريل انٹرے ملے گا</string>
+    <string name="water_per_tree">ہر درخت پر پانی</string>
+    <string name="growth_by_species">نسلوں کے مطابق توسيع کا اندازہ</string>
+    <string name="growth_mean_height">ماہانہ اوسط بلندی</string>
+    <string name="growth_mean_diameter">ماہانہ اوسط قطر</string>
+    <string name="growth_mean_explain">ہر ميں اس قسم کے ليے رکا ڑ کيے گئے ميں نے کا اوسط ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں ميں مي</string>
+    <string name="growth_counts">%1$d بلندي %2$d قطر</string>
+    <string name="getting_started">شروع</string>
 </resources>

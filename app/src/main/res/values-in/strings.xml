@@ -312,4 +312,15 @@
     <string name="audio_denied">Keizinan mikrofon tidak tersedia.</string>
     <string name="backup_audio">Termasuk catatan audio</string>
     <string name="details">Lebih banyak rincian penanaman</string>
+    <string name="group_water_schedule">Jadwal pengairan untuk pohon yang dipilih</string>
+    <string name="group_water_record">Tambahkan entri jurnal pengairan untuk pohon yang dipilih</string>
+    <string name="group_water_explain">Ini menggantikan jadwal pengairan dari setiap pohon yang dipilih. Entri jurnal yang ada akan dipertahankan.</string>
+    <string name="group_water_confirm">Konfirmasi bahwa setiap pohon yang dipilih telah diberi air. Setiap pohon akan menerima entri jurnalnya sendiri.</string>
+    <string name="water_per_tree">Air per pohon</string>
+    <string name="growth_by_species">Pengukuran pertumbuhan menurut spesies</string>
+    <string name="growth_mean_height">Tinggi rata-rata bulanan</string>
+    <string name="growth_mean_diameter">Diameter rata-rata bulanan</string>
+    <string name="growth_mean_explain">Setiap bulan rata-rata pengukuran yang tercatat untuk spesies ini. Pohon yang diukur dapat berbeda antara bulan.</string>
+    <string name="growth_counts">%1$d pengukuran tinggi · %2$d diameter measurements</string>
+    <string name="getting_started">Memulai</string>
 </resources>

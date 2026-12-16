@@ -30,6 +30,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import org.freeroots.app.R
 import org.freeroots.app.data.*
 import org.freeroots.app.databinding.ActivityMainBinding
@@ -51,6 +52,7 @@ class MainActivity : AppCompatActivity() {
     internal lateinit var binding: ActivityMainBinding
     internal val content get() = binding.content
     private var currentJob: Job? = null
+    private var pageGeneration = 0
     private var backAction: (() -> Unit)? = null
     internal var currentTab = R.string.home
     private var positionCallback: ((Location) -> Unit)? = null
@@ -124,6 +126,18 @@ class MainActivity : AppCompatActivity() {
         })
         val tab = savedInstanceState?.getInt("tab") ?: if (intent.getBooleanExtra("agenda", false)) R.string.agenda else R.string.home
         openTab(tab)
+        val onboarding = getSharedPreferences("onboarding", MODE_PRIVATE)
+        if (savedInstanceState == null && tab == R.string.home && !onboarding.getBoolean("seen", false)) {
+            val initialPage = pageGeneration
+            lifecycleScope.launch {
+                val empty = dao.inventorySize().first() == 0
+                if (!empty) onboarding.edit().putBoolean("seen", true).apply()
+                else if (pageGeneration == initialPage) {
+                    onboarding.edit().putBoolean("seen", true).apply()
+                    gettingStarted()
+                }
+            }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -155,6 +169,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     internal fun page(@StringRes title: Int, previous: (() -> Unit)? = null) {
+        pageGeneration++
         currentJob?.cancel()
         screenCleanup?.invoke()
         screenCleanup = null

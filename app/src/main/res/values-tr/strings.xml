@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofon izni mevcut değil.</string>
     <string name="backup_audio">Sesli notları dahil et</string>
     <string name="details">Daha fazla bitki yetiştirme detayları</string>
+    <string name="group_water_schedule">Seçili ağaçlar için sulama programla</string>
+    <string name="group_water_record">Seçili ağaçlar için sulama günlüğü girdileri ekle</string>
+    <string name="group_water_explain">Bu, seçilen her ağacın sulama planının yerine geçer. Mevcut günlüğün girdileri korunur.</string>
+    <string name="group_water_confirm">Seçili her ağacın sulanmış olduğunu doğrulayın. Her ağaç kendi günlüğüne girecektir.</string>
+    <string name="water_per_tree">Ağaç başına su</string>
+    <string name="growth_by_species">Türlere göre büyüme ölçümleri</string>
+    <string name="growth_mean_height">Aylık ortalama yükseklik</string>
+    <string name="growth_mean_diameter">Aylık ortalama çapı</string>
+    <string name="growth_mean_explain">Her ay bu tür için kaydedilen ölçümlerin ortalamasını gösterir. Ölçülen ağaçlar aylar arasında farklılık gösterebilir.</string>
+    <string name="growth_counts">%1$d yükseklik ölçümleri · %2$d çap ölçümleri</string>
+    <string name="getting_started">Başlamak</string>
 </resources>

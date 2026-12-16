@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofonbehörighet är inte tillgänglig.</string>
     <string name="backup_audio">Inkludera ljudanteckningar</string>
     <string name="details">Fler planteringsdetaljer</string>
+    <string name="group_water_schedule">Schemalägg vattning för utvalda träd</string>
+    <string name="group_water_record">Lägg till bevattningsdagboksposter för valda träd</string>
+    <string name="group_water_explain">Detta ersätter vattningsschemat för varje valt träd. Befintliga journalposter behålls.</string>
+    <string name="group_water_confirm">Kontrollera att alla valda träd vattnades. Varje träd får sin egen journalpost.</string>
+    <string name="water_per_tree">Vatten per träd</string>
+    <string name="growth_by_species">Tillväxtmätningar efter art</string>
+    <string name="growth_mean_height">Månadsmedelhöjd</string>
+    <string name="growth_mean_diameter">Månadsmedeldiameter</string>
+    <string name="growth_mean_explain">Varje månad är ett genomsnitt av de registrerade mätningarna för denna art, de träd som mäts kan skilja sig mellan månaderna.</string>
+    <string name="growth_counts">%1$d höjdmätningar · %2$d Mätningar av diameter</string>
+    <string name="getting_started">Komma igång med</string>
 </resources>

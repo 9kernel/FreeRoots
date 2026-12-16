@@ -312,4 +312,15 @@
     <string name="audio_denied">Không có quyền micro.</string>
     <string name="backup_audio">Để lại ghi chú</string>
     <string name="details">Chi tiết trồng thêm</string>
+    <string name="group_water_schedule">Lịch tưới nước cho cây đã chọn</string>
+    <string name="group_water_record">Thêm mục ghi nhật ký tưới nước cho cây đã chọn</string>
+    <string name="group_water_explain">Điều này thay thế lịch tưới nước của mỗi cây đã chọn. Các mục ngày báo hiện có sẽ được giữ lại.</string>
+    <string name="group_water_confirm">Kiểm tra xem tất cả cây đã chọn đã được tưới nước. Mỗi cây sẽ nhận được mục ghi nhật ký riêng của nó.</string>
+    <string name="water_per_tree">Nước cho mỗi cây</string>
+    <string name="growth_by_species">Sự phát triển đo bằng loài</string>
+    <string name="growth_mean_height">Chiều cao trung bình hàng tháng</string>
+    <string name="growth_mean_diameter">Đường kính trung bình hàng tháng</string>
+    <string name="growth_mean_explain">Mỗi tháng tính trung bình các đo đạc ghi lại cho loài này. Các cây đo đạc có thể khác nhau giữa các tháng.</string>
+    <string name="growth_counts">%1$d Đo chiều cao %2$d Đường kính đo</string>
+    <string name="getting_started">Bắt đầu</string>
 </resources>

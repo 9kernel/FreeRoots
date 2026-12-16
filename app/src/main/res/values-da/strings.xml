@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofontilladelse er ikke tilgængelig.</string>
     <string name="backup_audio">Medtag lydnoter</string>
     <string name="details">Flere plantningsdetaljer</string>
+    <string name="group_water_schedule">Planlæg vanding af udvalgte træer</string>
+    <string name="group_water_record">Tilføj vandings journalposter for udvalgte træer</string>
+    <string name="group_water_explain">Dette erstatter vandingsplanen for hvert valgt træ. Eksisterende journalposter bevares.</string>
+    <string name="group_water_confirm">Bekræft, at hvert valgt træ er blevet vandet, og hvert træ vil få sin egen journalpost.</string>
+    <string name="water_per_tree">Vand pr. træ</string>
+    <string name="growth_by_species">Vækstmålinger efter art</string>
+    <string name="growth_mean_height">Månedlig gennemsnitshøjde</string>
+    <string name="growth_mean_diameter">Månedlig gennemsnitsdiameter</string>
+    <string name="growth_mean_explain">Hver måned er gennemsnittet af de registrerede målinger for denne art, og de målte træer kan variere fra måned til måned.</string>
+    <string name="growth_counts">%1$d højdemålinger · %2$d Målinger af diameter</string>
+    <string name="getting_started">Sådan kommer du i gang</string>
 </resources>

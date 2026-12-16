@@ -312,4 +312,15 @@
     <string name="audio_denied">માઇક્રોફોન પરવાનગી ઉપલબ્ધ નથી.</string>
     <string name="backup_audio">ઓડિયો નોંધો સમાવો</string>
     <string name="details">વધુ છોડવાની વિગતો</string>
+    <string name="group_water_schedule">પસંદ કરેલ વૃક્ષો માટે પાણી આપવાનું સમયપત્રક</string>
+    <string name="group_water_record">પસંદ કરેલ વૃક્ષો માટે પાણી આપવાની જર્ની પ્રવેશોને ઉમેરો</string>
+    <string name="group_water_explain">આ દરેક પસંદ કરેલ વૃક્ષના પાણી આપવાના સમયપત્રકને બદલે છે. હાલની જર્ની પ્રવેશોને રાખવામાં આવે છે.</string>
+    <string name="group_water_confirm">ખાતરી કરો કે દરેક પસંદ કરેલ વૃક્ષને પાણી આપવામાં આવ્યું હતું. દરેક વૃક્ષ પોતાની જ પોતાની જર્ની પ્રવેશ મેળવશે.</string>
+    <string name="water_per_tree">વૃક્ષ પ્રતિ પાણી</string>
+    <string name="growth_by_species">પ્રજાતિઓ દ્વારા વૃદ્ધિ માપન</string>
+    <string name="growth_mean_height">માસિક સરેરાશ ઊંચાઈ</string>
+    <string name="growth_mean_diameter">માસિક સરેરાશ વ્યાસ</string>
+    <string name="growth_mean_explain">દરેક મહિનો આ પ્રજાતિ માટે રેકોર્ડ થયેલ માપનનો સરેરાશ છે. માપાયેલ વૃક્ષો મહિનાઓ વચ્ચે અલગ હોઈ શકે છે.</string>
+    <string name="growth_counts">%1$d ઊંચાઈ માપન · %2$d પરિમાણો</string>
+    <string name="getting_started">શરૂઆત કરી રહ્યા છીએ</string>
 </resources>

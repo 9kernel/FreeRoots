@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofona atļauja nav pieejama.</string>
     <string name="backup_audio">Iekļaut audio piezīmes</string>
     <string name="details">Vairāk stādīšanas detaļu</string>
+    <string name="group_water_schedule">Plānojiet laistīšanu izvēlētiem kokiem</string>
+    <string name="group_water_record">Pievienot laistīšanas žurnāla ierakstus izvēlētajiem kokiem</string>
+    <string name="group_water_explain">Tas aizstāj katra izvēlētā koka laistīšanas grafiku. Esošie žurnāla ieraksti tiek saglabāti.</string>
+    <string name="group_water_confirm">Apstipriniet, ka katrs izvēlētais koks ir laistīts. Katrs koks saņems savu žurnāla ierakstu.</string>
+    <string name="water_per_tree">Ūdens uz koku</string>
+    <string name="growth_by_species">Augšanas mērījumi pēc sugām</string>
+    <string name="growth_mean_height">Mēneša vidējais augstums</string>
+    <string name="growth_mean_diameter">Mēneša vidējais diametrs</string>
+    <string name="growth_mean_explain">Katrā mēnesī tiek aprēķināta šīs sugas reģistrēto mērījumu vidējā vērtība.</string>
+    <string name="growth_counts">%1$d Augstuma mērījumi · %2$d Diametra mērījumi</string>
+    <string name="getting_started">Darba sākšana</string>
 </resources>

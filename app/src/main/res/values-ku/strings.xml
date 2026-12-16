@@ -312,4 +312,15 @@
     <string name="audio_denied">مۆڵەتی مایکرۆفۆن لەدەستدایە</string>
     <string name="backup_audio">ئامۆژگاریەکانی دەنگ دابگرە</string>
     <string name="details">زانیاری زیاتر لەسەر دانیشتن</string>
+    <string name="group_water_schedule">کاتی ئاودان بۆ درەختە هەڵبژێردراوەکان دیاری بکە</string>
+    <string name="group_water_record">بۆ درەختە هەڵبژێردراوەکان تۆماری ڕۆژنامە زیاد بکە</string>
+    <string name="group_water_explain">ئەمە شوێنی کاتی ئاودان بۆ هەر درەختێکی هەڵبژێردراو دەگرێت. تۆمارە ڕۆژنامەییەکان دەپارێزرێن.</string>
+    <string name="group_water_confirm">دڵنیابە لەوەی کە هەموو درەختە هەڵبژێردراوەکان ئاویان پێدراوە. هەر درەختێک تۆماری ڕۆژنامەی خۆی وەردەگرێت.</string>
+    <string name="water_per_tree">ئاو بۆ هەر درەختێک</string>
+    <string name="growth_by_species">پێوانەکردنی گەشەکردن بە پێی جۆرەکان</string>
+    <string name="growth_mean_height">بەرزی مانگانە</string>
+    <string name="growth_mean_diameter">بەشی ناوەوەی مانگانە</string>
+    <string name="growth_mean_explain">هەر مانگێک ڕێژەی تۆمارکراوی پێوانە بۆ ئەم جۆرانە تۆمار دەکات. درەختە پێوانەکراوەکان لەوانەیە لە نێوان مانگەکاندا جیاواز بن.</string>
+    <string name="growth_counts">%1$d بەرزی پێوانەکان %2$d پێوانەکان</string>
+    <string name="getting_started">دەست پێکردن</string>
 </resources>

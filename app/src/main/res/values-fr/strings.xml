@@ -312,4 +312,15 @@
     <string name="audio_denied">L\'autorisation de microphone est indisponible.</string>
     <string name="backup_audio">Inclure des notes audio</string>
     <string name="details">Plus de détails de plantation</string>
+    <string name="group_water_schedule">Planifier l\'arrosage pour les arbres sélectionnés</string>
+    <string name="group_water_record">Ajouter des entrées de journal d\'arrosage pour les arbres sélectionnés</string>
+    <string name="group_water_explain">Cela remplace le programme d\'arrosage de chaque arbre sélectionné. Les entrées de journal existantes sont conservées.</string>
+    <string name="group_water_confirm">Confirmez que chaque arbre sélectionné a été arrosé. Chaque arbre recevra sa propre entrée de journal.</string>
+    <string name="water_per_tree">Eau par arbre</string>
+    <string name="growth_by_species">Mesures de croissance par espèce</string>
+    <string name="growth_mean_height">Hauteur moyenne mensuelle</string>
+    <string name="growth_mean_diameter">Diamètre moyen mensuel</string>
+    <string name="growth_mean_explain">Chaque mois fait la moyenne des mesures enregistrées pour cette espèce, les arbres mesurés pouvant varier d’un mois à l’autre.</string>
+    <string name="growth_counts">%1$d Mesures de hauteur · %2$d Mesures de diamètre</string>
+    <string name="getting_started">Comment démarrer</string>
 </resources>

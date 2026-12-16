@@ -312,4 +312,15 @@
     <string name="audio_denied">ਮਾਈਕਰੋਫੋਨ ਅਧਿਕਾਰ ਉਪਲੱਬਧ ਨਹੀਂ ਹੈ ।</string>
     <string name="backup_audio">ਆਡੀਓ ਨੋਟਿਸ ਸ਼ਾਮਲ</string>
     <string name="details">ਹੋਰ ਵੇਰਵੇ</string>
+    <string name="group_water_schedule">ਚੁਣੇ ਦਰੱਖਤਾਂ ਲਈ ਪਾਣੀ ਪਿਲਾਉਣ ਦੀ ਸ਼ੈਡਿਊਲ</string>
+    <string name="group_water_record">ਚੁਣੇ ਟਰੀ ਲਈ ਝਰਨਾ ਜਰਨਲ ਐਂਟਰੀਆਂ ਸ਼ਾਮਲ</string>
+    <string name="group_water_explain">ਇਹ ਹਰੇਕ ਚੁਣੇ ਟਰੀ ਲਈ ਪਾਣੀ ਦੇਣ ਦੀ ਸ਼ੈਡਿਊਲ ਨੂੰ ਬਦਲ ਦੇਵੇਗਾ । ਮੌਜੂਦਾ ਜਰਨਲ ਐਂਟਰੀਆਂ ਰੱਖੀਆਂ ਜਾਣਗੀਆਂ ।</string>
+    <string name="group_water_confirm">ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਹਰੇਕ ਚੁਣੇ ਟਰੀ ਨੂੰ ਪਾਣੀ ਦਿੱਤਾ ਗਿਆ ਹੈ । ਹਰੇਕ ਟਰੀ ਨੂੰ ਆਪਣੀ ਜਰਨਲ ਐਂਟਰੀ ਮਿਲੇਗੀ ।</string>
+    <string name="water_per_tree">ਪ੍ਰਤੀ ਰੁੱਖ ਪਾਣੀ</string>
+    <string name="growth_by_species">ਪ੍ਰਜਾਤੀਆਂ ਅਨੁਸਾਰ ਵਾਧੇ ਦਾ ਮਾਪ</string>
+    <string name="growth_mean_height">ਮਹੀਨਾਵਾਰ ਔਸਤ ਉਚਾਈ</string>
+    <string name="growth_mean_diameter">ਮਹੀਨਾਵਾਰ ਔਸਤ ਡਾਇਮੰਡ</string>
+    <string name="growth_mean_explain">ਹਰ ਮਹੀਨੇ ਇਸ ਕਿਸਮ ਲਈ ਰਿਕਾਰਡ ਕੀਤੇ ਮਾਪ ਦਾ ਔਸਤ ਹੈ । ਮਾਪਿਆ ਦਰੱਖਤ ਮਹੀਨਿਆਂ ਵਿੱਚ ਵੱਖਰਾ ਹੋ ਸਕਦਾ ਹੈ ।</string>
+    <string name="growth_counts">%1$d ਉਚਾਈ ਮਾਪਣ %2$d ਡਾਇਮੰਡ ਮਾਪ</string>
+    <string name="getting_started">ਸ਼ੁਰੂਆਤ</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">Permisyon mikwofòn la pa disponib.</string>
     <string name="backup_audio">Anba notifikasyon</string>
     <string name="details">Pi plis detay plantasyon</string>
+    <string name="group_water_schedule">Planifye irigasyon pou pyebwa yo chwazi</string>
+    <string name="group_water_record">Ajoute entwodiksyon jounalize irigasyon pou arbr chwazi yo</string>
+    <string name="group_water_explain">Sa a ranplase planifikasyon irigasyon pou chak pyebwa chwazi. Entries journal egziste yo rete.</string>
+    <string name="group_water_confirm">Konfirmasyon ke chak arbr chwazi a te dlo. chak arbr pral resevwa li pwòp entwodiksyon jounal li.</string>
+    <string name="water_per_tree">Water per tree</string>
+    <string name="growth_by_species">Mezi kwasans pa espès</string>
+    <string name="growth_mean_height">Altitude</string>
+    <string name="growth_mean_diameter">Dimansyon mwayèn</string>
+    <string name="growth_mean_explain">chak mwa se mwayèn nan mezire ki te reyalize pou sa a espès. arbr yo mezire ka diferan ant mwa yo.</string>
+    <string name="growth_counts">%1$d Mezire wotè · %2$d Diamètre</string>
+    <string name="getting_started">Kòmanse</string>
 </resources>

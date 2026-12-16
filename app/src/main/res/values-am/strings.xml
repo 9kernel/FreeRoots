@@ -312,4 +312,15 @@
     <string name="audio_denied">የማይክሮፎን ፈቃድ የለም</string>
     <string name="backup_audio">የድምፅ ማስታወሻዎች</string>
     <string name="details">የቀን መቁጠሪያ</string>
+    <string name="group_water_schedule">የተመረጠው ዛፍ</string>
+    <string name="group_water_record">የተመረጠው ቅደም ተከተል</string>
+    <string name="group_water_explain">ይህ የተመረጠው ዛፍ ሁሉንም የቀን መቁጠሪያውን ይለውጣል. የቀድሞው የዕለት ተዕለት ማስገባቶች ይቆያሉ.</string>
+    <string name="group_water_confirm">የተመረጠው ዛፍ ሁሉ የተጠጣ መሆኑን ያረጋግጡ። ዛፍ ሁሉ የራሱን የዕለት ተዕለት ማስገባት ያገኛል</string>
+    <string name="water_per_tree">ዛፍ</string>
+    <string name="growth_by_species">የዘርፉ መጠን</string>
+    <string name="growth_mean_height">ወርሃዊ መካከለኛ ከፍታ</string>
+    <string name="growth_mean_diameter">ወርሃዊ መካከለኛ ዲያሜትር</string>
+    <string name="growth_mean_explain">ወርውሮ ለሚገኘው ዓይነት የተመዘገቡትን መጠንዎች መካከለኛ ያሳያል. የተመዘገቡ ዛፎች በወር መካከል ሊለያዩ ይችላሉ</string>
+    <string name="growth_counts">%1$d የከፍታ መጠን %2$d ዲያሜትር</string>
+    <string name="getting_started">መጀመሪያ</string>
 </resources>

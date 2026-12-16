@@ -312,4 +312,15 @@
     <string name="audio_denied">মাইক্রোফোন ব্যবহারের অনুমতি নেই।</string>
     <string name="backup_audio">অডিও নোট অন্তর্ভুক্ত করুন</string>
     <string name="details">আরো বিস্তারিত</string>
+    <string name="group_water_schedule">নির্বাচিত গাছের জন্য পানি সরবরাহের সময়সূচি নির্ধারণ করুন</string>
+    <string name="group_water_record">নির্বাচিত গাছের জন্য জলাবদ্ধতা জর্নাল এন্ট্রি যোগ করুন</string>
+    <string name="group_water_explain">এটি প্রতিটি নির্বাচিত গাছের পানি সরবরাহের সময়সূচি প্রতিস্থাপন করবে । বর্তমানে থাকা জার্নাল এন্ট্রিগুলি সংরক্ষিত থাকবে ।</string>
+    <string name="group_water_confirm">প্রত্যেক নির্বাচিত গাছ পানি দেওয়া হয়েছে নিশ্চিত করো । প্রত্যেক গাছ তার নিজস্ব জার্নাল এন্ট্রি পাবে ।</string>
+    <string name="water_per_tree">প্রতি গাছে পানি</string>
+    <string name="growth_by_species">প্রজাতির ভিত্তিতে বৃদ্ধির পরিমাপ</string>
+    <string name="growth_mean_height">মাসিক গড় উচ্চতা</string>
+    <string name="growth_mean_diameter">মাসিক গড় ব্যাস</string>
+    <string name="growth_mean_explain">প্রতি মাসে এই প্রজাতির জন্য রেকর্ডকৃত পরিমাপের গড় মান দেখানো হয়। মাসে মাপে নেওয়া গাছগুলো ভিন্ন হতে পারে।</string>
+    <string name="growth_counts">%1$d উচ্চতা পরিমাপ · %2$d ব্যাস পরিমাপ</string>
+    <string name="getting_started">শুরু করা হচ্ছে</string>
 </resources>

@@ -312,4 +312,15 @@
     <string name="audio_denied">ไม่มีสิทธิ์ในการใช้งานไมโครโฟน</string>
     <string name="backup_audio">เพิ่มโน้ตเสียง</string>
     <string name="details">รายละเอียดการปลูก</string>
+    <string name="group_water_schedule">วางแผนการรดน้ำสำหรับต้นไม้ที่เลือกไว้</string>
+    <string name="group_water_record">เพิ่มรายการบันทึกการรดน้ำสำหรับต้นไม้ที่เลือกไว้</string>
+    <string name="group_water_explain">นี่จะแทนที่ตารางการรดน้ำของต้นไม้ที่เลือกไว้แต่ละต้น โดยจะเก็บรายการบันทึกประจำวันที่อยู่แล้วไว้</string>
+    <string name="group_water_confirm">ยืนยันว่าต้นไม้ที่เลือกไว้ทุกต้นได้ถูกให้น้ำแล้ว ต้นไม้แต่ละต้นจะได้รับบันทึกประจำวันของตนเอง</string>
+    <string name="water_per_tree">น้ำต่อต้นไม้</string>
+    <string name="growth_by_species">การวัดการเติบโตตามสายพันธุ์</string>
+    <string name="growth_mean_height">ความสูงเฉลี่ยของเดือน</string>
+    <string name="growth_mean_diameter">เส้นผ่าศูนย์กลางเฉลี่ยของเดือน</string>
+    <string name="growth_mean_explain">ทุกเดือนจะวัดค่าเฉลี่ยของการวัดที่บันทึกไว้สำหรับสายพันธุ์นี้ ต้นไม้ที่วัดได้อาจแตกต่างกันระหว่างเดือน</string>
+    <string name="growth_counts">%1$d ค่าความสูง %2$d เส้นผ่าศูนย์กลาง</string>
+    <string name="getting_started">เริ่มต้น</string>
 </resources>

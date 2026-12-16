@@ -312,4 +312,15 @@
     <string name="audio_denied">Keizinan mikrofon tidak tersedia.</string>
     <string name="backup_audio">Termasuk nota audio</string>
     <string name="details">Lebih lanjut perincian penanaman</string>
+    <string name="group_water_schedule">Jadualkan pengairan untuk pokok yang dipilih</string>
+    <string name="group_water_record">Tambahkan entri jurnal pengairan untuk pokok yang dipilih</string>
+    <string name="group_water_explain">Ini menggantikan jadual pengairan bagi setiap pokok yang dipilih. Entri jurnal sedia ada akan disimpan.</string>
+    <string name="group_water_confirm">Pastikan setiap pokok yang dipilih telah disembur. Setiap pokok akan menerima entri jurnalnya sendiri.</string>
+    <string name="water_per_tree">Air per pokok</string>
+    <string name="growth_by_species">Ukuran pertumbuhan mengikut spesies</string>
+    <string name="growth_mean_height">Tinggi purata bulanan</string>
+    <string name="growth_mean_diameter">Diameter purata bulanan</string>
+    <string name="growth_mean_explain">Setiap bulan merata-ratakan pengukuran yang direkodkan untuk spesies ini. Pokok yang diukur boleh berbeza antara bulan.</string>
+    <string name="growth_counts">%1$d pengukuran ketinggian · %2$d diameter measurements</string>
+    <string name="getting_started">Memulakan</string>
 </resources>

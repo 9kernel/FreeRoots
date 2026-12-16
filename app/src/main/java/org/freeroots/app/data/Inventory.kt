@@ -139,6 +139,11 @@ data class Totals(val total: Int, val alive: Int, val dead: Int, val removed: In
 data class WaterTotals(val count: Int, val litres: Double)
 data class GroupCount(val label: String, val count: Int)
 data class BatchTotals(val seedlings: Long, val estimate: Long, val estimatedGroups: Int)
+data class LatestWatering(val treeId: String, val timestamp: Long)
+data class GrowthMonth(
+    val month: String, val meanHeight: Double?, val heightCount: Int,
+    val meanDiameter: Double?, val diameterCount: Int
+)
 
 @Dao
 interface InventoryDao {
@@ -156,6 +161,9 @@ interface InventoryDao {
 
     @Query("SELECT * FROM Tree WHERE id = :id")
     suspend fun tree(id: String): Tree?
+
+    @Query("SELECT * FROM Tree WHERE id IN (:ids)")
+    suspend fun treesByIds(ids: List<String>): List<Tree>
 
     @Query("SELECT COALESCE(MAX(sequence), 0) + 1 FROM Tree")
     suspend fun nextSequence(): Long
@@ -184,6 +192,9 @@ interface InventoryDao {
 
     @Query("SELECT timestamp FROM CareEvent WHERE treeId = :tree AND kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) ORDER BY timestamp DESC LIMIT 1")
     suspend fun latestWatering(tree: String): Long?
+
+    @Query("SELECT treeId, MAX(timestamp) AS timestamp FROM CareEvent WHERE treeId IN (:ids) AND kind = 'WATERING' AND id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) GROUP BY treeId")
+    suspend fun latestWaterings(ids: List<String>): List<LatestWatering>
 
     @Query("UPDATE Tree SET maintenance = :date WHERE id = :tree")
     suspend fun rescheduleMaintenance(tree: String, date: String)
@@ -237,6 +248,28 @@ interface InventoryDao {
     @Query("SELECT kind AS label, COUNT(*) AS count FROM CareEvent WHERE id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL) GROUP BY kind")
     suspend fun careKinds(): List<GroupCount>
 
+    @Query("""
+        SELECT COALESCE(NULLIF(TRIM(t.scientific), ''), NULLIF(TRIM(t.common), '')) AS species
+        FROM Tree t JOIN CareEvent e ON e.treeId = t.id
+        WHERE (e.heightCm IS NOT NULL OR e.diameterCm IS NOT NULL)
+        AND e.id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)
+        AND COALESCE(NULLIF(TRIM(t.scientific), ''), NULLIF(TRIM(t.common), '')) IS NOT NULL
+        GROUP BY species COLLATE NOCASE ORDER BY species COLLATE NOCASE LIMIT 100 OFFSET :offset
+    """)
+    suspend fun growthSpecies(offset: Int): List<String>
+
+    @Query("""
+        SELECT strftime('%Y-%m', e.timestamp / 1000.0, 'unixepoch', 'localtime') AS month,
+        AVG(e.heightCm) AS meanHeight, COUNT(e.heightCm) AS heightCount,
+        AVG(e.diameterCm) AS meanDiameter, COUNT(e.diameterCm) AS diameterCount
+        FROM Tree t JOIN CareEvent e ON e.treeId = t.id
+        WHERE COALESCE(NULLIF(TRIM(t.scientific), ''), NULLIF(TRIM(t.common), '')) = :species COLLATE NOCASE
+        AND (e.heightCm IS NOT NULL OR e.diameterCm IS NOT NULL)
+        AND e.id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL)
+        GROUP BY month HAVING month IS NOT NULL ORDER BY month DESC LIMIT 120 OFFSET :offset
+    """)
+    suspend fun growthMonths(species: String, offset: Int): List<GrowthMonth>
+
     @Query("SELECT COALESCE(SUM(count),0) AS seedlings, COALESCE(SUM(survivors),0) AS estimate, COUNT(survivors) AS estimatedGroups FROM PlantingBatch")
     suspend fun batchTotals(): BatchTotals
 
@@ -283,12 +316,14 @@ interface InventoryDao {
     suspend fun photoIds(): List<String>
 
     @Upsert suspend fun save(tree: Tree)
+    @Upsert suspend fun saveTrees(items: List<Tree>)
     @Upsert suspend fun save(project: Project)
     @Upsert suspend fun save(area: PlantingArea)
     @Upsert suspend fun save(batch: PlantingBatch)
     @Upsert suspend fun save(species: Species)
     @Upsert suspend fun save(plan: ActivityPlan)
     @Insert suspend fun add(event: CareEvent)
+    @Insert suspend fun addEvents(items: List<CareEvent>)
     @Insert suspend fun add(photo: Photo)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeTrees(items: List<Tree>): List<Long>
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeProjects(items: List<Project>)

@@ -312,4 +312,15 @@
     <string name="audio_denied">Iimvume ze-microphone azifumanekanga.</string>
     <string name="backup_audio">Qhubekeka</string>
     <string name="details">Iinkcukacha ezithe kratya zokufaka</string>
+    <string name="group_water_schedule">Inkqubo yokusela imithi ekhethiweyo</string>
+    <string name="group_water_record">Yongeza ukungena kwencwadi yolwazi- sigama lokusela kwimithi ekhethiweyo</string>
+    <string name="group_water_explain">Oku kutshintsha indawo yocwangciso lokusela lomthi ngamnye okhethiweyo. Ungeniso lwe journal olukhoyo lugcinwa.</string>
+    <string name="group_water_confirm">Qinisekisa ukuba umthi wonke okhethiweyo wamanziswa. Umthi ngamnye uzakufumana ungeniso lwe journal yakhe.</string>
+    <string name="water_per_tree">Amanzi ngomthi ngamnye</string>
+    <string name="growth_by_species">Ubungakanani bokukhula ngokweendawo</string>
+    <string name="growth_mean_height">Ubude obuphakathi benyanga</string>
+    <string name="growth_mean_diameter">I-M1</string>
+    <string name="growth_mean_explain">Unyaka ngamnye ubeka umndilili wokulinganisa okushicilelweyo kwesi siqhamo. Imithi ekulinganiswa ingahluka phakathi kweenyanga.</string>
+    <string name="growth_counts">%1$d Uvavanyo lobude · %2$d i-diameter measurements</string>
+    <string name="getting_started">Ukuqalisa</string>
 </resources>

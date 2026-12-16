@@ -312,4 +312,15 @@
     <string name="audio_denied">El permís del micròfon no està disponible.</string>
     <string name="backup_audio">Inclou notes d\' àudio</string>
     <string name="details">Més detalls de plantació</string>
+    <string name="group_water_schedule">Planifica l\' irrigació dels arbres seleccionats</string>
+    <string name="group_water_record">Afegeix entrades de diari d\' irrigació per als arbres seleccionats</string>
+    <string name="group_water_explain">Això reemplaça el programa d\' irrigació de cada arbre seleccionat. Es conserven les entrades de diari existents.</string>
+    <string name="group_water_confirm">Confirma que cada arbre seleccionat ha estat regats. Cada arbre rebrà la seva pròpia entrada de diari.</string>
+    <string name="water_per_tree">Aigua per arbre</string>
+    <string name="growth_by_species">Mesures de creixement per espècies</string>
+    <string name="growth_mean_height">Alçada mitjana mensual</string>
+    <string name="growth_mean_diameter">Diàmetre mitjà mensual</string>
+    <string name="growth_mean_explain">Cada mes fa la mitjana de les mesures registrades per a aquesta espècie. Els arbres mesurats poden diferir entre mesos.</string>
+    <string name="growth_counts">%1$d mesures d\' alçada · %2$d mesuraments de diàmetre</string>
+    <string name="getting_started">Com començar</string>
 </resources>

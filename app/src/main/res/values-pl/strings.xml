@@ -312,4 +312,15 @@
     <string name="audio_denied">Uprawnienia mikrofonu są niedostępne.</string>
     <string name="backup_audio">Dołączanie notatek audio</string>
     <string name="details">Więcej szczegółów sadzenia</string>
+    <string name="group_water_schedule">Harmonogram podlewania dla wybranych drzew</string>
+    <string name="group_water_record">Dodaj wpisy dziennika podlewania dla wybranych drzew</string>
+    <string name="group_water_explain">Zastępuje to harmonogram podlewania każdego wybranego drzewa. Istniejące wpisy dziennika są zachowywane.</string>
+    <string name="group_water_confirm">Potwierdź, że każde wybrane drzewo zostało podlane. Każde drzewo otrzyma własny wpis w dzienniku.</string>
+    <string name="water_per_tree">Woda na drzewo</string>
+    <string name="growth_by_species">Pomiary wzrostu według gatunków</string>
+    <string name="growth_mean_height">Średnia miesięczna wysokość</string>
+    <string name="growth_mean_diameter">Średnia miesięczna średnica</string>
+    <string name="growth_mean_explain">Każdy miesiąc uśrednia pomiary dla tego gatunku. Drzewa mierzone mogą się różnić między miesiącami.</string>
+    <string name="growth_counts">%1$d Pomiary wysokości · %2$d Pomiary średnicy płaszczyznowej</string>
+    <string name="getting_started">Jak zacząć</string>
 </resources>

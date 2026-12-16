@@ -312,4 +312,15 @@
     <string name="audio_denied">Микрофонын зөвшөөрөл байхгүй.</string>
     <string name="backup_audio">Аудио тэмдэглэл</string>
     <string name="details">Тодорхойлолтууд</string>
+    <string name="group_water_schedule">Бүх сонгосон модны услах хугацааг тохируулах</string>
+    <string name="group_water_record">Бүх сонгосон модны услах тэмдэглэлийг нэмнэ</string>
+    <string name="group_water_explain">Энэ нь сонгосон модны услах хуваарийг солино. Одоо байгаа тэмдэглэлийн тэмдэглэлүүд хадгалагдана.</string>
+    <string name="group_water_confirm">Бүх сонгосон модны услалтын хугацааг шалгана. Бүх мод өөрийн гэсэн тэмдэглэлийн тэмдэглэл авна.</string>
+    <string name="water_per_tree">Нэг модны ус</string>
+    <string name="growth_by_species">Үржлийн хэмжээ</string>
+    <string name="growth_mean_height">Сарын дундаж өндөр</string>
+    <string name="growth_mean_diameter">Сарын дундаж диаметр</string>
+    <string name="growth_mean_explain">Сар бүрийн хувьд энэ төрлийн хэмжээсүүдийн дундаж хэмжээг гаргана. Сар бүрийн хувьд хэмжээсүүд өөр байж болно.</string>
+    <string name="growth_counts">%1$d өндөр %2$d диаметр</string>
+    <string name="getting_started">Эхлэх</string>
 </resources>

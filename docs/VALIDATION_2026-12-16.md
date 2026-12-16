@@ -1,0 +1,37 @@
+# Validação de continuidade — 16 de dezembro de 2026
+
+## Alterações
+
+- Programação de rega para árvores selecionadas e registro de uma visita de rega por árvore. A operação em lote é transacional e conserva o diário existente.
+- Gráficos de médias mensais de altura e diâmetro por espécie, com contagem de medições e alternativa textual. Medições corrigidas são excluídas da média.
+- Orientação de primeiros passos para inventários vazios, acessível novamente pela ajuda.
+- Correções locais para a primeira execução do CI, incluindo hashes dos marcadores de plugins, criação do dispositivo virtual sem interação e desativação das animações para Espresso.
+
+## Resultados
+
+| Comando | Resultado |
+|---|---|
+| `scripts/validate-translations.sh` | Aprovado, 83 de 83 idiomas expostos. Traduções automáticas aguardam revisão humana. |
+| `scripts/test.sh --connected` | Aprovado no Android 16 com páginas de 4 KiB e de 16 KiB. Em cada configuração, 10 testes instrumentados e 10 testes JVM aprovados. |
+| `scripts/lint.sh` | Aprovado. Android Lint registrou 0 erros e 63 avisos. Detekt passou com a linha de base de 47 ocorrências. |
+| `scripts/generate-release.sh` | Aprovado em 6 s de execução Gradle com cache local. Bundletool validou o AAB. |
+| `python3 scripts/verify-artifacts.py` | Aprovado, incluindo alinhamento ELF de 16 KiB para bibliotecas de 64 bits. |
+| `sha256sum -c SHA256SUMS` em `dist/` | Os três arquivos passaram. |
+
+A rodada final de 4 KiB com cache levou 19 s no Gradle. A rodada final de 16 KiB levou 20 s no Gradle e a análise estática levou 9 s. Esses tempos dependem do cache e do emulador. O teste de escala instrumentado usa dados sintéticos em banco de teste.
+
+## Artefatos locais
+
+| Arquivo | Bytes | Assinatura |
+|---|---:|---|
+| `dist/freeroots-debug.apk` | 63.469.522 | Depuração |
+| `dist/freeroots-release.apk` | 58.686.739 | Sem assinatura |
+| `dist/freeroots-release.aab` | 24.988.617 | Sem assinatura |
+
+Os hashes estão em `dist/SHA256SUMS`. A versão do aplicativo permanece 0.1.0.
+
+## Limites
+
+A primeira execução remota do CI falhou antes dos testes. A resolução dos plugins foi verificada localmente com o repositório do Gradle Plugin Portal, e a criação do AVD foi testada localmente. O CI corrigido ainda depende de um novo envio ao GitHub para execução remota.
+
+Os testes atuais cobrem a abertura dos primeiros passos pela ajuda. O acionamento automático em uma instalação física nova, a precisão de GPS e bússola em campo, TalkBack e a publicação assinada no Google Play continuam pendentes. O aplicativo usa os campos existentes para programação em lote. Grupos persistentes vinculados continuam pendentes.

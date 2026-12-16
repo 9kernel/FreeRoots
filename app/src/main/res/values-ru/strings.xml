@@ -312,4 +312,15 @@
     <string name="audio_denied">Разрешение на микрофон недоступно.</string>
     <string name="backup_audio">Включить аудиозаписи</string>
     <string name="details">Больше подробностей посадки</string>
+    <string name="group_water_schedule">Расписание полива для выбранных деревьев</string>
+    <string name="group_water_record">Добавить записи журнала полива для выбранных деревьев</string>
+    <string name="group_water_explain">Это заменяет расписание полива каждого выбранного дерева. Существующие записи журнала сохраняются.</string>
+    <string name="group_water_confirm">Подтвердите, что все выбранные деревья были поливались. Каждое дерево получит свою собственную запись в журнале.</string>
+    <string name="water_per_tree">Вода на дерево</string>
+    <string name="growth_by_species">Измерения роста по видам</string>
+    <string name="growth_mean_height">Среднемесячная высота</string>
+    <string name="growth_mean_diameter">Среднемесячный диаметр</string>
+    <string name="growth_mean_explain">Каждый месяц усредняются зарегистрированные измерения для этого вида. Измеренные деревья могут отличаться между месяцами.</string>
+    <string name="growth_counts">%1$d измерения высоты · %2$d измерения диаметра</string>
+    <string name="getting_started">Начало работы</string>
 </resources>

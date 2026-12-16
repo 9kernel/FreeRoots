@@ -60,6 +60,7 @@ private fun MainActivity.rowValue(label: Int, value: String) = paragraph(getStri
 
 internal fun MainActivity.statistics() {
     page(R.string.stats) { dashboard() }
+    button(R.string.growth_by_species) { growthSpeciesScreen() }
     load {
         val totals = dao.totals(today())
         val water = dao.waterTotals()

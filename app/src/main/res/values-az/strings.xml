@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofon icazəsi mövcud deyil.</string>
     <string name="backup_audio">Audio qeydləri daxil et</string>
     <string name="details">Daha çox bitki detalları</string>
+    <string name="group_water_schedule">Seçili ağaclar üçün suvarma planlaşdır</string>
+    <string name="group_water_record">Seçili ağaclar üçün suvarma jurnalı daxilolmalarını əlavə et</string>
+    <string name="group_water_explain">Bu seçilmiş hər bir ağacın suvarma planını dəyişir. Hazırkı jurnal daxilolmaları saxlanılır.</string>
+    <string name="group_water_confirm">Seçili hər bir ağacın suvarıldığını təsdiqlə. Hər bir ağac öz jurnal girişini alacaq.</string>
+    <string name="water_per_tree">Su</string>
+    <string name="growth_by_species">Təbiət növləri</string>
+    <string name="growth_mean_height">Aylıq orta hündürlük</string>
+    <string name="growth_mean_diameter">Aylıq orta diametr</string>
+    <string name="growth_mean_explain">Hər ay bu növ üçün qeyd edilmiş ölçülərin ortalamasını göstərir. Ölçülən ağaclar aylar arasında fərqli ola bilər.</string>
+    <string name="growth_counts">%1$d hündürlük ölçüləri %2$d diametr ölçüləri</string>
+    <string name="getting_started">Başla</string>
 </resources>

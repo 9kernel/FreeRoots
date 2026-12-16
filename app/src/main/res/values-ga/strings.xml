@@ -312,4 +312,15 @@
     <string name="audio_denied">Níl cead micreafóin ar fáil.</string>
     <string name="backup_audio">Cuir nótaí fuaime san áireamh</string>
     <string name="details">Tuilleadh sonraí plandála</string>
+    <string name="group_water_schedule">Sceideal uisce do chrainn roghnaithe</string>
+    <string name="group_water_record">Cuir iontrálacha dialann uisce le haghaidh crainn roghnaithe</string>
+    <string name="group_water_explain">@ action: inmenu</string>
+    <string name="group_water_confirm">Deimhnigh gur uisceadh gach crann roghnaithe. Gheobhaidh gach crann a iontráil dialann féin.</string>
+    <string name="water_per_tree">Uisce in aghaidh an chrainn</string>
+    <string name="growth_by_species">Tomhais fáis de réir speiceas</string>
+    <string name="growth_mean_height">Meánmhéid míosúil</string>
+    <string name="growth_mean_diameter">Meánmhéid míosúil</string>
+    <string name="growth_mean_explain">Déantar meán de na tomhais a thaifeadtar don speiceas seo gach mí. Is féidir leis na crainn a thomhaistear a bheith éagsúil ó mhí go mí.</string>
+    <string name="growth_counts">%1$d tomhais airde · %2$d tomhais trastomhas</string>
+    <string name="getting_started">Ag tosú</string>
 </resources>

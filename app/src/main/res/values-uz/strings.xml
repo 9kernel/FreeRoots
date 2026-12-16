@@ -312,4 +312,15 @@
     <string name="audio_denied">Микрофон рухсатлари мавжуд эмас.</string>
     <string name="backup_audio">Аудио ёзувларни киритиш</string>
     <string name="details">Қўйиш тафсилотлари</string>
+    <string name="group_water_schedule">Танланган дарахтлар учун сув беришни режалаштириш</string>
+    <string name="group_water_record">Танланган дарахтлар учун сув бериш журнали киритмаларини қўшиш</string>
+    <string name="group_water_explain">Бу ҳар бир танланган дарахтнинг сув бериш жадвалини алмаштиради. Юқоридаги журнал ёзувлари сақланиб қолади.</string>
+    <string name="group_water_confirm">Ҳар бир танланган дарахт сувланганини тасдиқлаш. Ҳар бир дарахт ўз журнал ёзувини олади.</string>
+    <string name="water_per_tree">Ҳар бир дарахт учун сув</string>
+    <string name="growth_by_species">Турлар бўйича ўсиш ўлчовлари</string>
+    <string name="growth_mean_height">Оймавий ўртача баландлик</string>
+    <string name="growth_mean_diameter">Оддий диаметри</string>
+    <string name="growth_mean_explain">Ҳар ойда бу тур учун ёзилган ўлчовлар ўртачаси. Ўлчов дарахтлари ойлар орасида фарқ қилиши мумкин.</string>
+    <string name="growth_counts">%1$d баландлик ўлчовлари · %2$d диаметри ўлчашлар</string>
+    <string name="getting_started">Бошлаш</string>
 </resources>

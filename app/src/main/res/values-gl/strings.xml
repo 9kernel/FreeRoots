@@ -312,4 +312,15 @@
     <string name="audio_denied">Non está dispoñíbel o permiso do micrófono.</string>
     <string name="backup_audio">Incluír notas de son</string>
     <string name="details">Máis detalles da plantación</string>
+    <string name="group_water_schedule">Programa o rego das árbores seleccionadas</string>
+    <string name="group_water_record">Engadir entradas de diario de rega para as árbores escollidas</string>
+    <string name="group_water_explain">Isto substituirá o plan de rega de cada árbore escollida. Mantéñense as entradas existentes no diario.</string>
+    <string name="group_water_confirm">Confirme que todas as árbores escollidas foron regadas. Cada árbore recibirá a súa propia entrada no diario.</string>
+    <string name="water_per_tree">Auga por árbore</string>
+    <string name="growth_by_species">Medidas de crecemento por especies</string>
+    <string name="growth_mean_height">Altura media mensual</string>
+    <string name="growth_mean_diameter">Diámetro medio mensual</string>
+    <string name="growth_mean_explain">Cada mes fai a media das medicións rexistradas para esta especie. As árbores medidas poden diferir entre meses.</string>
+    <string name="growth_counts">%1$d medidas de altura · %2$d diámetro</string>
+    <string name="getting_started">Comezar</string>
 </resources>

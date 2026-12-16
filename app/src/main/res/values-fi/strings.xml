@@ -312,4 +312,15 @@
     <string name="audio_denied">Mikrofonin käyttöoikeus ei ole käytettävissä.</string>
     <string name="backup_audio">Sisällytä äänimuistiinpanoja</string>
     <string name="details">Lisää istutustietoja</string>
+    <string name="group_water_schedule">Ajoita kastelun valittujen puiden</string>
+    <string name="group_water_record">Lisää kastelupäiväkirjamerkintöjä valituille puille</string>
+    <string name="group_water_explain">Tämä korvaa jokaisen valitun puun kasteluaikataulun. Olemassa olevat päiväkirjamerkinnät säilyvät.</string>
+    <string name="group_water_confirm">Varmista, että jokainen valittu puu on kasteltu. Jokainen puu saa oman päiväkirjamerkinnän.</string>
+    <string name="water_per_tree">Vettä puuta kohti</string>
+    <string name="growth_by_species">Kasvumittaukset lajeittain</string>
+    <string name="growth_mean_height">Kuukausittainen keskikorkeus</string>
+    <string name="growth_mean_diameter">Kuukausittainen keskimääräinen halkaisija</string>
+    <string name="growth_mean_explain">Jokainen kuukausi on keskiarvo tämän lajin mittauksista, ja mitatut puut voivat vaihdella kuukausien välillä.</string>
+    <string name="growth_counts">%1$d Korkeusmittaukset · %2$d Halkaisijamittaukset</string>
+    <string name="getting_started">Aloittaminen</string>
 </resources>
