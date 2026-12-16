@@ -42,6 +42,8 @@ jobs:
             build/reports/detekt/
 
   device:
+    outputs:
+      tested: ${{ steps.connected.outputs.tested }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -53,6 +55,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d
       - name: Run Android emulator tests if KVM is available
+        id: connected
         env:
           FREEROOTS_ACCEPT_ANDROID_LICENSES: '1'
         run: |
@@ -87,6 +90,7 @@ jobs:
             adb -s "$ANDROID_SERIAL" shell settings put global "$setting" 0
           done
           scripts/test.sh --connected
+          echo 'tested=true' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -102,6 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       signed: ${{ steps.signing.outputs.ready }}
+      version_code: ${{ steps.bundle.outputs.version_code }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
@@ -124,6 +129,7 @@ jobs:
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Build and verify signed bundle
+        id: bundle
         if: steps.signing.outputs.ready == 'true'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -140,6 +146,7 @@ jobs:
           [[ "$base" =~ ^(0|[1-9][0-9]{0,9})$ && "$run" =~ ^[1-9][0-9]{0,9}$ ]] || { echo 'Invalid version code inputs'; exit 1; }
           (( base <= 2100000000 && run <= 2100000000 - base )) || { echo 'Version code exceeds Play limit'; exit 1; }
           version_code=$((base + run))
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
           keystore="$RUNNER_TEMP/freeroots-upload.jks"
           umask 077
           trap 'rm -f "$keystore"' EXIT
@@ -161,8 +168,12 @@ jobs:
 
   publish-internal:
     name: Publish verified build to Play internal testing
-    needs: signed-bundle
-    if: github.event_name == 'workflow_dispatch' && inputs.publish_to_play == true && github.ref == 'refs/heads/main' && needs.signed-bundle.outputs.signed == 'true'
+    needs: [signed-bundle, device]
+    if: >-
+      github.ref == 'refs/heads/main' && needs.signed-bundle.outputs.signed == 'true' &&
+      needs.device.outputs.tested == 'true' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.publish_to_play == true) ||
+       (github.event_name == 'push' && vars.PLAY_AUTO_PUBLISH == 'true'))
     runs-on: ubuntu-24.04
     concurrency:
       group: play-internal-main
@@ -170,6 +181,7 @@ jobs:
     permissions:
       contents: read
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check Play credentials and current main
         id: play
         env:
@@ -194,6 +206,18 @@ jobs:
         with:
           name: freeroots-signed-aab
           path: play-bundle
+      - name: Verify current head and Play version
+        if: steps.play.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          VERSION_CODE: ${{ needs.signed-bundle.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$GITHUB_SHA" ]]
+          python3 scripts/check-play-version.py "$VERSION_CODE"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$GITHUB_SHA" ]]
       - name: Upload to Google Play internal testing
         if: steps.play.outputs.ready == 'true'
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
@@ -201,6 +225,6 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: org.freeroots.app
           releaseFiles: play-bundle/app-release.aab
-          track: internal
+          tracks: internal
           status: completed
           releaseName: 0.1.0-ci.${{ github.run_number }}
