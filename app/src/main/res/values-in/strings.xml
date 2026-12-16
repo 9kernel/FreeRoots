@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Pengukuran pertumbuhan untuk pohon ini</string>
     <string name="growth_compare_help">Pilih dua pengukuran untuk membandingkan nilainya dalam urutan kronologis. Pengukuran yang dikoreksi tidak termasuk.</string>
     <string name="growth_change">Ubah antara pengukuran</string>
+    <string name="photo_stations">Titik foto tetap</string>
+    <string name="create_photo_station">Titik foto baru</string>
+    <string name="photo_bearing">Berat kamera (derajat)</string>
+    <string name="photo_interval">Interval pengulangan dalam hari (opsional)</string>
+    <string name="photo_next_due">Tanggal foto berikutnya (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Simpan titik pandang dan arah kameranya untuk mengulangi foto. Menambahkan foto akan mempercepat peringatan berulang atau menghapus peringatan satu kali.</string>
+    <string name="photo_station_notice">Foto yang dijadwalkan akan diambil.</string>
+    <string name="remove_photo_station">Hapus titik foto</string>
+    <string name="photo_station_delete">Hapus titik foto ini? Fotonya akan tetap ada di galeri umum.</string>
 </resources>

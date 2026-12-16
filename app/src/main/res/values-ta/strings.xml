@@ -329,4 +329,13 @@
     <string name="growth_by_tree">இந்த மரத்திற்கான வளர்ச்சி அளவீடுகள்</string>
     <string name="growth_compare_help">காலவரிசை முறையில் மதிப்புகளை ஒப்பிட இரண்டு அளவீடுகளை தேர்ந்தெடு. சரிசெய்யப்பட்ட அளவீடுகள் தவிர்க்கப்படும்.</string>
     <string name="growth_change">அளவீடுகளுக்கு இடையே மாற்று</string>
+    <string name="photo_stations">நிலையான புகைப்பட புள்ளிகள்</string>
+    <string name="create_photo_station">புதிய புகைப்பட புள்ளி</string>
+    <string name="photo_bearing">கேமரா திசை (டிகிரிகள்)</string>
+    <string name="photo_interval">நாட்களில் திரும்ப நிகழ்வு இடைவெளி (விருப்பமானது)</string>
+    <string name="photo_next_due">அடுத்த புகைப்பட தேதி (YYYY- MM- DD)</string>
+    <string name="photo_station_help">ஒரு பார்வை புள்ளி மற்றும் அதன் கேமரா திசையையும் திரும்பத் திரும்ப எடுக்கும் புகைப்படங்களுக்கு சேமிக்கவும். ஒரு புகைப்படத்தை சேர்ப்பது திரும்பத் திரும்ப நினைவூட்டலை முன்னெடுக்கும் அல்லது ஒருமுறை நினைவூட்டலை நீக்குகிறது.</string>
+    <string name="photo_station_notice">ஒரு திட்டமிடப்பட்ட புகைப்படம் தேவைப்படுகிறது.</string>
+    <string name="remove_photo_station">புகைப்பட புள்ளியை நீக்கு</string>
+    <string name="photo_station_delete">இந்த புகைப்பட புள்ளியை நீக்கவா? அதன் புகைப்படங்கள் பொதுவான கலைப்பொருள் களஞ்சியத்தில் இருக்கும்.</string>
 </resources>

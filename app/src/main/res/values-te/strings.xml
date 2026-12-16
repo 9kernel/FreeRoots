@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ఈ ట్రీ కొరకు పెరుగుదల కొలతలు</string>
     <string name="growth_compare_help">వారి విలువలను క్రమక్రమములో పోల్చటానికి రెండు కొలతలను యెంపికచేయుము. సరిచేసిన కొలతలను తొలగించబడును.</string>
     <string name="growth_change">కొలతల మధ్య మార్చు</string>
+    <string name="photo_stations">నిర్ధిష్ట ఫొటో పాయింట్లు</string>
+    <string name="create_photo_station">కొత్త ఫొటో పాయింట్</string>
+    <string name="photo_bearing">కెమెరా బేరింగు (డిగ్రీలు)</string>
+    <string name="photo_interval">రోజుల్లో పునరావృత సమయం (ఐచ్ఛికం)</string>
+    <string name="photo_next_due">తరువాతి ఫొటో తేదీ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ఒక వీక్షణ స్థానమును మరియు దాని కెమెరా బెరింగును పునరావృత ఫొటోల కొరకు దాచుము. ఒక ఫొటోను జతచేయడం ఒక పునరావృత గుర్తుంచుకొనుటను ముందుకు తీసుకువెళుతుంది లేదా ఒకసారి గుర్తుంచుకొనుటను శుభ్రపరుస్తుంది.</string>
+    <string name="photo_station_notice">ఒక చిత్రాన్ని రూపొందించేందుకు ఒక వారం సమయం పట్టింది.</string>
+    <string name="remove_photo_station">ఫొటో పాయింట్‌ను తొలగించుము</string>
+    <string name="photo_station_delete">ఈ ఫొటో పాయింట్‌ను తొలగించుము? దాని ఫొటోలు సాధారణ గాలరీలో ఉండిపోతాయి.</string>
 </resources>

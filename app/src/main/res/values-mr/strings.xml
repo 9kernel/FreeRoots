@@ -329,4 +329,13 @@
     <string name="growth_by_tree">या वृक्षासाठी वाढीचे माप</string>
     <string name="growth_compare_help">कालानुक्रमे त्यांच्या मूल्यांची तुलना करण्याकरीता दोन माप निवडा. सुधारीत माप वगळले जातात.</string>
     <string name="growth_change">माप अंतर्गत बदलवा</string>
+    <string name="photo_stations">स्थिर छायाचित्र बिंदू</string>
+    <string name="create_photo_station">नविन फोटो बिंदू</string>
+    <string name="photo_bearing">कॅमेरा स्थिती (डिग्री)</string>
+    <string name="photo_interval">दिवस अंतर्गत पुन्हा करा अंतर्भाग (वैकल्पिक)</string>
+    <string name="photo_next_due">पुढील छायाचित्र दिनांक (YYYY-MM-DD)</string>
+    <string name="photo_station_help">दृश्य बिंदू व त्याचे कॅमेरा निर्देशांक पुन्हा फोटो घेण्याकरीता संचयीत करा. फोटो जोडण्याने पुनरावृत्ती स्मरणिका पुढे नेते किंवा एकदाचे स्मरणिका नष्ट करते.</string>
+    <string name="photo_station_notice">याचे चित्रण एका चित्रकाराने केले आहे.</string>
+    <string name="remove_photo_station">फोटो बिंदू नष्ट करा</string>
+    <string name="photo_station_delete">या छायाचित्र बिंदूला नष्ट करायचे? याचे छायाचित्र सामान्य ग्रहिका अंतर्गत राहील.</string>
 </resources>

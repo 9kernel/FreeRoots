@@ -329,4 +329,13 @@
     <string name="growth_by_tree">מדידות גדילה עבור העץ הזה</string>
     <string name="growth_compare_help">בחר שתי מדידות כדי להשוות את הערכים שלהן בסדר כרונולוגי. מדידות תיקונות יוצאו מהכלל.</string>
     <string name="growth_change">שינוי בין מדידות</string>
+    <string name="photo_stations">נקודות צילום קבועות</string>
+    <string name="create_photo_station">נקודה חדשה</string>
+    <string name="photo_bearing">נטייה של המצלמה (בדרגים)</string>
+    <string name="photo_interval">תקופת החזר בימים (אופציונלי)</string>
+    <string name="photo_next_due">תאריך התמונה הבאה (YYYY- MM- DD)</string>
+    <string name="photo_station_help">שמור נקודת מבט וכוונת המצלמה שלה לצילומים חוזרים. הוספת תמונה מקדמת תזכורת חוזרת או מנקה תזכורת חד פעמית.</string>
+    <string name="photo_station_notice">יש לי תמונה מתוכננת.</string>
+    <string name="remove_photo_station">מחיקת נקודה של תמונה</string>
+    <string name="photo_station_delete">מחק את נקודה זו?</string>
 </resources>

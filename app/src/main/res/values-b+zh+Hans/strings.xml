@@ -329,4 +329,13 @@
     <string name="growth_by_tree">该树的生长测量</string>
     <string name="growth_compare_help">选择两个测量值以按时间顺序比较它们的值。 排除经过校正的测量值。</string>
     <string name="growth_change">测量之间的变化</string>
+    <string name="photo_stations">固定照片点</string>
+    <string name="create_photo_station">新照片点</string>
+    <string name="photo_bearing">摄像机轴向(度)</string>
+    <string name="photo_interval">重复间隔(天 ) ( 可选)</string>
+    <string name="photo_next_due">下一张照片日期(YYYY-MM-DD)</string>
+    <string name="photo_station_help">保存视点及其相机方向以重复拍摄照片。 添加照片可提前重复提醒或清除一次性提醒。</string>
+    <string name="photo_station_notice">预定的照片是应该的。</string>
+    <string name="remove_photo_station">删除照片点</string>
+    <string name="photo_station_delete">删除此照片点? 其照片将保留在一般图库中。</string>
 </resources>

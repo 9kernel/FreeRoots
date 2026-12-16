@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Бұтақ өсу өлшемдері</string>
     <string name="growth_compare_help">Хронологиялық ретімен салыстыратын екі өлшемін таңдаңыз. Түзеген өлшемдері қосылмайды.</string>
     <string name="growth_change">Өлшеулер арасында ауысу</string>
+    <string name="photo_stations">Тік фото нүктелер</string>
+    <string name="create_photo_station">Жаңа фото нүктесі</string>
+    <string name="photo_bearing">Камераның бағыты (градус)</string>
+    <string name="photo_interval">Күндердегі қайталау аралығы (келтірмеу де мүмкін)</string>
+    <string name="photo_next_due">Келесі фотосурет күні (YYYY- MM- DD)</string>
+    <string name="photo_station_help">Фотосуретті қайталау үшін көзі мен камераның бағытын сақтау. Фотосурет қосылғанда қайталанатын ескертуді ілгерілету немесе бір реттік ескертуді өшіру.</string>
+    <string name="photo_station_notice">Фотографиялық қасиеттері өте жақсы.</string>
+    <string name="remove_photo_station">Фото нүктесін өшіру</string>
+    <string name="photo_station_delete">Бұл фотосурет өшірілсін бе? Фотосуреттер жалпы галереяда қалады.</string>
 </resources>

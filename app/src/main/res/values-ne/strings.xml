@@ -329,4 +329,13 @@
     <string name="growth_by_tree">यो ट्रीका लागि वृद्धि मापन</string>
     <string name="growth_compare_help">समयक्रम अनुसार तिनका मानहरू तुलना गर्न दुई मापन चयन गर्नुहोस् । सुधार गरिएको मापनहरू बाहिर राखिएको छ ।</string>
     <string name="growth_change">मापन बीच परिवर्तन गर्नुहोस्</string>
+    <string name="photo_stations">स्थिर फोटो बिन्दुहरू</string>
+    <string name="create_photo_station">नयाँ फोटो बिन्दु</string>
+    <string name="photo_bearing">क्यामेरा बेयरिङ (डिग्री)</string>
+    <string name="photo_interval">दिनमा दोहोरिने अन्तराल (वैकल्पिक)</string>
+    <string name="photo_next_due">पछिल्लो फोटो मिति (YYYY-MM-DD)</string>
+    <string name="photo_station_help">दोहोरिने फोटोग्राफका लागि दृश्य बिन्दु र यसको क्यामेरा स्थिरता बचत गर्नुहोस् । फोटो थप्दा पुनरावृत्तिक स्मरणकर्ता अगाडि बढाउँछ वा एक पटकको स्मरणकर्ता खाली गर्दछ ।</string>
+    <string name="photo_station_notice">यो पत्रिकाको प्रकाशक कमलपोखरीको प्रकाशन हो।</string>
+    <string name="remove_photo_station">फोटो बिन्दु मेट्नुहोस्</string>
+    <string name="photo_station_delete">यो फोटो बिन्दु मेट्नुहुन्छ? यसको फोटोहरू सामान्य ग्यालरीमा रहनेछन् ।</string>
 </resources>

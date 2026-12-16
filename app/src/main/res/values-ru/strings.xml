@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Измерения роста для этого дерева</string>
     <string name="growth_compare_help">Выберите два измерения для сравнения их значений в хронологическом порядке. Исправленные измерения исключаются.</string>
     <string name="growth_change">Изменение между измерениями</string>
+    <string name="photo_stations">Фиксированные фототочки</string>
+    <string name="create_photo_station">Новый фотопункт</string>
+    <string name="photo_bearing">Направление камеры (градусы)</string>
+    <string name="photo_interval">Интервал повторения в днях (необязательно)</string>
+    <string name="photo_next_due">Дата следующей фотографии (ГГГГ-ММ-ДД)</string>
+    <string name="photo_station_help">Сохранить точку зрения и ее камеры направление для повторных фотографий. Добавление фотографии продвигает повторяющееся напоминание или очищает одноразовое напоминание.</string>
+    <string name="photo_station_notice">Надо запланировать фотографию.</string>
+    <string name="remove_photo_station">Удалить фото</string>
+    <string name="photo_station_delete">Удалить эту фото точку? Ее фотографии останутся в общей галерее.</string>
 </resources>

@@ -114,6 +114,32 @@ data class Photo(
 )
 
 @Serializable
+@Entity(
+    foreignKeys = [
+        ForeignKey(entity = Project::class, parentColumns = ["id"], childColumns = ["projectId"], onDelete = ForeignKey.SET_NULL),
+        ForeignKey(entity = PlantingArea::class, parentColumns = ["id"], childColumns = ["areaId"], onDelete = ForeignKey.SET_NULL)
+    ],
+    indices = [Index("projectId"), Index("areaId"), Index("nextDue")]
+)
+data class PhotoStation(
+    @PrimaryKey val id: String = newId(), val name: String, val projectId: String? = null, val areaId: String? = null,
+    val latitude: Double? = null, val longitude: Double? = null, val bearing: Double? = null,
+    val intervalDays: Long? = null, val nextDue: String? = null, val notes: String = ""
+) {
+    fun point(): Point? = latitude?.let { lat -> longitude?.let { Point(lat, it) } }
+}
+
+@Serializable
+@Entity(
+    foreignKeys = [
+        ForeignKey(entity = Photo::class, parentColumns = ["id"], childColumns = ["photoId"], onDelete = ForeignKey.CASCADE),
+        ForeignKey(entity = PhotoStation::class, parentColumns = ["id"], childColumns = ["stationId"], onDelete = ForeignKey.CASCADE)
+    ],
+    indices = [Index("stationId")]
+)
+data class StationPhoto(@PrimaryKey val photoId: String, val stationId: String)
+
+@Serializable
 @Entity(foreignKeys = [ForeignKey(entity = CareEvent::class, parentColumns = ["id"], childColumns = ["eventId"])],
     indices = [Index("eventId")])
 data class AudioNote(@PrimaryKey val id: String = newId(), val eventId: String, val timestamp: Long = Instant.now().toEpochMilli())
@@ -220,6 +246,24 @@ interface InventoryDao {
 
     @Query("SELECT * FROM Photo WHERE (:tree IS NULL OR treeId = :tree) AND (:area IS NULL OR areaId = :area) AND (:event IS NULL OR eventId = :event) ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
     suspend fun photos(tree: String?, area: String?, event: String?, offset: Int): List<Photo>
+
+    @Query("SELECT * FROM PhotoStation ORDER BY name COLLATE NOCASE, id")
+    suspend fun photoStations(): List<PhotoStation>
+
+    @Query("SELECT * FROM PhotoStation WHERE id = :id")
+    suspend fun photoStation(id: String): PhotoStation?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM PhotoStation WHERE nextDue IS NOT NULL AND nextDue <= :date)")
+    suspend fun photoStationsDue(date: String): Boolean
+
+    @Query("SELECT * FROM PhotoStation WHERE nextDue IS NOT NULL AND (:from IS NULL OR nextDue >= :from) AND (:until IS NULL OR nextDue <= :until) ORDER BY nextDue, id LIMIT 100 OFFSET :offset")
+    suspend fun photoStationsInRange(from: String?, until: String?, offset: Int): List<PhotoStation>
+
+    @Query("SELECT p.* FROM Photo p JOIN StationPhoto s ON p.id = s.photoId WHERE s.stationId = :station ORDER BY p.timestamp DESC, p.id LIMIT 50 OFFSET :offset")
+    suspend fun stationPhotos(station: String, offset: Int): List<Photo>
+
+    @Query("SELECT * FROM StationPhoto")
+    suspend fun allStationPhotos(): List<StationPhoto>
 
     @Query("SELECT * FROM Project ORDER BY name COLLATE NOCASE")
     suspend fun projects(): List<Project>
@@ -339,9 +383,13 @@ interface InventoryDao {
     @Upsert suspend fun save(batch: PlantingBatch)
     @Upsert suspend fun save(species: Species)
     @Upsert suspend fun save(plan: ActivityPlan)
+    @Upsert suspend fun save(station: PhotoStation)
     @Insert suspend fun add(event: CareEvent)
     @Insert suspend fun addEvents(items: List<CareEvent>)
     @Insert suspend fun add(photo: Photo)
+    @Insert suspend fun add(photo: StationPhoto)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeStations(items: List<PhotoStation>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeStationPhotos(items: List<StationPhoto>)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeTrees(items: List<Tree>): List<Long>
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeProjects(items: List<Project>)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun mergeAreas(items: List<PlantingArea>)
@@ -353,11 +401,14 @@ interface InventoryDao {
     suspend fun archive(ids: List<String>, archived: Boolean)
     @Query("DELETE FROM Photo WHERE id = :id")
     suspend fun deletePhoto(id: String)
+    @Query("DELETE FROM PhotoStation WHERE id = :id")
+    suspend fun deleteStation(id: String)
 }
 
 @Database(
     entities = [Tree::class, Project::class, PlantingArea::class, PlantingBatch::class, Species::class,
-        CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class], version = 1
+        CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class,
+        PhotoStation::class, StationPhoto::class], version = 2
 )
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun inventory(): InventoryDao
@@ -367,7 +418,7 @@ abstract class InventoryDatabase : RoomDatabase() {
 
         fun get(context: Context): InventoryDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, InventoryDatabase::class.java, "inventory.db")
-                .build().also { instance = it }
+                .addMigrations(MIGRATION_1_2).build().also { instance = it }
         }
     }
 }

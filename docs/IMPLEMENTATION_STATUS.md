@@ -11,6 +11,7 @@
 | Projetos, áreas e plantios coletivos | Implementada | Áreas hierárquicas, pontos/polígonos, lotes e individualização. |
 | Diário, correções e medidas | Testada | Integração Room verifica registros cronológicos e correções na agregação. |
 | Fotografias e comparação | Testada | Integração exercita JPEG, miniatura e backup. Captura nativa do emulador gerou JPEG e miniatura em modo avião. |
+| Pontos fotográficos | Implementada | Pontos locais com referência, azimute, galeria e lembretes únicos ou recorrentes. A captura atualiza o próximo lembrete. |
 | Notas de áudio | Testada | Gravador gerou M4A e abriu a reprodução no emulador. A audição e qualidade em hardware físico estão pendentes. |
 | GPS e proximidade | Testada | Geodesia, caixa espacial, azimute e raio testados. Localização injetada no emulador em modo avião. Precisão no campo pendente. |
 | Bússola e navegação externa | Implementada | Orientação por direção e distância, com alternativa textual. |
@@ -27,6 +28,6 @@
 | CI, Play interno e GitHub Releases | Implementada, publicação pendente | Repositório remoto criado. A primeira execução do CI falhou na verificação de dependências e na criação do emulador, com correções locais. O envio ao Play exige os cinco segredos e o cadastro do app. A produção não é promovida automaticamente. |
 | Teste no Xiaomi Android 15 | Testada parcialmente | Câmera, microfone, tema, idioma, plantio sem GPS, seis testes instrumentados e navegação principal passaram. A posição GPS real não foi obtida; precisão no campo ainda depende de sinal e condições externas. Relatório físico em `dist/test-reports/physical-phone/REPORT.md`. |
 | Primeiros passos | Implementada | Orientação local no primeiro acesso sem inventário, reaberta pela ajuda. |
-| Alguns fluxos avançados | Pendente | Demonstração removível, séries fotográficas específicas e relatórios granulares. Veja [limitações](KNOWN_LIMITATIONS.md). |
+| Alguns fluxos avançados | Pendente | Demonstração removível e relatórios granulares. Veja [limitações](KNOWN_LIMITATIONS.md). |
 
 A validação desta etapa está em [VALIDATION_2026-12-16.md](VALIDATION_2026-12-16.md). Os relatórios anteriores de teste e cobertura em `dist/` registram o que foi exercitado. Simulação de GPS e desempenho no emulador não substituem ensaios em campo.

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Vöxtur mælingar fyrir þetta tré</string>
     <string name="growth_compare_help">Veldu tvær mælingar til að bera saman gildi þeirra í tímaröð. Leiðréttar mælingar eru útilokaðar.</string>
     <string name="growth_change">Breyta milli mælinga</string>
+    <string name="photo_stations">Fastir ljósmyndapunktar</string>
+    <string name="create_photo_station">Nýtt ljósmyndapunktur</string>
+    <string name="photo_bearing">Myndavél (gráður)</string>
+    <string name="photo_interval">Endurtaka millibil í dögum (valfrjálst)</string>
+    <string name="photo_next_due">Næsta mynd dagsetning (YYYY- MM- DD)</string>
+    <string name="photo_station_help">Vista sjónarhorn og myndavélarstefnu þess fyrir endurteknar myndir. Að bæta við mynd færir endurtekna áminningu eða hreinsa einu sinni áminningu.</string>
+    <string name="photo_station_notice">Áætluđ ljósmynd er á ábyrgð.</string>
+    <string name="remove_photo_station">Eyða myndpunkti</string>
+    <string name="photo_station_delete">Eyða þessum ljósmyndapunkti? Ljósmyndirnar verða áfram í almenna galleríinu.</string>
 </resources>

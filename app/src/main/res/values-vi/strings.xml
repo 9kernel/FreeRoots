@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Đo độ lớn của cây này</string>
     <string name="growth_compare_help">Chọn hai phép đo để so sánh giá trị của chúng theo thứ tự thời gian. Các phép đo được sửa đổi sẽ bị loại trừ.</string>
     <string name="growth_change">Thay đổi giữa các đo đạc</string>
+    <string name="photo_stations">Điểm ảnh cố định</string>
+    <string name="create_photo_station">Điểm ảnh mới</string>
+    <string name="photo_bearing">Đường kính máy ảnh (độ)</string>
+    <string name="photo_interval">Lặp lại khoảng thời gian theo ngày (tùy chọn)</string>
+    <string name="photo_next_due">Ngày ảnh tiếp theo (YYYY- MM- DD)</string>
+    <string name="photo_station_help">Lưu một điểm nhìn và hướng máy ảnh của nó cho những bức ảnh lặp lại. Thêm một bức ảnh sẽ tiến hành một nhắc nhở lặp lại hoặc xóa một nhắc nhở một lần.</string>
+    <string name="photo_station_notice">Một bức ảnh đã được lên lịch.</string>
+    <string name="remove_photo_station">Xoá điểm ảnh</string>
+    <string name="photo_station_delete">Xoá điểm chụp ảnh này? Các bức ảnh của nó sẽ được giữ trong phòng trưng bày chung.</string>
 </resources>

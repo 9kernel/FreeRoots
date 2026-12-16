@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Бу дарахт учун ўсиш ўлчамлари</string>
     <string name="growth_compare_help">Иккита ўлчашни танланг ва уларнинг қийматларини хронологик тартибда солиштиринг. Тўғриланган ўлчашлар чиқариб ташланмайди.</string>
     <string name="growth_change">Ўлчамлар орасидаги ўзгариш</string>
+    <string name="photo_stations">Фойдаланиш учун белгиланган фото нуқталар</string>
+    <string name="create_photo_station">Янги фото нуқта</string>
+    <string name="photo_bearing">Камера бурчаги (градус)</string>
+    <string name="photo_interval">Кунлардаги такрорлаш оралиғи (истагича)</string>
+    <string name="photo_next_due">Кейинги фотосурат санаси (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Такрорланган суратлар учун кўриш нуқтасини ва унинг камера йўналишини сақлаш. Фотосурат қўшиш қайталанувчи эслатмани олдинга суриш ёки бир марталик эслатмани тозалаш учун ишлатилади.</string>
+    <string name="photo_station_notice">Фотосурат олиш вақти келди.</string>
+    <string name="remove_photo_station">Фото нуқтасини ўчириб ташлаш</string>
+    <string name="photo_station_delete">Бу фото нуқтани ўчириб ташлайсизми? Унинг фотосуратлари умумий галереяда қолади.</string>
 </resources>

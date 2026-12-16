@@ -329,4 +329,13 @@
     <string name="growth_by_tree">මෙම ගස සඳහා වර්ධනය මිනුම්</string>
     <string name="growth_compare_help">කාලානුරූපීව ඔවුන්ගේ අගයන් සසඳන මිනුම් දෙකක් තෝරන්න. නිවැරදි මිනුම් ඉවත් කර ඇත.</string>
     <string name="growth_change">මිනුම් අතර වෙනස් කරන්න</string>
+    <string name="photo_stations">ස්ථිර ඡායාරූප ලකුණු</string>
+    <string name="create_photo_station">නව ඡායාරූප ස්ථානය</string>
+    <string name="photo_bearing">කැමරාව දරණ (අංශක)</string>
+    <string name="photo_interval">දින තුළ නැවත සිදුකරන කාල පරතරය (විකල්ප)</string>
+    <string name="photo_next_due">ඊළඟ ඡායාරූප දිනය (YYYY-MM-DD)</string>
+    <string name="photo_station_help">නැවත ඡායාරූප ගැනීම සඳහා දර්ශන ස්ථානයක් සහ එහි කැමරාව සුරකින්න. ඡායාරූපයක් එක් කිරීමෙන් නැවත නැවතත් සිහිපත් කිරීමක් හෝ එක් වරක් සිහිපත් කිරීමක් මකන්න.</string>
+    <string name="photo_station_notice">ඡායාරූපයක් ගන්න වෙලාවක් වෙන් කරලා තියෙනවා.</string>
+    <string name="remove_photo_station">ඡායාරූප ස්ථානය මකන්න</string>
+    <string name="photo_station_delete">මෙම ඡායාරූප ස්ථානය මකා දමන්න? එහි ඡායාරූප සාමාන්ය ගැලරිය තබා ඇත.</string>
 </resources>

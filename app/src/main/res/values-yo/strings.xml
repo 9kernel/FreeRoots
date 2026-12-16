@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Àwọn ìṣàmúlò-ètò ìgbàdúnró fún ẹ̀yàn yìí</string>
     <string name="growth_compare_help">Yan àwọn ìṣàmúlò-ètò mejì láti báwọn fálù wọn sọrọ nínú ìṣàmúlò-ètò ìṣàfarawé. Àwọn ìṣàmúlò-ètò ìṣàmúlò-ètò tí a pàṣẹ́ ní pàtó.</string>
     <string name="growth_change">Àwọn ìṣàfarawé àwọn ìṣàmúlò-ètò</string>
+    <string name="photo_stations">Àwọn àwọn ààyè-iṣẹ́ àwòrán tí a fi pamọ́</string>
+    <string name="create_photo_station">Àwọn ààyè-iṣẹ́ àwòrán tuntun</string>
+    <string name="photo_bearing">Àwọn ìṣàfarawé kamẹra (degrees)</string>
+    <string name="photo_interval">Ìpàdé ìparí iṣẹ́ nínú àwọn ọjọ́ (òfẹ̀)</string>
+    <string name="photo_next_due">Àwọn fọtò tókàn (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Fi ojú kọ̀ǹpútà àti àwọn ààyè-iṣẹ́ kamẹrà rẹ̀ pamọ́ fún àwọn àwòrán tí a fẹ́. Àwọn àwọn àwọn àwòrán tí a fi àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn àwọn</string>
+    <string name="photo_station_notice">Àwọn ààyè-iṣẹ́ àwọn fọtó àìṣàmúlò-ètò</string>
+    <string name="remove_photo_station">Pa àwọn ààyè-iṣẹ́ fọtò kù</string>
+    <string name="photo_station_delete">Pa àwọn àwòrán yìí kù? Àwọn àwòrán náà á fi kù nínú àwọn àwọn àwòrán ìpele.</string>
 </resources>

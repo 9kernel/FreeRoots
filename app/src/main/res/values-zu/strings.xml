@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Ukulinganiselwa kokukhula komhlahla</string>
     <string name="growth_compare_help">Khetha izilinganiso ezimbili zokuqhathanisa amaxabiso abo ngokulandelelana kwesikhathi. Izilinganiso ezilungisiwe zikhishwa.</string>
     <string name="growth_change">Guqula phakathi kwezilinganiso</string>
+    <string name="photo_stations">Amaphuzu esithombe esiqinile</string>
+    <string name="create_photo_station">Isithombe esitsha</string>
+    <string name="photo_bearing">Uhlelo lwekhamera (amaqondo)</string>
+    <string name="photo_interval">Phinda isikhala sezinsuku (okukhethwa kukho)</string>
+    <string name="photo_next_due">Usuku lwesithombe esilandelayo (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Gcina indawo yokubheka nekhamera yayo ephathekayo ukuze uphinde uthathe izithombe. Ukungeza isithombe kwenza isikhumbuza esiphindayo noma sisusa isikhumbuza esisodwa.</string>
+    <string name="photo_station_notice">Isithombe esicwangcisiwe sizofika.</string>
+    <string name="remove_photo_station">Cisha indawo yesithombe</string>
+    <string name="photo_station_delete">Cisha lesi sithombe? Izithombe zayo zizohlala kwi-gallery jikelele.</string>
 </resources>

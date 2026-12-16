@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Měření růstu tohoto stromu</string>
     <string name="growth_compare_help">Vyberte dvě měření, jejichž hodnoty chcete porovnat v chronologickém pořadí.</string>
     <string name="growth_change">Změna mezi měřeními</string>
+    <string name="photo_stations">Pevné foto body</string>
+    <string name="create_photo_station">Nový foto bod</string>
+    <string name="photo_bearing">Sklon kamery (stupně)</string>
+    <string name="photo_interval">Interval opakování ve dnech (volitelné)</string>
+    <string name="photo_next_due">Datum další fotografie (RRRR-MM-DD)</string>
+    <string name="photo_station_help">Přidáním fotografie se posune opakující se připomenutí nebo se vymaže jednorázové připomenutí.Přidáním fotografie se posune opakující se připomenutí nebo se vymaže jednorázové připomenutí.</string>
+    <string name="photo_station_notice">Je splatná naplánovaná fotografie.</string>
+    <string name="remove_photo_station">Odstranění bodu fotografie</string>
+    <string name="photo_station_delete">Smazat tento fotobod? Jeho fotografie zůstanou v obecné galerii.</string>
 </resources>

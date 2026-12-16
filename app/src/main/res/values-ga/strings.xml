@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Tomhais fáis don chrann seo</string>
     <string name="growth_compare_help">Roghnaigh dhá thomhas chun a luachanna a chur i gcomparáid in ord croineolaíoch. Ní áirítear tomhais cheartaithe.</string>
     <string name="growth_change">Athrú idir tomhais</string>
+    <string name="photo_stations">Pointí grianghraif sheasta</string>
+    <string name="create_photo_station">Pointe nua grianghraif</string>
+    <string name="photo_bearing">Ceamara a bhfuil (céimeanna)</string>
+    <string name="photo_interval">Eatramh idir athshocrú i laethanta (roghnach)</string>
+    <string name="photo_next_due">An chéad dáta eile le haghaidh grianghraf (BBBB- MM- LL)</string>
+    <string name="photo_station_help">@ action: inmenu</string>
+    <string name="photo_station_notice">Tá grianghraf sceidealta dlite.</string>
+    <string name="remove_photo_station">Scrios pointe grianghraif</string>
+    <string name="photo_station_delete">Scrios an pointe grianghraf seo? Fanfaidh a ghrianghraif sa ghailearaí ginearálta.</string>
 </resources>

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Mezi kwasans pou arbr sa a</string>
     <string name="growth_compare_help">Chwazi de mezi pou konparay valè yo an lòd kronolojik. Metri ki koreksyon yo ekskli.</string>
     <string name="growth_change">Change between measurements</string>
+    <string name="photo_stations">Foto</string>
+    <string name="create_photo_station">Foto nouvo</string>
+    <string name="photo_bearing">Kamera</string>
+    <string name="photo_interval">Repètasyon antretyen an nan jou (fasil)</string>
+    <string name="photo_next_due">Dat foto pwochen (AAAA-MM-JJ)</string>
+    <string name="photo_station_help">Enskri yon pwen de vi ak direksyon kamera li pou retounen foto. Ajoute yon foto avanse yon retounen retounen oswa netwaye yon retounen yon fwa.</string>
+    <string name="photo_station_notice">Yon foto planifye se yon devwa.</string>
+    <string name="remove_photo_station">Efase foto</string>
+    <string name="photo_station_delete">Efase foto sa a? Foto li yo pral rete nan galeri jeneral la.</string>
 </resources>

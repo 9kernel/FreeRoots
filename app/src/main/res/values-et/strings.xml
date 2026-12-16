@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Selle puu kasvumõõtmed</string>
     <string name="growth_compare_help">Valige kaks mõõdet, et võrrelda nende väärtusi kronoloogilises järjekorras. Korrigeeritud mõõtmised jäetakse välja.</string>
     <string name="growth_change">Mõõtmiste vaheline muutus</string>
+    <string name="photo_stations">Fikseeritud fotopunktid</string>
+    <string name="create_photo_station">Uus fotopunkt</string>
+    <string name="photo_bearing">Kaamera laager (kraadides)</string>
+    <string name="photo_interval">Kordusintervall päevades (valikuline)</string>
+    <string name="photo_next_due">Järgmise foto kuupäev (AAAA-KK-PP)</string>
+    <string name="photo_station_help">Foto lisamine viib korduva meeldetuletuse edasi või tühistab ühekordse meeldetuletuse.Save a viewpoint and its camera orientation for repeated photos.</string>
+    <string name="photo_station_notice">Plaanitud foto on tähtajaline.</string>
+    <string name="remove_photo_station">Kustuta fotopunkt</string>
+    <string name="photo_station_delete">Kas kustutada see fotopunkt? Selle fotod jäävad üldisesse galeriisse.</string>
 </resources>

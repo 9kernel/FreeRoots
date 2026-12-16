@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Vækstmålinger for dette træ</string>
     <string name="growth_compare_help">Vælg to målinger for at sammenligne deres værdier i kronologisk rækkefølge. Korrigerede målinger udelades.</string>
     <string name="growth_change">Ændring mellem målinger</string>
+    <string name="photo_stations">Faste fotopunkter</string>
+    <string name="create_photo_station">Nyt fotopunkt</string>
+    <string name="photo_bearing">Kameraets leje (grader)</string>
+    <string name="photo_interval">Gentagelsesinterval i dage (valgfrit)</string>
+    <string name="photo_next_due">Næste fotodato (ÅÅÅÅ-MM-DD)</string>
+    <string name="photo_station_help">Hvis du tilføjer et billede, flyttes en tilbagevendende påmindelse frem, eller en engangspåmindelse ryddes, så du kan tage flere billeder.</string>
+    <string name="photo_station_notice">Et planlagt fotografi forfalder.</string>
+    <string name="remove_photo_station">Slet fotopunkt</string>
+    <string name="photo_station_delete">Slet dette fotopunkt? Dets fotografier vil forblive i det generelle galleri.</string>
 </resources>

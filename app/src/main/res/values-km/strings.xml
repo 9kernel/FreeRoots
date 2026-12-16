@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ការ​វាស់វែង​ការ​លូតលាស់​សម្រាប់​មែកធាង​នេះ</string>
     <string name="growth_compare_help">ជ្រើស​ការ​វាស់​ពីរ​ដើម្បី​ប្រៀបធៀប​តម្លៃ​របស់​ពួក​វា​តាម​លំដាប់​កាលបរិច្ឆេទ &amp; # 160; ។ ការ​វាស់​ដែល​បាន​កែ​ត្រូវ​បាន​លុប​ចេញ &amp; # 160; ។</string>
     <string name="growth_change">ប្ដូរ​រវាង​ការ​វាស់</string>
+    <string name="photo_stations">ចំណុច​រូបថត​ថេរ</string>
+    <string name="create_photo_station">ចំណុច​រូបថត​ថ្មី</string>
+    <string name="photo_bearing">កា​រដាក់​ម៉ាស៊ីន​ថត (ដឺក្រេ)</string>
+    <string name="photo_interval">ចន្លោះពេល​ធ្វើ​ឡើងវិញ​គិត​ជា​ថ្ងៃ (ជម្រើស) @ info: whatsthis</string>
+    <string name="photo_next_due">កាលបរិច្ឆេទ​រូបថត​បន្ទាប់ (YYYY- MM- DD)</string>
+    <string name="photo_station_help">រក្សាទុក​ចំណុច​មើល និង​កាមេរ៉ា​របស់​វា​សម្រាប់​ថត​រូប​ឡើងវិញ &amp; # 160; ។ ការ​បន្ថែម​រូបថត​នឹង​ធ្វើ​ឲ្យ​កម្មវិធី​រំលឹក​កើតឡើង​ដដែលៗ​លឿន ឬ​ជម្រះ​កម្មវិធី​រំលឹក​ម្តង​មួយៗ &amp; # 160; ។</string>
+    <string name="photo_station_notice">រូបថត​ដែល​បាន​កំណត់​ពេល​ត្រូវ​បាន​ដល់​កំណត់ &amp; # 160; ។</string>
+    <string name="remove_photo_station">លុប​ចំណុច​រូបថត</string>
+    <string name="photo_station_delete">លុប​ចំណុច​រូបថត​នេះ​ឬ &amp; # 160;? រូបថត​របស់​វា​នឹង​នៅ​ក្នុង​វិចិត្រសាល​ទូទៅ &amp; # 160; ។</string>
 </resources>

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Ukuaji vipimo kwa ajili ya mti huu</string>
     <string name="growth_compare_help">Chagua vipimo viwili kulinganisha maadili yao katika mpangilio wa kihistoria. Vipimo sahihi ni nje.</string>
     <string name="growth_change">Mabadiliko kati ya vipimo</string>
+    <string name="photo_stations">Fixed picha pointi</string>
+    <string name="create_photo_station">Picha mpya</string>
+    <string name="photo_bearing">Kamera kushikamana (degrees)</string>
+    <string name="photo_interval">Rudia muda wa kupumzika katika siku (ya kuchagua)</string>
+    <string name="photo_next_due">Tarehe ya picha ijayo (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Kuokoa mtazamo na kamera yake kushika kwa ajili ya kurudia picha. Kuongeza picha inaboresha kumbukumbu ya kurudia au wazi kumbukumbu ya mara moja.</string>
+    <string name="photo_station_notice">Picha ya mpango ni lazima.</string>
+    <string name="remove_photo_station">Kufuta picha pointi</string>
+    <string name="photo_station_delete">Kufuta hii picha pointi? picha zake zitabaki katika galleri ya jumla.</string>
 </resources>

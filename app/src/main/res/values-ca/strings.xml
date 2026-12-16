@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Mesures de creixement per a aquest arbre</string>
     <string name="growth_compare_help">Seleccioneu dues mesures per comparar els seus valors en ordre cronològic. Les mesures corregides s\' exclueixen.</string>
     <string name="growth_change">Canvia entre mesures</string>
+    <string name="photo_stations">Punts de foto fixos</string>
+    <string name="create_photo_station">Nou punt de foto</string>
+    <string name="photo_bearing">Orientació de la càmera (graus)</string>
+    <string name="photo_interval">Interval de repetició en dies (opcional)</string>
+    <string name="photo_next_due">Data de la foto següent (AAAA- MM- DD)</string>
+    <string name="photo_station_help">Desa un punt de vista i la seva orientació de la càmera per a repetir fotografies. Afegir una foto avança un recordatori recurrent o neteja un recordatori d\' una sola vegada.</string>
+    <string name="photo_station_notice">Ha d\'haver-hi una fotografia programada.</string>
+    <string name="remove_photo_station">Esborra punt de foto</string>
+    <string name="photo_station_delete">Esborro aquest punt de fotografia? Les seves fotografies romandran a la galeria general.</string>
 </resources>

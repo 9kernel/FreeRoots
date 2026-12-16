@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Мерење раста за ово стабло</string>
     <string name="growth_compare_help">Изаберите две мере да бисте упоредили њихове вредности хронолошким редоследом. Исправљена мерења су искључена.</string>
     <string name="growth_change">Промена између мерења</string>
+    <string name="photo_stations">Фотографија фиксних тачака</string>
+    <string name="create_photo_station">Нова тачка фотографије</string>
+    <string name="photo_bearing">Камера (градусија)</string>
+    <string name="photo_interval">Интервал понављања у данима (не обавезно)</string>
+    <string name="photo_next_due">Следећи датум фотографије (ГГГГ- ММ- ДД)</string>
+    <string name="photo_station_help">Сачувај тачку погледа и њен положај на камери за понављање фотографија. Додавањем фотографије се покреће подсетник који се понавља или брисају подсетник који се појављује једном.</string>
+    <string name="photo_station_notice">На њој је приказана фотографија.</string>
+    <string name="remove_photo_station">Обриси тачку фотографије</string>
+    <string name="photo_station_delete">Да ли желите да избришете ову тачку фотографије? Њене фотографије ће остати у општој галерији.</string>
 </resources>

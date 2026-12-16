@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Ko ngā inenga tipu mō tēnei rākau</string>
     <string name="growth_compare_help">E rua ngā inenga e kōwhiri ana hei whakataurite i a rātau uara i roto i te raupapa wā. Ka tangohia ngā inenga tika.</string>
     <string name="growth_change">He huringa i waenganui i ngā inenga</string>
+    <string name="photo_stations">Whakapapa ngā ira whakaahua</string>
+    <string name="create_photo_station">Whakataki i te pūtātata</string>
+    <string name="photo_bearing">Ka whakatata te kāmera (waeine)</string>
+    <string name="photo_interval">Whakahou i te wā i roto i ngā rā (whakahaere)</string>
+    <string name="photo_next_due">Ko te rā o te whakaahua e whai ake nei (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Ka tiaki i tētahi wāhi tirohanga me ōna kāmera hei whakaahua whakahōu. Ka whakahōu te tāpiri i tētahi whakaahua i tētahi whakamātautau tāpiri, ka whakamātauria rānei tētahi whakamātautau kotahi.</string>
+    <string name="photo_station_notice">E hiahiatia ana he whakaahua i whakaritea.</string>
+    <string name="remove_photo_station">Whakahōu te ira whakaahua</string>
+    <string name="photo_station_delete">Whakahōu tēnei ira whakaahua? Ka noho tonu ōna whakaahua i roto i te whare whakaahua ahuwhānui.</string>
 </resources>

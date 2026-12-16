@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Miisaanka koritaanka ee geedkan</string>
     <string name="growth_compare_help">Dooro laba tirakoob si aad u barbardhigo qiimaha ay ku kala duwan yihiin. Tirakoobka saxsan waa la joojiyay.</string>
     <string name="growth_change">Isbedelka u dhexeeya miisaaniyadaha</string>
+    <string name="photo_stations">dhibcood sawirka</string>
+    <string name="create_photo_station">Xaaladda Sawirka</string>
+    <string name="photo_bearing">Kamerada (degmo)</string>
+    <string name="photo_interval">Isku-dhafka soo noqnoqoshada maalmaha (wax doorasho ah)</string>
+    <string name="photo_next_due">Maalinta sawirka xigta (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Ku kaydi aragti iyo kaamirooyinka ay ku jiraan sawirro la soo celinayo. Haddii aad sawir ku darto, waxaa soo baxaya xusuusin la soo celinayo ama waxaa la tirtiraa xusuusin hal mar ah.</string>
+    <string name="photo_station_notice">Sawirada qorshaysan waa la siiyaa.</string>
+    <string name="remove_photo_station">Dib u celi sawirka</string>
+    <string name="photo_station_delete">Deji sawirkan? Sawiradeeda waxay ku jiri doonaan galbeedka guud.</string>
 </resources>

@@ -6,6 +6,8 @@
 4. Use **Map** for local markers. Enable the online basemap when wanted, or use **Offline regions** to download the visible area within the size limits or import a raster MBTiles file.
 5. In **Routes**, choose an origin, stops, travel mode and stop order. A confirmed activity records watering. Use **Agenda** for scheduled and overdue work.
 6. In **Backup and restore**, create a backup with or without photos. Choose a password for encrypted ZIP data. Use **Merge a backup** to restore into an inventory. Existing UUIDs retain their values.
+
+Open **Fixed photo points** from the menu, a project or an area to save a viewpoint. Enter coordinates or a physical reference in the notes, and optionally set a camera bearing and the next photo date. A repeat interval advances the date when a photo is added. Without an interval, adding a photo clears the one-time reminder. Open a point’s gallery to compare two photographs. Due points appear in the agenda and can trigger a local notification when notifications are enabled.
 7. Use **Import and export** for data exchange. Enable coordinates or notes deliberately. Use **Settings** to choose a language, theme, units or block external features.
 
 Select species appropriate to the local ecosystem. Check planting permissions, land ownership, underground infrastructure and protected areas. Plan maintenance and responsible water use.

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ການ​ວັດແທກ​ການ​ເຕີບໂຕ​ຂອງ​ຕົ້ນ​ໄມ້​ນີ້</string>
     <string name="growth_compare_help">ເລືອກ​ການ​ວັດແທກ​ສອງ​ຢ່າງ ເພື່ອ​ປຽບທຽບ​ຄ່າ​ຂອງ​ພວກ​ມັນ​ຕາມ​ລຳດັບ​ເວລາ. ການ​ວັດແທກ​ທີ່​ໄດ້​ແກ້​ໄຂ​ຈະ​ຖືກ​ຍົກເວັ້ນ​ອອກ​ໄປ.</string>
     <string name="growth_change">ປ່ຽນ​ລະຫວ່າງ​ການ​ວັດ​ແທກ</string>
+    <string name="photo_stations">ຈຸດ​ຖ່າຍ​ຮູບ​ທີ່​ບໍ່​ປ່ຽນແປງ</string>
+    <string name="create_photo_station">ຈຸດ​ຮູບ​ໃໝ່</string>
+    <string name="photo_bearing">ທິດທາງ​ຂອງ​ກ້ອງຖ່າຍຮູບ (ອົງສາ)</string>
+    <string name="photo_interval">ໄລຍະເວລາ​ເຮັດ​ຄືນ​ໃໝ່​ເປັນ​ມື້ (ເປັນ​ທາງເລືອກ)</string>
+    <string name="photo_next_due">ມື້​ຖ່າຍ​ຮູບ​ຕໍ່ໄປ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ບັນທຶກຈຸດເບິ່ງ ແລະ ຈຸດສຸມຂອງກ້ອງຖ່າຍຮູບ ເພື່ອຖ່າຍຮູບຄືນໃໝ່. ການເພີ່ມຮູບຖ່າຍ ຈະສົ່ງຂໍ້ຄວາມເຕືອນທີ່ເກີດຂຶ້ນເລື້ອຍໆ ຫຼື ຖອນຂໍ້ຄວາມເຕືອນທີ່ເກີດຂຶ້ນຄັ້ງດຽວ.</string>
+    <string name="photo_station_notice">ຮູບຖ່າຍທີ່ວາງແຜນໄວ້ແມ່ນຕ້ອງເຮັດ</string>
+    <string name="remove_photo_station">ເອົາ​ຈຸດ​ຮູບ​ຖ່າຍ​ອອກ</string>
+    <string name="photo_station_delete">ເອົາ​ຮູບ​ຖ່າຍ​ນີ້​ອອກ​ຈາກ​ແຖບ​ຮູບ​ຖ່າຍ​ບໍ? ຮູບ​ຖ່າຍ​ຂອງ​ມັນ​ຈະ​ຍັງ​ເຫຼືອ​ຢູ່​ໃນ​ແຄມ​ເປນ​ທົ່ວໄປ.</string>
 </resources>

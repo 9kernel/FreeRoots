@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Meritve rasti za to drevo</string>
     <string name="growth_compare_help">Izberite dve meritvi, da primerjate njuni vrednosti v kronološkem vrstnem redu. Popravljene meritve so izključene.</string>
     <string name="growth_change">Sprememba med meritvami</string>
+    <string name="photo_stations">Fiksne foto točke</string>
+    <string name="create_photo_station">Nova foto točka</string>
+    <string name="photo_bearing">Ležaj kamere (stopnje)</string>
+    <string name="photo_interval">Interval ponavljanja v dneh (izbirno)</string>
+    <string name="photo_next_due">Datum naslednje fotografije (LLLL-MM-DD)</string>
+    <string name="photo_station_help">Če dodate fotografijo, se ponavljajoči se opomnik premakne naprej, enkratni opomnik pa se počisti.</string>
+    <string name="photo_station_notice">Načrtovana fotografija je v teku.</string>
+    <string name="remove_photo_station">Izbrišite točko fotografije</string>
+    <string name="photo_station_delete">Izbriši to foto točko? Fotografije bodo ostale v splošni galeriji.</string>
 </resources>

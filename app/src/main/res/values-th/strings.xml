@@ -329,4 +329,13 @@
     <string name="growth_by_tree">การวัดการเติบโตของต้นไม้นี้</string>
     <string name="growth_compare_help">เลือกค่าการวัดสองตัวเพื่อเปรียบเทียบค่าของมันตามลำดับเวลา ค่าที่ถูกแก้ไขจะถูกลบออกไป</string>
     <string name="growth_change">เปลี่ยนระหว่างการวัด</string>
+    <string name="photo_stations">จุดถ่ายภาพที่ไม่เปลี่ยนแปลง</string>
+    <string name="create_photo_station">จุดถ่ายภาพใหม่</string>
+    <string name="photo_bearing">ทิศทางของกล้อง (องศา)</string>
+    <string name="photo_interval">ช่วงเวลาการทำซ้ำเป็นวัน (เลือกได้)</string>
+    <string name="photo_next_due">วันถ่ายรูปถัดไป (YYYY- MM- DD)</string>
+    <string name="photo_station_help">บันทึกจุดมองและทิศทางของกล้องเพื่อใช้ถ่ายภาพซ้ำ การเพิ่มภาพจะส่งข้อความเตือนที่เกิดขึ้นอีก หรือลบข้อความเตือนที่เกิดขึ้นครั้งเดียว</string>
+    <string name="photo_station_notice">ถ่ายรูปตามกำหนดเวลา</string>
+    <string name="remove_photo_station">ลบจุดถ่ายภาพ</string>
+    <string name="photo_station_delete">ลบจุดถ่ายภาพนี้หรือไม่? ภาพถ่ายของมันจะยังคงอยู่ในแกลเลอรีภาพทั่วไป</string>
 </resources>

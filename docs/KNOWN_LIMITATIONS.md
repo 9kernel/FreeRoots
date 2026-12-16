@@ -1,7 +1,7 @@
 # Known limitations in 0.1.0
 
 - Translation catalogs need native-speaker review, especially terminology and plural grammar for less tested locales.
-- Removable demo projects, fixed landscape photo points, photo revisit schedules with an automatic series, and landscape-specific galleries remain open.
+- Removable demo projects remain open. Fixed photo points support local galleries and revisit reminders.
 - Primary field photos use Android's native camera app through a content URI. CameraX preview is outside this build.
 - Group watering applies schedules to selected trees and records each watering separately. Linked inventory groups, configurable seasonal rules, a flexible care recurrence engine, and individual maintenance-time recording remain incomplete.
 - SQLite backup/export materializes inventory JSON in memory. Large encrypted backups have a 64 MB policy limit and require ample disk for staging.

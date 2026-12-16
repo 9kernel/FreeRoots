@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Zuhaitz honen hazkunde-neurketak</string>
     <string name="growth_compare_help">Hautatu bi neurketa euren balioak ordena kronologikoan konparatzeko. Neurketa zuzenduak baztertzen dira.</string>
     <string name="growth_change">Aldatu neurketen artean</string>
+    <string name="photo_stations">Argazki-puntuak finkoak</string>
+    <string name="create_photo_station">Argazki-puntua berria</string>
+    <string name="photo_bearing">Kameraren orientazioa (graduak)</string>
+    <string name="photo_interval">Errepikatu tartea egunetan (aukerakoa)</string>
+    <string name="photo_next_due">Hurrengo argazkiaren data (UUUU-HH-EE)</string>
+    <string name="photo_station_help">Gorde ikuspegi bat eta bere kameraren orientazioa argazkiak errepikatzeko. Argazki bat gehitzeak oroigarri errepikakorra aurreratzen du edo behin-behineko oroigarria garbitzen du.</string>
+    <string name="photo_station_notice">Argazki bat ateratzeko ordua da.</string>
+    <string name="remove_photo_station">Ezabatu argazki-puntua</string>
+    <string name="photo_station_delete">Ezabatu argazki-puntua? Bere argazkiak galeria orokorrean geratuko dira.</string>
 </resources>

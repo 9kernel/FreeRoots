@@ -10,15 +10,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.freeroots.app.data.InventoryDatabase
 import org.freeroots.app.data.Photo
+import org.freeroots.app.data.StationPhoto
 import java.io.File
 import java.io.IOException
+import java.time.LocalDate
 
 class PhotoFiles(private val context: Context, private val database: InventoryDatabase) {
     private val directory = File(context.filesDir, "photos")
     fun image(id: String) = File(directory, "$id.jpg")
     fun thumbnail(id: String) = File(directory, "$id.thumb.jpg")
 
-    suspend fun add(uri: Uri, photo: Photo, quality: Int) = withContext(Dispatchers.IO) {
+    suspend fun add(uri: Uri, photo: Photo, quality: Int, stationId: String? = null) = withContext(Dispatchers.IO) {
         directory.mkdirs()
         val bitmap = decode(uri)
         try {
@@ -33,6 +35,12 @@ class PhotoFiles(private val context: Context, private val database: InventoryDa
                     if (thumb !== bitmap) thumb.recycle()
                 }
                 database.inventory().add(photo)
+                if (stationId != null) {
+                    val station = requireNotNull(database.inventory().photoStation(stationId))
+                    database.inventory().add(StationPhoto(photo.id, stationId))
+                    val next = station.intervalDays?.let { interval -> LocalDate.now().plusDays(interval).toString() }
+                    database.inventory().save(station.copy(nextDue = next))
+                }
             }
         } catch (error: Exception) {
             image(photo.id).delete()

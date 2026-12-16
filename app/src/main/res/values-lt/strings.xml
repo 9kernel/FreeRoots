@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Šio medžio augimo matavimai</string>
     <string name="growth_compare_help">Pasirinkite du matavimus, kad palygintumėte jų reikšmes chronologine tvarka. Pataisyti matavimai neįtraukiami.</string>
     <string name="growth_change">Pakeitimai tarp matavimų</string>
+    <string name="photo_stations">Fiksuoti foto taškai</string>
+    <string name="create_photo_station">Naujas nuotraukų taškas</string>
+    <string name="photo_bearing">Fotoaparato padėtis (laipsniai)</string>
+    <string name="photo_interval">Kartojimo intervalas dienomis (pasirinktinai)</string>
+    <string name="photo_next_due">Kitos nuotraukos data (MMMM-MM-DD)</string>
+    <string name="photo_station_help">Įrašykite vaizdo tašką ir jo fotoaparato kryptį, kad galėtumėte pakartotinai fotografuoti.Pridėję nuotrauką, iš anksto nustatote pasikartojantį priminimą arba išvalote vienkartinį priminimą.</string>
+    <string name="photo_station_notice">Reikia suplanuoti nuotrauką.</string>
+    <string name="remove_photo_station">Ištrinti nuotraukos tašką</string>
+    <string name="photo_station_delete">Ištrinti šį nuotraukų tašką? Jo nuotraukos liks bendroje galerijoje.</string>
 </resources>

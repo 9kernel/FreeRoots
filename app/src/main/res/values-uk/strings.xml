@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Вимірювання зростання для цього дерева</string>
     <string name="growth_compare_help">Виберіть два виміри, щоб порівняти їх значення у хронологічному порядку. Виправлені виміри буде вилучено.</string>
     <string name="growth_change">Змінити між вимірюваннями</string>
+    <string name="photo_stations">Фіксовані точки фото</string>
+    <string name="create_photo_station">Нова точка фото</string>
+    <string name="photo_bearing">Напрямок камери (градуси)</string>
+    <string name="photo_interval">Інтервал повторення у днях (необов\' язковий)</string>
+    <string name="photo_next_due">Дата наступного фото (РРРР- ММ- ДД)</string>
+    <string name="photo_station_help">Зберегти точку зору і її напрямок для повторних фотографій. Додання фотографії переносить повторне нагадування на наступний день або скасує одноразове нагадування.</string>
+    <string name="photo_station_notice">Запланована фотографія.</string>
+    <string name="remove_photo_station">Вилучити точку фото</string>
+    <string name="photo_station_delete">Вилучити цю точку фотографування? Фотографії залишаться у загальній галереї.</string>
 </resources>

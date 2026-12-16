@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Groeimetingen voor deze boom</string>
     <string name="growth_compare_help">Selecteer twee metingen om hun waarden in chronologische volgorde te vergelijken. Gecorrigeerde metingen worden uitgesloten.</string>
     <string name="growth_change">Verandering tussen metingen</string>
+    <string name="photo_stations">Vaste fotopunten</string>
+    <string name="create_photo_station">Nieuw fotopunt</string>
+    <string name="photo_bearing">Cameralager (graden)</string>
+    <string name="photo_interval">Herhaalinterval in dagen (optioneel)</string>
+    <string name="photo_next_due">Volgende foto datum (JJJJ-MM-DD)</string>
+    <string name="photo_station_help">Als u een foto toevoegt, wordt een terugkerende herinnering naar voren geschoven of wordt een eenmalige herinnering gewist.</string>
+    <string name="photo_station_notice">Een geplande foto is verschuldigd.</string>
+    <string name="remove_photo_station">Fotopunt verwijderen</string>
+    <string name="photo_station_delete">Dit fotopunt verwijderen? De foto\'s blijven in de algemene galerij staan.</string>
 </resources>

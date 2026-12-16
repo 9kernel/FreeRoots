@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Paglaki sukat para sa puno na ito</string>
     <string name="growth_compare_help">Piliin ang dalawang sukat upang ihambing ang kanilang mga halaga sa pagkakasunud-sunod ng panahon. Binagong sukat ay hindi kasama.</string>
     <string name="growth_change">Bago sa pagitan ng mga sukat</string>
+    <string name="photo_stations">Taning na mga puntos ng larawan</string>
+    <string name="create_photo_station">Bagong punto ng larawan</string>
+    <string name="photo_bearing">Kamera bearing (degree)</string>
+    <string name="photo_interval">Ulitin ang pagitan sa araw (opsyonal)</string>
+    <string name="photo_next_due">Susunod na petsa ng larawan (YYYY-MM-DD)</string>
+    <string name="photo_station_help">I-save ang isang viewpoint at ang mga camera bearing nito para sa mga paulit-ulit na larawan. Ang pagdaragdag ng isang larawan ay nagpapabilis ng isang paulit-ulit na paalala o nag-aalis ng isang pansamantalang paalala.</string>
+    <string name="photo_station_notice">Ang isang naka-iskedyul na larawan ay dahil.</string>
+    <string name="remove_photo_station">I-delete ang punto ng larawan</string>
+    <string name="photo_station_delete">I-delete ang puntong ito ng larawan? Ang mga larawan nito ay mananatiling sa pangkalahatang gallery.</string>
 </resources>

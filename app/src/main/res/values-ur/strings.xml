@@ -329,4 +329,13 @@
     <string name="growth_by_tree">اس درخت کے ليے و رست ميں</string>
     <string name="growth_compare_help">دو ميزان منتخب کريں انکے ما لوں کو وقتي ترتيب ميں ملا نے کے ليے صحيح ميزان خارج کريے جا تے هيں</string>
     <string name="growth_change">قياسات کے درمیان تبديلي</string>
+    <string name="photo_stations">ثابت فوٹو پوائنٹس</string>
+    <string name="create_photo_station">نیا فوٹو پوائنٹ</string>
+    <string name="photo_bearing">کیمرے کا رخ (درجات)</string>
+    <string name="photo_interval">دن میں دوبارہ مدت (اختياری)</string>
+    <string name="photo_next_due">اگلے فوٹو کی تاریخ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">دوبارہ فوٹو کے لیے ایک ویو پوائنٹ اور اس کی کیمرے کی سمت محفوظ کریں. ایک فوٹو شامل کرنے سے ایک دوبارہ یاد دلا یا ایک بار یاد دلا صاف ہو جاتا ہے.</string>
+    <string name="photo_station_notice">ایک مقررہ فوٹو گراف کی ضرورت ہے.</string>
+    <string name="remove_photo_station">فوٹو پوائنٹ حذف کریں</string>
+    <string name="photo_station_delete">اس فوٹو پوائنٹ کو حذف کریں؟ اس کی فوٹو عام گیلری میں رہ جائیں گی.</string>
 </resources>

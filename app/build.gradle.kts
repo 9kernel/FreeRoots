@@ -31,6 +31,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { viewBinding = true; aidl = true }
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
     androidResources { additionalParameters.add("--exclude-sources") }
     buildTypes {
         getByName("debug") { isPseudoLocalesEnabled = true }

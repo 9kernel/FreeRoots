@@ -34,9 +34,11 @@ import javax.crypto.spec.SecretKeySpec
 
 @Serializable
 data class InventorySnapshot(
-    val version: Int = 1, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
+    val version: Int = 2, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
     val batches: List<PlantingBatch>, val species: List<Species>, val events: List<CareEvent>,
-    val plans: List<ActivityPlan>, val photos: List<Photo>, val routePoints: List<RoutePoint> = emptyList(), val audio: List<AudioNote> = emptyList()
+    val plans: List<ActivityPlan>, val photos: List<Photo>, val routePoints: List<RoutePoint> = emptyList(),
+    val audio: List<AudioNote> = emptyList(), val stations: List<PhotoStation> = emptyList(),
+    val stationPhotos: List<StationPhoto> = emptyList()
 )
 
 enum class ExportFormat(val extension: String) { JSON("json"), CSV("csv"), GEOJSON("geojson"), KML("kml"), GPX("gpx") }
@@ -51,7 +53,9 @@ class PortableData(private val context: Context, private val database: Inventory
     private suspend fun snapshot(includePhotos: Boolean, includeAudio: Boolean = false) = database.withTransaction {
         InventorySnapshot(trees = dao.allTrees(), projects = dao.projects(), areas = dao.areas(),
             batches = dao.allBatches(), species = dao.allSpecies(), events = dao.allEvents(), plans = dao.allPlans(),
-            photos = if (includePhotos) dao.allPhotos() else emptyList(), routePoints = dao.routePoints(), audio = if (includeAudio) dao.allAudio() else emptyList())
+            photos = if (includePhotos) dao.allPhotos() else emptyList(), routePoints = dao.routePoints(),
+            audio = if (includeAudio) dao.allAudio() else emptyList(), stations = dao.photoStations(),
+            stationPhotos = if (includePhotos) dao.allStationPhotos() else emptyList())
     }
 
     suspend fun backup(uri: Uri, includePhotos: Boolean, password: CharArray?, includeAudio: Boolean = true) = withContext(Dispatchers.IO) {
@@ -159,10 +163,12 @@ class PortableData(private val context: Context, private val database: Inventory
     }
 
     private suspend fun merge(data: InventorySnapshot, entries: Map<String, File>): Pair<Int, Int> {
-        require(data.version == 1)
+        require(data.version in 1..2)
+        require(data.version != 1 || data.stations.isEmpty() && data.stationPhotos.isEmpty())
         val ids = listOf(data.trees.map(Tree::id), data.projects.map(Project::id), data.areas.map(PlantingArea::id),
             data.batches.map(PlantingBatch::id), data.species.map(Species::id), data.events.map(CareEvent::id),
-            data.plans.map(ActivityPlan::id), data.photos.map(Photo::id), data.routePoints.map(RoutePoint::id), data.audio.map(AudioNote::id))
+            data.plans.map(ActivityPlan::id), data.photos.map(Photo::id), data.routePoints.map(RoutePoint::id),
+            data.audio.map(AudioNote::id), data.stations.map(PhotoStation::id), data.stationPhotos.map(StationPhoto::photoId))
         ids.forEach { list ->
             require(list.size == list.toSet().size)
             list.forEach { require(UUID.fromString(it).toString() == it) }
@@ -175,6 +181,17 @@ class PortableData(private val context: Context, private val database: Inventory
             require(listOfNotNull(event.amount, event.heightCm, event.diameterCm).all { it.isFinite() && it >= 0 })
         }
         data.routePoints.forEach { it.point(); require(it.label.isNotBlank()) }
+        data.stations.forEach { station ->
+            require(station.name.isNotBlank() && (station.latitude == null) == (station.longitude == null))
+            station.point()
+            require(station.bearing == null || station.bearing.isFinite() && station.bearing >= 0 && station.bearing < 360)
+            require(station.intervalDays == null || station.intervalDays in 1..3650)
+            require(station.intervalDays == null || station.nextDue != null)
+            station.nextDue?.let(LocalDate::parse)
+        }
+        val photoIds = data.photos.map(Photo::id).toSet()
+        val stationIds = data.stations.map(PhotoStation::id).toSet()
+        require(data.stationPhotos.all { it.photoId in photoIds && it.stationId in stationIds })
         data.batches.forEach { require(it.count > 0 && (it.survivors == null || it.survivors in 0..it.count)) }
         val newFiles = mutableListOf<File>()
         try {
@@ -196,6 +213,7 @@ class PortableData(private val context: Context, private val database: Inventory
                 dao.mergeBatches(data.batches)
                 dao.mergeSpecies(data.species)
                 dao.mergeRoutePoints(data.routePoints)
+                dao.mergeStations(data.stations)
                 var sequence = dao.nextSequence()
                 val importedTrees = data.trees.map { tree ->
                     if (tree.sequence > 0) tree else tree.copy(sequence = sequence++)
@@ -228,6 +246,7 @@ class PortableData(private val context: Context, private val database: Inventory
                     source.copyTo(target, overwrite = true)
                     dao.add(note)
                 }
+                dao.mergeStationPhotos(data.stationPhotos)
                 inserted to (data.trees.size - inserted)
             }
         } catch (error: Exception) {
@@ -279,6 +298,12 @@ class PortableData(private val context: Context, private val database: Inventory
                         species = data.species.filter { treeIds == null }, batches = data.batches.filter { treeIds == null },
                         routePoints = if (treeIds != null || !includeLocation) emptyList() else data.routePoints.map {
                             it.copy(notes = it.notes.takeIf { _ -> includeNotes }.orEmpty())
+                        },
+                        stations = if (treeIds != null) emptyList() else data.stations.map { station ->
+                            station.copy(latitude = station.latitude.takeIf { includeLocation },
+                                longitude = station.longitude.takeIf { includeLocation },
+                                bearing = station.bearing.takeIf { includeLocation },
+                                notes = station.notes.takeIf { includeNotes }.orEmpty())
                         })))
                 }
                 ExportFormat.CSV -> {

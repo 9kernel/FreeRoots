@@ -329,4 +329,13 @@
     <string name="growth_by_tree">A fa növekedési mérései</string>
     <string name="growth_compare_help">Két mérés kijelölése az értékeik időrendi sorrendben történő összehasonlításához. A korrigáltak ki vannak zárva.</string>
     <string name="growth_change">Változás a mérések között</string>
+    <string name="photo_stations">Fix fotópontok</string>
+    <string name="create_photo_station">Új fotópont</string>
+    <string name="photo_bearing">Kamera dőlésszöge (fok)</string>
+    <string name="photo_interval">Ismétlési időköz napokban (nem kötelező)</string>
+    <string name="photo_next_due">Következő fénykép dátuma (ÉÉÉ-HH-NN)</string>
+    <string name="photo_station_help">Egy fénykép hozzáadásával előreléphet egy ismétlődő emlékeztetőt, vagy törölheti az egyszeri emlékeztetőt, és a fénykép hozzáadásával újra elkészítheti a fényképet.</string>
+    <string name="photo_station_notice">Egy ütemezett fénykép esedékes.</string>
+    <string name="remove_photo_station">Fényképpont törlése</string>
+    <string name="photo_station_delete">Törli ezt a fotópontot? A fotói az általános galériában maradnak.</string>
 </resources>

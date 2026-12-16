@@ -329,4 +329,13 @@
     <string name="growth_by_tree">এই গাছের বৃদ্ধির পরিমাপ</string>
     <string name="growth_compare_help">সময়ানুসারে তাদের মান তুলনা করার জন্য দুটি পরিমাপ নির্বাচন করুন । সঠিক পরিমাপ বাদ দেওয়া হবে ।</string>
     <string name="growth_change">মাপ পরিবর্তন করো</string>
+    <string name="photo_stations">স্থায়ী ফটো বিন্দু</string>
+    <string name="create_photo_station">নতুন ফটো বিন্দু</string>
+    <string name="photo_bearing">ক্যামেরা বেয়ারিং (ডিগ্রি)</string>
+    <string name="photo_interval">দিনে পুনরাবৃত্তির সময়কাল (আইচ্যুয়াল)</string>
+    <string name="photo_next_due">পরবর্তী ছবির তারিখ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">পুনরাবৃত্তিমূলক ফটোগ্রাফির জন্য একটি দৃষ্টিকোণ এবং এর ক্যামেরা অবস্থান সংরক্ষণ করুন। একটি ফটো যোগ করলে পুনরাবৃত্তিমূলক স্মরণলিপির সময় বাড়ানো হবে অথবা একবার স্মরণলিপি মুছে ফেলা হবে।</string>
+    <string name="photo_station_notice">ছবি তোলার সময় হয়েছে।</string>
+    <string name="remove_photo_station">ফটো বিন্দু মুছে ফেলো</string>
+    <string name="photo_station_delete">এই ফোটো পয়েন্টটি মুছে ফেলতে চান? এর ফটো সাধারণ গ্যালারিতে থাকবে।</string>
 </resources>

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">この木の成長測定</string>
     <string name="growth_compare_help">時間順に比較するための 2 つの測定値を選択します。修正された測定値は除外されます。</string>
     <string name="growth_change">測定間の変化</string>
+    <string name="photo_stations">固定写真点</string>
+    <string name="create_photo_station">新しいフォトポイント</string>
+    <string name="photo_bearing">カメラの傾き (度)</string>
+    <string name="photo_interval">繰り返しの間隔 (日) (オプション)</string>
+    <string name="photo_next_due">次の写真の日付 (YYYY-MM-DD)</string>
+    <string name="photo_station_help">写真を繰り返すためにビューポイントとカメラの方向を保存します。写真を追加すると、繰り返しのリマインダーを進めたり、一度のリマインダーをクリアします。</string>
+    <string name="photo_station_notice">予定の写真が必要です。</string>
+    <string name="remove_photo_station">写真点を削除</string>
+    <string name="photo_station_delete">この写真ポイントを削除しますか？その写真は一般ギャラリーに残ります。</string>
 </resources>

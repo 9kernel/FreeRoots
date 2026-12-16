@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Merania rastu pre tento strom</string>
     <string name="growth_compare_help">Vyberte dve merania, aby ste mohli porovnať ich hodnoty v chronologickom poradí.</string>
     <string name="growth_change">Zmena medzi meraniami</string>
+    <string name="photo_stations">Pevné foto body</string>
+    <string name="create_photo_station">Nový foto bod</string>
+    <string name="photo_bearing">Uloženie kamery (stupne)</string>
+    <string name="photo_interval">Interval opakovania v dňoch (voliteľné)</string>
+    <string name="photo_next_due">Dátum nasledujúcej fotografie (RRRR-MM-DD)</string>
+    <string name="photo_station_help">Uloženie pohľadu a jeho smeru pre opakované fotografovanie: Pridaním fotky sa posunie opakovaná pripomienka alebo vymaže jednorazová pripomienka.</string>
+    <string name="photo_station_notice">Je splatná naplánovaná fotografia.</string>
+    <string name="remove_photo_station">Odstránenie bodu fotografie</string>
+    <string name="photo_station_delete">Odstrániť tento fotobod? Jeho fotografie zostanú vo všeobecnej galérii.</string>
 </resources>

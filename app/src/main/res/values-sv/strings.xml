@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Tillväxtmätningar för detta träd</string>
     <string name="growth_compare_help">Välj två mätningar för att jämföra deras värden i kronologisk ordning, korrigerade mätningar utesluts.</string>
     <string name="growth_change">Ändra mellan mätningar</string>
+    <string name="photo_stations">Fasta fotopunkter</string>
+    <string name="create_photo_station">Ny fotopunkt</string>
+    <string name="photo_bearing">Kameraläge (grader)</string>
+    <string name="photo_interval">Upprepningsintervall i dagar (valfritt)</string>
+    <string name="photo_next_due">Nästa fotodatum (ÅÅÅÅ-MM-DD)</string>
+    <string name="photo_station_help">Spara en vypunkt och dess kamerariktning för att ta upprepade bilder.Lägg till ett foto för att flytta fram en återkommande påminnelse eller rensa en engångspåminnelse.</string>
+    <string name="photo_station_notice">Ett schemalagt fotografi ska göras.</string>
+    <string name="remove_photo_station">Radera fotopunkt</string>
+    <string name="photo_station_delete">Ta bort denna fotopunkt? Dess fotografier kommer att finnas kvar i det allmänna galleriet.</string>
 </resources>

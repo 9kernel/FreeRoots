@@ -329,4 +329,13 @@
     <string name="growth_by_tree">આ વૃક્ષ માટે વૃદ્ધિ માપન</string>
     <string name="growth_compare_help">સમયાંતરના ક્રમમાં તેમની કિંમતોની સરખામણી કરવા માટે બે માપનને પસંદ કરો. સુધારેલ માપનો બાકાત રાખવામાં આવે છે.</string>
     <string name="growth_change">માપદંડો વચ્ચે બદલો</string>
+    <string name="photo_stations">ચોક્કસ ફોટો બિંદુઓ</string>
+    <string name="create_photo_station">નવું ફોટો બિંદુ</string>
+    <string name="photo_bearing">કેમેરા બેરીઅર (ડિગ્રીઓ)</string>
+    <string name="photo_interval">દિવસોમાં પુનરાવર્તન અંતરાલ (વૈકલ્પિક)</string>
+    <string name="photo_next_due">આગળની ફોટો તારીખ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ફરીથી ફોટા લેવા માટે દ્રશ્યબિંદુ અને તેના કેમેરાનો સંગ્રહ કરો. ફોટો ઉમેરવાથી પુનરાવર્તિત યાદ અપાવનાર આગળ વધે છે અથવા એકવારની યાદ અપાવનાર સાફ કરે છે.</string>
+    <string name="photo_station_notice">સમયસરની તસવીર આવવાની છે.</string>
+    <string name="remove_photo_station">ફોટો બિંદુ કાઢી નાંખો</string>
+    <string name="photo_station_delete">આ ફોટો બિંદુ કાઢી નાંખો? તેના ફોટા સામાન્ય ગેલરીમાં રહેશે.</string>
 </resources>

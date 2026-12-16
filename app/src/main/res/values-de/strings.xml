@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Wachstumsmessungen für diesen Baum</string>
     <string name="growth_compare_help">Wählen Sie zwei Messungen aus, um ihre Werte in chronologischer Reihenfolge zu vergleichen. Korrigierte Messungen werden ausgeschlossen.</string>
     <string name="growth_change">Änderung zwischen Messungen</string>
+    <string name="photo_stations">Feste Fotopunkte</string>
+    <string name="create_photo_station">Neuer Fotopunkt</string>
+    <string name="photo_bearing">Kameralager (Grad)</string>
+    <string name="photo_interval">Wiederholungsintervall in Tagen (optional)</string>
+    <string name="photo_next_due">Datum des nächsten Fotos (JJJJ-MM-TT)</string>
+    <string name="photo_station_help">Speichern Sie einen Blickwinkel und seine Kameraausrichtung für wiederholte Aufnahmen.Durch das Hinzufügen eines Fotos wird eine wiederkehrende Erinnerung vorgeschoben oder eine einmalige Erinnerung gelöscht.</string>
+    <string name="photo_station_notice">Ein geplantes Foto ist fällig.</string>
+    <string name="remove_photo_station">Fotopunkt löschen</string>
+    <string name="photo_station_delete">Diesen Fotopunkt löschen? Die Fotos bleiben in der allgemeinen Galerie.</string>
 </resources>

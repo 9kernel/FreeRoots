@@ -110,6 +110,8 @@ class InventoryIntegrationTest {
         val root = kotlin.io.path.createTempDirectory(context.cacheDir.toPath(), "roundtrip").toFile()
         val tree = Tree(name = "Cedar", sequence = 1, latitude = -23.0, longitude = -46.0)
         val photo = Photo(treeId = tree.id)
+        val station = PhotoStation(name = "North view", latitude = -23.0, longitude = -46.0,
+            bearing = 90.0, intervalDays = 7, nextDue = today())
         val backup = File(root, "backup.fre")
         val raw = File(root, "source.png")
         val bitmap = Bitmap.createBitmap(20, 20, Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.GREEN) }
@@ -118,7 +120,10 @@ class InventoryIntegrationTest {
         try {
             database().inTest { source ->
                 source.inventory().save(tree)
-                PhotoFiles(context, source).add(Uri.fromFile(raw), photo, 85)
+                source.inventory().save(station)
+                assertTrue(source.inventory().photoStationsDue(today()))
+                PhotoFiles(context, source).add(Uri.fromFile(raw), photo, 85, station.id)
+                assertFalse(source.inventory().photoStationsDue(today()))
                 assertTrue(PhotoFiles(context, source).thumbnail(photo.id).exists())
                 PortableData(context, source).backup(Uri.fromFile(backup), true, "test password".toCharArray())
             }
@@ -131,10 +136,19 @@ class InventoryIntegrationTest {
                 assertEquals(0 to 1, transfer.restore(Uri.fromFile(backup), "test password".toCharArray()))
                 assertEquals(tree, destination.inventory().tree(tree.id))
                 assertEquals(photo, destination.inventory().allPhotos().single())
+                assertEquals(photo, destination.inventory().stationPhotos(station.id, 0).single())
+                assertEquals(LocalDate.now().plusDays(7).toString(), destination.inventory().photoStation(station.id)?.nextDue)
                 val geojson = File(root, "trees.geojson")
                 transfer.export(Uri.fromFile(geojson), ExportFormat.GEOJSON, false, false)
                 assertTrue(geojson.readText().contains("\"geometry\":null"))
                 assertFalse(geojson.readText().contains("-23.0"))
+                val json = File(root, "redacted.json")
+                transfer.export(Uri.fromFile(json), ExportFormat.JSON, false, false)
+                assertFalse(json.readText().contains("-23.0"))
+                assertFalse(json.readText().contains("-46.0"))
+                destination.inventory().deleteStation(station.id)
+                assertTrue(destination.inventory().stationPhotos(station.id, 0).isEmpty())
+                assertEquals(photo, destination.inventory().allPhotos().single())
             }
         } finally {
             database().inTest { PhotoFiles(context, it).delete(photo.id) }

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Augšanas mērījumi šim kokam</string>
     <string name="growth_compare_help">Atlasiet divus mērījumus, lai salīdzinātu to vērtības hronoloģiskā secībā. Koriģētie mērījumi netiek ņemti vērā.</string>
     <string name="growth_change">Izmaiņas starp mērījumiem</string>
+    <string name="photo_stations">Fiksētie foto punkti</string>
+    <string name="create_photo_station">Jauns foto punkts</string>
+    <string name="photo_bearing">Kameras leņķis (grādi)</string>
+    <string name="photo_interval">Atkārtošanās intervāls dienās (pēc izvēles)</string>
+    <string name="photo_next_due">Nākamā foto datums (GGGG-MM-DD)</string>
+    <string name="photo_station_help">Saglabājiet skata punktu un tā kameras virzienu atkārtotiem fotoattēliem.Pievienojot fotoattēlu, tiek pārcelts periodisks atgādinājums vai notīrīts vienreizējs atgādinājums.</string>
+    <string name="photo_station_notice">Ir jāveic plānotā fotogrāfija.</string>
+    <string name="remove_photo_station">Dzēst foto punktu</string>
+    <string name="photo_station_delete">Dzēst šo fotopunktu? Tā fotogrāfijas paliks vispārējā galerijā.</string>
 </resources>

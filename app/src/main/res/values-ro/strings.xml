@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Măsurători de creștere pentru acest copac</string>
     <string name="growth_compare_help">Selectați două măsurători pentru a le compara valorile în ordine cronologică. Măsurătorile corectate sunt excluse.</string>
     <string name="growth_change">Schimbarea între măsurători</string>
+    <string name="photo_stations">Puncte foto fixe</string>
+    <string name="create_photo_station">Nou punct foto</string>
+    <string name="photo_bearing">Rulaj aparat de fotografiat (grade)</string>
+    <string name="photo_interval">Intervalul de repetare în zile (opțional)</string>
+    <string name="photo_next_due">Data următoarei fotografii (AAAA-LL-ZZ)</string>
+    <string name="photo_station_help">Salvarea unui punct de vedere și a poziției camerei pentru repetarea fotografiilor Adăugarea unei poze avansează un memento recurent sau șterge un memento unic.</string>
+    <string name="photo_station_notice">O fotografie programată este datorată.</string>
+    <string name="remove_photo_station">Ștergerea punctului foto</string>
+    <string name="photo_station_delete">Ștergeți acest punct foto? Fotografiile sale vor rămâne în galeria generală.</string>
 </resources>

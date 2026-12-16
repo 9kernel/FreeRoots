@@ -329,4 +329,13 @@
     <string name="growth_by_tree">이 나무의 성장 측정</string>
     <string name="growth_compare_help">두 개의 측정값을 선택하여 시간 순서대로 값을 비교합니다. 수정된 측정값은 제외됩니다.</string>
     <string name="growth_change">측정 사이의 변경</string>
+    <string name="photo_stations">고정 사진 포인트</string>
+    <string name="create_photo_station">새 사진 포인트</string>
+    <string name="photo_bearing">카메라 베어링(도)</string>
+    <string name="photo_interval">반복 간격( 일) (선택 사항)</string>
+    <string name="photo_next_due">다음 사진 날짜 (YYYY-MM-DD)</string>
+    <string name="photo_station_help">반복 사진을 위해 관점과 카메라 각도를 저장합니다. 사진을 추가하면 반복되는 미리 알림이 앞당기거나 일회성 미리 알림이 지워집니다.</string>
+    <string name="photo_station_notice">예약된 사진이 올 거야</string>
+    <string name="remove_photo_station">사진 포인트 삭제</string>
+    <string name="photo_station_delete">이 사진 포인트를 삭제하시겠습니까? 이 포인트의 사진은 일반 갤러리에 남아 있습니다.</string>
 </resources>

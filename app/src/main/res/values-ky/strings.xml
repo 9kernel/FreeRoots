@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Бул даракты өстүрүү өлчөмү</string>
     <string name="growth_compare_help">Хронологиялык тизме боюнча салыштыруу үчүн эки өлчөмүн тандаңыз. Измененные измерения исключаются.</string>
     <string name="growth_change">Өлчөмүн өзгөртүү</string>
+    <string name="photo_stations">Фокалдык фотопункттар</string>
+    <string name="create_photo_station">Жаңы фото пункту</string>
+    <string name="photo_bearing">Камеранын багыты (градус)</string>
+    <string name="photo_interval">Күндөрдүн ичинде кайталоо интервалы (жеке тандоо)</string>
+    <string name="photo_next_due">Келишимдүү фотосүрөттүн датасы (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Фотосүрөттөрдү кайталоо үчүн көрүү бурчун жана анын камера багытын сактоо. Фотосүрөттү кошуу кайталануучу эскертүүнү жылдырат же бир жолу кайталануучу эскертүүнү тазалайт.</string>
+    <string name="photo_station_notice">Пландалган сүрөттүн мөөнөтү аяктады.</string>
+    <string name="remove_photo_station">Фотону өчүрүү</string>
+    <string name="photo_station_delete">Бул фотону өчүрүү керекпи? Анын сүрөттөрү жалпы галереяда калат.</string>
 </resources>

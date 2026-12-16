@@ -16,11 +16,11 @@ import org.freeroots.app.data.Photo
 import java.io.File
 
 internal fun MainActivity.storePhotos(uris: List<Uri>, treeId: String?, areaId: String?, eventId: String?,
-    beforeDelete: File? = null, after: () -> Unit) {
+    beforeDelete: File? = null, stationId: String? = null, after: () -> Unit) {
     val quality = getSharedPreferences("display", MODE_PRIVATE_VALUE).getInt("photo_quality", 85)
     act {
         try {
-            for (uri in uris) photoFiles.add(uri, Photo(treeId = treeId, eventId = eventId, areaId = areaId), quality)
+            for (uri in uris) photoFiles.add(uri, Photo(treeId = treeId, eventId = eventId, areaId = areaId), quality, stationId)
             message(R.string.record_saved)
         } finally {
             beforeDelete?.delete()
@@ -29,12 +29,13 @@ internal fun MainActivity.storePhotos(uris: List<Uri>, treeId: String?, areaId: 
     }
 }
 
-internal fun MainActivity.launchCamera(treeId: String?, areaId: String?, after: () -> Unit, eventId: String? = null) {
+internal fun MainActivity.launchCamera(treeId: String?, areaId: String?, after: () -> Unit, eventId: String? = null,
+    stationId: String? = null) {
     val file = File.createTempFile("capture-", ".jpg", File(cacheDir, "camera").apply { mkdirs() })
     val uri = FileProvider.getUriForFile(this, "$packageName.files", file)
     cameraFile = file
     cameraUri = uri
-    photosCallback = { storePhotos(it, treeId, areaId, eventId, file, after) }
+    photosCallback = { storePhotos(it, treeId, areaId, eventId, file, stationId, after) }
     try {
         takePicture.launch(uri)
     } catch (error: android.content.ActivityNotFoundException) {
@@ -45,14 +46,14 @@ internal fun MainActivity.launchCamera(treeId: String?, areaId: String?, after: 
 }
 
 internal fun MainActivity.galleryScreen(
-    treeId: String? = null, areaId: String? = null, eventId: String? = null,
+    treeId: String? = null, areaId: String? = null, eventId: String? = null, stationId: String? = null,
     returnTo: () -> Unit = { openTab(R.string.home) }
 ) {
     page(R.string.gallery, returnTo)
-    fun redraw() = galleryScreen(treeId, areaId, eventId, returnTo)
-    button(R.string.take_photo, primary = true) { launchCamera(treeId, areaId, { redraw() }, eventId) }
+    fun redraw() = galleryScreen(treeId, areaId, eventId, stationId, returnTo)
+    button(R.string.take_photo, primary = true) { launchCamera(treeId, areaId, { redraw() }, eventId, stationId) }
     button(R.string.choose_photos) {
-        photosCallback = { storePhotos(it, treeId, areaId, eventId, after = { redraw() }) }
+        photosCallback = { storePhotos(it, treeId, areaId, eventId, stationId = stationId, after = { redraw() }) }
         chooseImages.launch(arrayOf("image/*"))
     }
     val selection = linkedSetOf<Photo>()
@@ -64,7 +65,7 @@ internal fun MainActivity.galleryScreen(
     var offset = 0
     fun next() {
         load {
-            val records = dao.photos(treeId, areaId, eventId, offset)
+            val records = if (stationId == null) dao.photos(treeId, areaId, eventId, offset) else dao.stationPhotos(stationId, offset)
             if (records.isEmpty() && offset == 0) paragraph(getString(R.string.empty_items), rows)
             for (photo in records) {
                 val time = datetime(photo.timestamp)

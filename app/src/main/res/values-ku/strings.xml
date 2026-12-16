@@ -329,4 +329,13 @@
     <string name="growth_by_tree">پێوانەکانی گەشەکردن بۆ ئەم درەختە</string>
     <string name="growth_compare_help">دوو پێوانە هەڵبژێرە بۆ بەراوردکردنی نرخەکانیان بە ڕێکەوتی کات. پێوانە چاککراوەکان دەرناچن</string>
     <string name="growth_change">گۆڕان لە نێوان پێوانەکردنەکاندا</string>
+    <string name="photo_stations">وێنەی خاڵەکانی دیاریکراو</string>
+    <string name="create_photo_station">وێنەی نوێ</string>
+    <string name="photo_bearing">ڕەوانەی کامێرا بکە (درێژە)</string>
+    <string name="photo_interval">کاتی دووبارەبوونەوەی بە ڕۆژەکان (هەوڵبدە)</string>
+    <string name="photo_next_due">ڕۆژى وێنەی داهاتوو (YYYY-MM-DD)</string>
+    <string name="photo_station_help">شوێنی بینین و شوێنی کامێرا بۆ وێنەی دووبارە تۆمار بکە. زیادکردنی وێنەیەک یادخەرەوەیەکی دووبارە دروست دەکات یان یادخەرەوەیەکی یەکجاری پاک دەکاتەوە.</string>
+    <string name="photo_station_notice">وێنەیەکی دیاریکراوی پێویستە.</string>
+    <string name="remove_photo_station">خاڵێکی وێنەکان نەهێڵن</string>
+    <string name="photo_station_delete">ئەم شوێنە وێنەییە هەڵدەوەشێنیت؟ وێنەکان لە گالری گشتیدا دەمێننەوە</string>
 </resources>

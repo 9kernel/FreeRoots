@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ಈ ವೃಕ್ಷದ ಬೆಳವಣಿಗೆಯ ಮಾಪನಗಳು</string>
     <string name="growth_compare_help">ಕಾಲಕ್ರಮದಲ್ಲಿ ಅವುಗಳ ಮೌಲ್ಯಗಳನ್ನು ಹೋಲಿಸಲು ಎರಡು ಮಾಪನಗಳನ್ನು ಆರಿಸು. ಸರಿಪಡಿಸಿದ ಮಾಪನಗಳನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ.</string>
     <string name="growth_change">ಮಾಪನಗಳ ನಡುವೆ ಬದಲಾಯಿಸು</string>
+    <string name="photo_stations">ನಿಗದಿತ ಫೋಟೋ ಅಂಶಗಳು</string>
+    <string name="create_photo_station">ಹೊಸ ಫೋಟೋ ಬಿಂದು</string>
+    <string name="photo_bearing">ಕ್ಯಾಮೆರಾ ಸ್ಥಾನ (ಡಿಗ್ರಿಗಳಲ್ಲಿ)</string>
+    <string name="photo_interval">ದಿನಗಳಲ್ಲಿ ಪುನರಾವರ್ತನೆಯ ಅಂತರ (ಆಯ್ಕೆಯ)</string>
+    <string name="photo_next_due">ಮುಂದಿನ ಚಿತ್ರದ ದಿನಾಂಕ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ಪುನರಾವರ್ತನೆಯಾದ ಫೋಟೋಗಳಿಗೆ ಒಂದು ನೋಟದ ಸ್ಥಾನ ಮತ್ತು ಅದರ ಕ್ಯಾಮೆರಾವನ್ನು ಉಳಿಸಿ. ಒಂದು ಫೋಟೋವನ್ನು ಸೇರಿಸುವುದರಿಂದ ಪುನರಾವರ್ತನೆಯ ಸ್ಮೃತಿಸೂಚನೆಯನ್ನು ಮುಂದಕ್ಕೆ ಸಾಗಿಸಲಾಗುತ್ತದೆ ಅಥವ ಒಂದು ಬಾರಿ ಸ್ಮೃತಿಸೂಚನೆಯನ್ನು ಅಳಿಸಿಹಾಕಲಾಗುತ್ತದೆ.</string>
+    <string name="photo_station_notice">ಒಂದು ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿದ ಚಿತ್ರಣವು ಬೇಕಾಗಿದೆ.</string>
+    <string name="remove_photo_station">ಫೋಟೋ ಬಿಂದುವನ್ನು ಅಳಿಸಿಹಾಕು</string>
+    <string name="photo_station_delete">ಈ ಫೋಟೋ ಅಂಶವನ್ನು ಅಳಿಸಿಹಾಕಬೇಕೆ? ಇದರ ಫೋಟೋಗಳು ಸಾಮಾನ್ಯ ಸಂಗ್ರಹಾಲಯದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
 </resources>

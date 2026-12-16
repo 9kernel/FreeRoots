@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Medições de crescimento para esta árvore</string>
     <string name="growth_compare_help">Selecione duas medidas para comparar seus valores em ordem cronológica. As medidas corrigidas são excluídas.</string>
     <string name="growth_change">Alteração entre medições</string>
+    <string name="photo_stations">Pontos fixos da foto</string>
+    <string name="create_photo_station">Novo ponto de foto</string>
+    <string name="photo_bearing">Rolamento da câmera (graus)</string>
+    <string name="photo_interval">Intervalo de repetição em dias (opcional)</string>
+    <string name="photo_next_due">Data da próxima foto (AAAA-MM-DD)</string>
+    <string name="photo_station_help">Ao adicionar uma foto, um lembrete recorrente é avançado ou um lembrete único é apagado.</string>
+    <string name="photo_station_notice">Uma fotografia agendada é devida.</string>
+    <string name="remove_photo_station">Excluir ponto de foto</string>
+    <string name="photo_station_delete">Apagar este ponto de foto? Suas fotografias permanecerão na galeria geral.</string>
 </resources>

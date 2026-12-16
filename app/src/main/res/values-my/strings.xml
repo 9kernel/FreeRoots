@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ဒီသစ်ပင်အတွက် ကြီးထွားမှု တိုင်းတာမှုများ</string>
     <string name="growth_compare_help">စံချိန်စံညွှန်း အတိုင်းအတာ နှစ်ခုကို ရွေးပါ။ ပြင်ဆင်ထားသော စံချိန်စံညွှန်းများ ထုတ်ပယ်ထားသည်။</string>
     <string name="growth_change">တိုင်းတာမှုအကြား ပြောင်းလဲပါ</string>
+    <string name="photo_stations">ဓာတ်ပုံ အမှတ်များ</string>
+    <string name="create_photo_station">ဓာတ်ပုံ အမှတ်အသစ်</string>
+    <string name="photo_bearing">ကင်မရာ bearing (ဒီဂရီ)</string>
+    <string name="photo_interval">ရက်များဖြင့် ထပ်ခါတလဲလဲ အကြားအကွာအဝေး (ရွေးစရာ)</string>
+    <string name="photo_next_due">နောက်ထပ်ဓာတ်ပုံရက်စွဲ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">မြင်ကွင်းတစ်ချက်နှင့်ပုံရိပ်များကိုထပ်ခါတလဲလဲရိုက်ယူရန်အတွက်၎င်း၏ကင်မရာကိုသိမ်းဆည်းပါ။ ဓာတ်ပုံတစ်ခုကိုထည့်ခြင်းသည်ထပ်ခါတလဲလဲသတိပေးချက်ကိုတိုးမြှင့်ပေးသည်သို့မဟုတ်တစ်ကြိမ်သတိပေးချက်ကိုရှင်းလင်းပေးသည်။</string>
+    <string name="photo_station_notice">ဓာတ်ပုံရိုက်ဖို့ ချိန်းထားတယ်။</string>
+    <string name="remove_photo_station">ဓာတ်ပုံ အမှတ်ကို ဖယ်ထုတ်ပါ</string>
+    <string name="photo_station_delete">ဒီဓာတ်ပုံကိုပယ်ဖျက်ပါ? ၎င်း၏ဓာတ်ပုံများအများပြည်သူဓာတ်ပုံပြခန်းတွင်ကျန်ရစ်လိမ့်မည်။</string>
 </resources>

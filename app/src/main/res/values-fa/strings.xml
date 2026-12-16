@@ -329,4 +329,13 @@
     <string name="growth_by_tree">اندازه‌گیری‌های رشد برای این درخت</string>
     <string name="growth_compare_help">برگزیدن دو اندازه‌گیری برای مقایسه مقادیرشان به ترتیب زمانی. اندازه‌گیریهای اصلاح‌شده حذف می‌شوند.</string>
     <string name="growth_change">تغییر بین اندازه‌گیری‌ها</string>
+    <string name="photo_stations">نقطه‌های ثابت عکس</string>
+    <string name="create_photo_station">نقطه عکس جدید</string>
+    <string name="photo_bearing">جهت دوربین) درجه(</string>
+    <string name="photo_interval">بازه تکرار به روزها) اختیاری (@ option: check</string>
+    <string name="photo_next_due">تاریخ عکس بعدی) YYYY-MM-DD (</string>
+    <string name="photo_station_help">ذخیره‌ی نقطه دید و جهت دوربین آن برای عکس‌های تکراری. اضافه کردن یک عکس، یادآوری تکراری را پیش می‌برد یا یادآوری یکباره‌ای را پاک می‌کند.</string>
+    <string name="photo_station_notice">يه عکس برنامه ريزي شده موکول شده</string>
+    <string name="remove_photo_station">حذف نقطه عکس</string>
+    <string name="photo_station_delete">این نقطه عکس را حذف کنم؟ عکسهای آن در گالری عمومی باقی می‌مانند.</string>
 </resources>

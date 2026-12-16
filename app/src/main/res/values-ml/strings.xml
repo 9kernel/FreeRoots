@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ഈ വൃക്ഷത്തിനുള്ള വളര്‍ച്ചാ അളവുകള്‍</string>
     <string name="growth_compare_help">ക്രമത്തില്‍ അവരുടെ മൂല്യങ്ങള്‍ താരതമ്യം ചെയ്യാന്‍ രണ്ടു മാനദണ്ഡങ്ങള്‍ തെരഞ്ഞെടുക്കുക. ശരിയാക്കുന്ന മാനദണ്ഡങ്ങള്‍ ഒഴിവാക്കപ്പെടുന്നു.</string>
     <string name="growth_change">മാനദണ്ഡങ്ങള്‍ തമ്മില്‍ മാറ്റം വരുത്തുക</string>
+    <string name="photo_stations">ഫിക്സ്ഡ് ഫോട്ടോ പോയിന്റുകള്‍</string>
+    <string name="create_photo_station">പുതിയ ഫോട്ടോ പോയിന്ര്‍</string>
+    <string name="photo_bearing">ക്യാമറയുടെ തിരശ്ചീനത (ഡിഗ്രി)</string>
+    <string name="photo_interval">ദിവസങ്ങളില്‍ ആവര്‍ത്തന ഇടവേള (ഐച്ഛികം)</string>
+    <string name="photo_next_due">അടുത്ത ഫോട്ടോയുടെ തീയതി (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ഒരു വീക്ഷണകേന്ദ്രവും അതിലെ ക്യാമറയുടെ ദിശയും ആവര്‍ത്തിച്ചുള്ള ഫോട്ടോകള്‍ക്കായി സൂക്ഷിക്കുക. ഒരു ഫോട്ടോ ചേര്‍ക്കുന്നതു് ഒരു ആവര്‍ത്തിക്കുന്ന ഓര്‍മ്മപ്പെടുത്തല്‍ മുന്നോട്ടു് കൊണ്ടുപോകുന്നു അല്ലെങ്കില്‍ ഒരു തവണയുള്ള ഓര്‍മ്മപ്പെടുത്തല്‍ വെട്ടിമാറ്റുന്നു.</string>
+    <string name="photo_station_notice">ഒരു ചിത്രം നിർമ്മിക്കാൻ ഒരു വർഷമെടുക്കും.</string>
+    <string name="remove_photo_station">ഫോട്ടോ ബൂട്ട് വെട്ടിമാറ്റുക</string>
+    <string name="photo_station_delete">ഈ ഫോട്ടോ വില്ലേജ് വെട്ടിമാറ്റണമോ? ഇതിലെ ഫോട്ടോകള്‍ പൊതുവായ ഗാലറിയില്‍ തന്നെയുണ്ടാകും.</string>
 </resources>

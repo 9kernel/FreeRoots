@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.work.*
 import org.freeroots.app.R
 import org.freeroots.app.data.InventoryDatabase
+import org.freeroots.app.data.InventoryDao
 import org.freeroots.app.data.today
 import org.freeroots.app.ui.MainActivity
 import org.freeroots.app.ui.lastBackupPref
@@ -33,6 +34,7 @@ class CareNotifications(context: Context, parameters: WorkerParameters) : Corout
         val preferences = context.getSharedPreferences("display", Context.MODE_PRIVATE)
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.care_reminders), NotificationManager.IMPORTANCE_DEFAULT))
+        photoStationNotice(context, dao, manager)
         if (preferences.getBoolean("backup_reminder", false)) {
             val last = context.settings.data.first()[lastBackupPref] ?: 0L
             val now = System.currentTimeMillis()
@@ -74,4 +76,21 @@ class CareNotifications(context: Context, parameters: WorkerParameters) : Corout
                 PeriodicWorkRequestBuilder<CareNotifications>(1, TimeUnit.HOURS).build())
         }
     }
+}
+
+private suspend fun photoStationNotice(context: Context, dao: InventoryDao, manager: NotificationManager) {
+    val preferences = context.getSharedPreferences("display", Context.MODE_PRIVATE)
+    if (!dao.photoStationsDue(today())) {
+        manager.cancel(3)
+        return
+    }
+    if (preferences.getString("last_photo_notice", null) == today()) return
+    val intent = Intent(context, MainActivity::class.java).putExtra("photo_stations", true)
+    val open = PendingIntent.getActivity(context, 3, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    manager.notify(3, NotificationCompat.Builder(context, "field_care")
+        .setSmallIcon(R.drawable.ic_seed)
+        .setContentTitle(context.getString(R.string.photo_stations))
+        .setContentText(context.getString(R.string.photo_station_notice))
+        .setContentIntent(open).setAutoCancel(true).setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build())
+    preferences.edit().putString("last_photo_notice", today()).apply()
 }

@@ -118,6 +118,9 @@ internal fun MainActivity.agendaScreen(index: Int = 0) {
     fun append() {
         load {
             val plans = dao.agenda(index == 5, from?.toString(), until?.toString(), offset)
+            val stations = if (offset == 0 && index != 5) {
+                photoStationAgenda(from?.toString(), until?.toString(), rows, index)
+            } else false
             for (plan in plans) {
                 val tree = plan.treeId?.let { dao.tree(it) }
                 if (index != 5 && tree?.point() != null) routeIds.add(tree.id)
@@ -145,7 +148,7 @@ internal fun MainActivity.agendaScreen(index: Int = 0) {
                         }
                     }
                 }
-                if (plans.isEmpty() && due.isEmpty()) paragraph(getString(R.string.empty_items), rows)
+                if (plans.isEmpty() && due.isEmpty() && !stations) paragraph(getString(R.string.empty_items), rows)
             } else if (offset == 0 && plans.isEmpty()) paragraph(getString(R.string.empty_items), rows)
             offset += plans.size
             if (plans.size == 100) {
@@ -209,6 +212,7 @@ private fun MainActivity.projectDetails(project: Project) {
     button(R.string.edit) { projectEditor(project) { projectDetails(it) } }
     button(R.string.journal) { journalScreen(project = project) { projectDetails(project) } }
     button(R.string.areas) { areasScreen(project) { projectDetails(project) } }
+    button(R.string.photo_stations) { photoStationsScreen(projectId = project.id) { projectDetails(project) } }
     button(R.string.add_tree) { treeEditor(defaults = Tree(name = "", projectId = project.id), returnTo = { projectDetails(project) }) }
     scopedTrees(project = project.id) { projectDetails(project) }
 }
@@ -269,6 +273,7 @@ private fun MainActivity.areaDetails(area: PlantingArea, back: () -> Unit) {
     button(R.string.edit) { areaEditor(area, null) { areaDetails(it, back) } }
     button(R.string.create_batch) { batchEditor(area) { areaDetails(area, back) } }
     button(R.string.photos) { galleryScreen(areaId = area.id) { areaDetails(area, back) } }
+    button(R.string.photo_stations) { photoStationsScreen(area.projectId, area.id) { areaDetails(area, back) } }
     button(R.string.journal) { journalScreen(area = area) { areaDetails(area, back) } }
     fun individual(batch: PlantingBatch?) {
         treeEditor(defaults = Tree(name = "", areaId = area.id, projectId = area.projectId,

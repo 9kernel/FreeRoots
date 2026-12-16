@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Мерење на растот на ова дрво</string>
     <string name="growth_compare_help">Изберете две мерења за да ги споредите нивните вредности по хронолошки редослед. Коректните мерења се исклучени.</string>
     <string name="growth_change">Промени помеѓу мерењата</string>
+    <string name="photo_stations">Фиксни точки на фотографијата</string>
+    <string name="create_photo_station">Нова точка за фотографија</string>
+    <string name="photo_bearing">Насока на камерата (градуси)</string>
+    <string name="photo_interval">Интервал на повторување во дена (неопределено)</string>
+    <string name="photo_next_due">Следен датум на фотографијата (ГГГГ- МК- ДД)</string>
+    <string name="photo_station_help">Зачувај точка на гледање и насоката на камерата за повторување на фотографиите. Додавање на фотографија го одложува повторувачкиот потсетник или го брише еднократниот потсетник.</string>
+    <string name="photo_station_notice">Закажана е фотографија.</string>
+    <string name="remove_photo_station">Избриши точка на фотографија</string>
+    <string name="photo_station_delete">Дали сакате да ја избришете оваа точка за фотографии? Нејзините фотографии ќе останат во општата галерија.</string>
 </resources>

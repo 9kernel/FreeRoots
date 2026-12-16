@@ -329,4 +329,13 @@
     <string name="growth_by_tree">इस वृक्ष के लिए वृद्धि माप</string>
     <string name="growth_compare_help">दो मापों को चुनें जिनके मानों की तुलना कालानुक्रमिक क्रम में की जाए. सुधारित मापों को बाहर रखा जाएगा.</string>
     <string name="growth_change">मापों के बीच परिवर्तन</string>
+    <string name="photo_stations">स्थिर फोटो बिन्दु</string>
+    <string name="create_photo_station">नया फोटो बिन्दु</string>
+    <string name="photo_bearing">कैमरा स्थिरांक (डिग्रीज़)</string>
+    <string name="photo_interval">दिनों में दोहराएँ अंतराल (वैकल्पिक)</string>
+    <string name="photo_next_due">अगली फोटो तिथि (YYYY-MM-DD)</string>
+    <string name="photo_station_help">एक दृश्य बिंदु और इसके कैमरा को दोहराए जाने वाले फोटोग्राफ के लिए सहेजें. एक फोटो जोड़ने से एक पुनरावृत्ति स्मरण को आगे बढ़ाता है या एक एक बार स्मरण को साफ करता है.</string>
+    <string name="photo_station_notice">एक चित्रण का समय निर्धारित है।</string>
+    <string name="remove_photo_station">फोटो बिन्दु मिटाएँ</string>
+    <string name="photo_station_delete">इस फोटो बिंदु को मिटाएं? इसके फोटो सामान्य दीर्घा में रहेंगे.</string>
 </resources>

@@ -125,16 +125,19 @@ class MainActivity : AppCompatActivity() {
             }
         })
         val tab = savedInstanceState?.getInt("tab") ?: if (intent.getBooleanExtra("agenda", false)) R.string.agenda else R.string.home
-        openTab(tab)
+        val photoStations = intent.getBooleanExtra("photo_stations", false)
+        if (photoStations) photoStationsScreen() else openTab(tab)
         val onboarding = getSharedPreferences("onboarding", MODE_PRIVATE)
-        if (savedInstanceState == null && tab == R.string.home && !onboarding.getBoolean("seen", false)) {
-            val initialPage = pageGeneration
-            lifecycleScope.launch {
-                val empty = dao.inventorySize().first() == 0
-                if (!empty) onboarding.edit().putBoolean("seen", true).apply()
-                else if (pageGeneration == initialPage) {
-                    onboarding.edit().putBoolean("seen", true).apply()
-                    gettingStarted()
+        if (savedInstanceState == null && !photoStations && tab == R.string.home) {
+            if (!onboarding.getBoolean("seen", false)) {
+                val initialPage = pageGeneration
+                lifecycleScope.launch {
+                    val empty = dao.inventorySize().first() == 0
+                    if (!empty) onboarding.edit().putBoolean("seen", true).apply()
+                    else if (pageGeneration == initialPage) {
+                        onboarding.edit().putBoolean("seen", true).apply()
+                        gettingStarted()
+                    }
                 }
             }
         }
@@ -235,6 +238,7 @@ class MainActivity : AppCompatActivity() {
             R.string.journal to { journalScreen() }, R.string.projects to { projectsScreen() },
             R.string.areas to { areasScreen() }, R.string.species to { speciesScreen() },
             R.string.stats to { statistics() }, R.string.gallery to { galleryScreen() },
+            R.string.photo_stations to { photoStationsScreen() },
             R.string.backup to { backupScreen() }, R.string.interchange to { exportScreen() },
             R.string.settings to { settingsScreen() }, R.string.help to { helpScreen() }
         )

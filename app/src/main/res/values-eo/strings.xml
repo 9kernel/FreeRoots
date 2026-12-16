@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Mezuroj de kresko por tiu arbo</string>
     <string name="growth_compare_help">Elektu du mezurojn por kompari iliajn valorojn laŭ kronologia ordo. Korektitaj mezuroj estas ekskluditaj.</string>
     <string name="growth_change">Ŝanĝi inter mezuroj</string>
+    <string name="photo_stations">Fiksaj fotopunktoj</string>
+    <string name="create_photo_station">Nova fotopunkto</string>
+    <string name="photo_bearing">Kameraa direkto (gradoj)</string>
+    <string name="photo_interval">@ option: check</string>
+    <string name="photo_next_due">Sekva fotodato (JJJJ-MM-DD)</string>
+    <string name="photo_station_help">@ info: whatsthis</string>
+    <string name="photo_station_notice">Estas planita foto.</string>
+    <string name="remove_photo_station">Forigi fotopunkton</string>
+    <string name="photo_station_delete">Ĉu forigi tiun fotopunkton? Ĝiaj fotoj restos en la ĝenerala galerio.</string>
 </resources>

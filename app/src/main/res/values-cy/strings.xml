@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Mesuriadau twf ar gyfer y goeden hon</string>
     <string name="growth_compare_help">Dewiswch ddau fesur i gymharu eu gwerthoedd mewn trefn amserol. Ni gymerir mesurau wedi\' u cywiro.</string>
     <string name="growth_change">Newid rhwng mesurau</string>
+    <string name="photo_stations">Pwyntiau ffotograffau sefydlog</string>
+    <string name="create_photo_station">Pwynt ffotograff newydd</string>
+    <string name="photo_bearing">Lled y camera (graddau)</string>
+    <string name="photo_interval">Amser ail- ddigwydd mewn diwrnodau (dewisol)</string>
+    <string name="photo_next_due">Dyddiad y llun nesaf (BBBB-MM-DD)</string>
+    <string name="photo_station_help">Cadw man golwg a\'i gylchfan camera ar gyfer ffotograffau ail-ddigwydd. Mae ychwanegu llun yn cynyddu atgof ail-ddigwydd neu\'n clirio atgof un-amser.</string>
+    <string name="photo_station_notice">Mae llun trefnlenedig yn ddyledus.</string>
+    <string name="remove_photo_station">Dileu pwynt ffotograff</string>
+    <string name="photo_station_delete">Dileu\'r pwynt ffotograffau yma? Bydd ei luniau yn aros yn y galleri cyffredinol.</string>
 </resources>

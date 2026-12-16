@@ -328,4 +328,13 @@
     <string name="growth_by_tree">Growth measurements for this tree</string>
     <string name="growth_compare_help">Select two measurements to compare their values in chronological order. Corrected measurements are excluded.</string>
     <string name="growth_change">Change between measurements</string>
+    <string name="photo_stations">Fixed photo points</string>
+    <string name="create_photo_station">New photo point</string>
+    <string name="photo_bearing">Camera bearing (degrees)</string>
+    <string name="photo_interval">Repeat interval in days (optional)</string>
+    <string name="photo_next_due">Next photo date (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Save a viewpoint and its camera bearing for repeat photographs. Adding a photo advances a recurring reminder or clears a one-time reminder.</string>
+    <string name="photo_station_notice">A scheduled photograph is due.</string>
+    <string name="remove_photo_station">Delete photo point</string>
+    <string name="photo_station_delete">Delete this photo point? Its photographs will remain in the general gallery.</string>
 </resources>

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">የዚህ ዛፍ የዕድገት መጠን</string>
     <string name="growth_compare_help">ሁለት ርዝመቶችን በመምረጥ በጊዜ ርዝመት መሠረት ዋጋዎቻቸውን ያወዳድሩ። የተስተካከሉ ርዝመቶች አይካተቱም</string>
     <string name="growth_change">ለውጥ</string>
+    <string name="photo_stations">የፎቶ ግራፍ</string>
+    <string name="create_photo_station">አዲስ ፎቶ</string>
+    <string name="photo_bearing">የካሜራ ርቀት (ዲግሪዎች)</string>
+    <string name="photo_interval">የቀን ርቀት (ምርጫ)</string>
+    <string name="photo_next_due">የፊልም ቀን (YYYY-MM-DD)</string>
+    <string name="photo_station_help">የፎቶ ግራፍ መተላለፊያ</string>
+    <string name="photo_station_notice">የቀን መቁጠሪያ ፎቶግራፍ ያስፈልጋል</string>
+    <string name="remove_photo_station">ፎቶ</string>
+    <string name="photo_station_delete">ይህ የፎቶግራፍ ነጥብ አጥፉ? ፎቶግራፎቹ በታላቁ ግምጃ ቤት ውስጥ ይቀራሉ</string>
 </resources>

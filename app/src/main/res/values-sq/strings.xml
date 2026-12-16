@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Matjet e rritjes për këtë pemë</string>
     <string name="growth_compare_help">Zgjidh dy masa për të krahasuar vlerat e tyre në renditje kronologjike. Matjet e korrigjuara përjashtohen.</string>
     <string name="growth_change">Ndrysho mes masave</string>
+    <string name="photo_stations">Pikat e fiksuara të fotografisë</string>
+    <string name="create_photo_station">Pika e re e fotove</string>
+    <string name="photo_bearing">Kamera</string>
+    <string name="photo_interval">Intervali i përsëritjes në ditë (opsional)</string>
+    <string name="photo_next_due">Data e fotove të ardhshme (VVVV-MM-DD)</string>
+    <string name="photo_station_help">Ruaj një pikëpamje dhe pozicionin e saj të kamerës për fotografi të përsëritura. Shtimi i një fotografie paraprin një kujtesë të përsëritur ose pastron një kujtesë të një herëshme.</string>
+    <string name="photo_station_notice">Një fotografi e caktuar është e caktuar.</string>
+    <string name="remove_photo_station">Elemino pikë</string>
+    <string name="photo_station_delete">Elemino këtë pikë fotografike? Fotografitë e saj do të mbeten në galerinë e përgjithshme.</string>
 </resources>

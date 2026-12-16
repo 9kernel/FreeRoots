@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Энэ модны өсөлтийн хэмжээ</string>
     <string name="growth_compare_help">Хоёр хэмжээсийг сонгож, хэмжилтийн дүнгүүдийг цаг хугацааны дэс дараалалтай харьцуулах. Засварласан хэмжээсүүдийг хасна.</string>
     <string name="growth_change">Хэмжээний хооронд шилжих</string>
+    <string name="photo_stations">Цэвэр зураг</string>
+    <string name="create_photo_station">Шинэ гэрэл зураг</string>
+    <string name="photo_bearing">Камерын чиглэл (градус)</string>
+    <string name="photo_interval">Дахин давтах хугацаа (өдөр)</string>
+    <string name="photo_next_due">Дараагийн зурагны өдөр (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Зураг авахдаа харах цэгийг хадгал. Зураг нэмэхэд дахин давтагдашгүй санамж үүснэ эсвэл нэг удаагийн санамжийг арилгах болно.</string>
+    <string name="photo_station_notice">Зураг авахуулах хугацаа нь болжээ.</string>
+    <string name="remove_photo_station">Зургийн цэгийг устга</string>
+    <string name="photo_station_delete">Энэ зурагны цэгийг устгая уу? Энэ зураг нь нийт галерейд үлдэнэ.</string>
 </resources>

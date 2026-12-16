@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ამ ხის ზრდის ზომები</string>
     <string name="growth_compare_help">აირჩიეთ ორი გამოთვლა მათი მნიშვნელობების ქრონიკულ რიგში შედარებისთვის. გამოსწორებული გამოთვლები გამორიცხულია.</string>
     <string name="growth_change">ცვლილება ზომებს შორის</string>
+    <string name="photo_stations">ფოტოს წერტილები</string>
+    <string name="create_photo_station">ახალი ფოტო წერტილი</string>
+    <string name="photo_bearing">კამერის მიმართულება (დიაგრამები)</string>
+    <string name="photo_interval">განმეორების ინტერვალი დღეებში (სასურველია)</string>
+    <string name="photo_next_due">შემდეგი ფოტოს თარიღი (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ფოტოების განმეორებისას ხედვის წერტილის და მისი კამერის მიმართულების შენახვა. ფოტოს დამატება ასწრებს გამეორებადი შემხსენებლის გაშვებას ან ერთჯერადი შემხსენებლის გასუფთავებას.</string>
+    <string name="photo_station_notice">ჟლვეგა ჟნთმკა.</string>
+    <string name="remove_photo_station">ფოტოს წერტილის წაშლა</string>
+    <string name="photo_station_delete">ნამდვილად გსურთ ამ ფოტოს წაშლა? მისი ფოტოები დარჩება საერთო გალერეაში.</string>
 </resources>

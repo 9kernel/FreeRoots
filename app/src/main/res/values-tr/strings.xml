@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Bu ağaç için büyüme ölçüleri</string>
     <string name="growth_compare_help">Değerlerini kronolojik sırayla karşılaştırmak için iki ölçüm seçiniz. Düzeltilmiş ölçümler dışarıda bırakılır.</string>
     <string name="growth_change">Ölçümler arasında değişim</string>
+    <string name="photo_stations">Sabit fotoğraf noktaları</string>
+    <string name="create_photo_station">Yeni fotoğraf noktası</string>
+    <string name="photo_bearing">Kamera açısı (derece)</string>
+    <string name="photo_interval">Günlerdeki tekrar aralığı (isteğe bağlı)</string>
+    <string name="photo_next_due">Bir sonraki fotoğraf tarihi (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Tekrarlanan fotoğraflar için bir bakış açısı ve kamera yönünü kaydet. Bir fotoğraf eklemek tekrarlayan bir hatırlatmayı ileriye taşır veya tek seferdeki bir hatırlatmayı temizler.</string>
+    <string name="photo_station_notice">Fotoğraf çekilmesi planlanıyor.</string>
+    <string name="remove_photo_station">Fotoğraf noktasını sil</string>
+    <string name="photo_station_delete">Bu fotoğraf noktasını silmek ister misiniz? Fotoğrafları genel galeride kalacak.</string>
 </resources>

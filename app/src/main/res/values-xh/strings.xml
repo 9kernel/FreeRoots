@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Ubungakanani bokukhula komthi</string>
     <string name="growth_compare_help">Khetha iinjongo ezimbini zokuthelekiswa kwamaxabiso abo ngokulandelana kwexesha. Iinjongo ezilungisiweyo zilahliwe.</string>
     <string name="growth_change">Tshintsha phakathi kweemeko</string>
+    <string name="photo_stations">Iimpawu zefoto ezimiselweyo</string>
+    <string name="create_photo_station">Incopho entsha yomfanekiso</string>
+    <string name="photo_bearing">Ubeko lwekhamera (amaqondo)</string>
+    <string name="photo_interval">Phinda ixesha lokuphumla ngemihla (elikhethiweyo)</string>
+    <string name="photo_next_due">Umhla wefoto elandelayo (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Gcina indawo yokujonga kunye nekhamera yayo ejikelezayo ukuze uphinde uthathe iifoto. Ukongeza iifoto kwenza ukuba uphinde uphinde uqaphele okanye ucofe uqaphele olunye ixesha.</string>
+    <string name="photo_station_notice">Umfanekiso ocwangcisiweyo ulindelekile.</string>
+    <string name="remove_photo_station">Cima incopho yefoto</string>
+    <string name="photo_station_delete">Cima le ndawo yefoto? Iifoto zayo ziya kuhlala kwigalari yomfanekiso jikelele.</string>
 </resources>

@@ -329,4 +329,13 @@
     <string name="growth_by_tree">ਇਸ ਟਰੀ ਲਈ ਵਾਧੇ ਦਾ ਮਾਪ</string>
     <string name="growth_compare_help">ਦੋ ਮਾਪਣਾਵਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਮੁੱਲ ਦੀ ਤੁਲਨਾ ਕਰਨ ਲਈ ਸਮਾਂ- ਸਾਰਣੀ ਵਿੱਚ ਚੁਣੋ । ਠੀਕ ਕੀਤੇ ਮਾਪਣਾਵਾਂ ਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਵੇਗਾ ।</string>
     <string name="growth_change">ਮਾਪਾਂ ਵਿੱਚ ਤਬਦੀਲੀ</string>
+    <string name="photo_stations">ਸਥਿਰ ਫੋਟੋ ਬਿੰਦੂ</string>
+    <string name="create_photo_station">ਨਵਾਂ ਫੋਟੋ ਬਿੰਦੂ</string>
+    <string name="photo_bearing">ਕੈਮਰਾ ਰੇਟਿੰਗ (ਡਿਗਰੀ)</string>
+    <string name="photo_interval">ਦਿਨਾਂ ਵਿੱਚ ਦੁਹਰਾਓ ਅੰਤਰਾਲ (ਚੋਣਵਾਂ)</string>
+    <string name="photo_next_due">ਅਗਲੀ ਫੋਟੋ ਮਿਤੀ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">ਫੋਟੋਆਂ ਨੂੰ ਦੁਹਰਾਉ ਲਈ ਇੱਕ ਵਿਊਪੁਆਇੰਟ ਅਤੇ ਇਸ ਦਾ ਕੈਮਰਾ ਸੰਭਾਲੋ। ਇੱਕ ਫੋਟੋ ਸ਼ਾਮਲ ਕਰਨ ਨਾਲ ਇੱਕ ਦੁਹਰਾਉ ਯਾਦ ਪੱਤਰ ਅੱਗੇ ਵਧਦਾ ਹੈ ਜਾਂ ਇੱਕ ਵਾਰੀ ਯਾਦ ਪੱਤਰ ਸਾਫ਼ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="photo_station_notice">ਇੱਕ ਸੈਡਿਊਲਡ ਫੋਟੋਗਰਾਫ ਦਾ ਸਮਾਂ ਆ ਗਿਆ ਹੈ ।</string>
+    <string name="remove_photo_station">ਫੋਟੋ ਬਿੰਦੂ ਹਟਾਓ</string>
+    <string name="photo_station_delete">ਕੀ ਇਹ ਫੋਟੋ ਬਿੰਦੂ ਹਟਾਉਣਾ ਹੈ? ਇਸ ਦੀਆਂ ਫੋਟੋਆਂ ਆਮ ਗੈਲਰੀ ਵਿੱਚ ਰਹਿਣਗੀਆਂ ।</string>
 </resources>

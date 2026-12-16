@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Mkpụrụedemede nke mmepe maka tree a</string>
     <string name="growth_compare_help">Họrọ mkpebi abụọ ka ịtụle valiu ha n\'ụzọ klọnọlọ́ọgụ. Mkpebi ndị a gbanwere ahapụghị ha.</string>
     <string name="growth_change">Banye n\'etiti nhazi</string>
+    <string name="photo_stations">Ndesịta foto ndị ahụ</string>
+    <string name="create_photo_station">Foto ọfụụ</string>
+    <string name="photo_bearing">Kamera béèrì (degrees)</string>
+    <string name="photo_interval">N\'ime ụbọchị (n\'aka ekpe)</string>
+    <string name="photo_next_due">Ụbọchị foto nke ọzọ (YYYY-MM-DD)</string>
+    <string name="photo_station_help">Chekwaa ngosi ebe nakwa kamera ya na-egosipụta maka foto ndị a na-ebuli. Ịgbakwunye foto na-emegharị ihe n\'emegharị ma ọ bụ na-ehichapụ ihe n\'emegharị.</string>
+    <string name="photo_station_notice">Ụdịfoto ahazichara bụ nke ga-abịa.</string>
+    <string name="remove_photo_station">Hichaa foto</string>
+    <string name="photo_station_delete">Hichaa foto a? Foto ya ga-adị na galeriị ahụ.</string>
 </resources>

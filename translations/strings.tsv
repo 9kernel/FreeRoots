@@ -327,3 +327,12 @@ road_costs_progress	Comparing routes using the routing engine…	Comparando rota
 growth_by_tree	Growth measurements for this tree	Medições de crescimento desta árvore
 growth_compare_help	Select two measurements to compare their values in chronological order. Corrected measurements are excluded.	Selecione duas medições para comparar os valores em ordem cronológica. As medições corrigidas são excluídas.
 growth_change	Change between measurements	Variação entre as medições
+photo_stations	Fixed photo points	Pontos fotográficos fixos
+create_photo_station	New photo point	Novo ponto fotográfico
+photo_bearing	Camera bearing (degrees)	Azimute da câmera (graus)
+photo_interval	Repeat interval in days (optional)	Intervalo em dias (opcional)
+photo_next_due	Next photo date (YYYY-MM-DD)	Próxima fotografia (AAAA-MM-DD)
+photo_station_help	Save a viewpoint and its camera bearing for repeat photographs. Adding a photo advances a recurring reminder or clears a one-time reminder.	Salve um ponto de vista e o azimute da câmera para repetir fotografias. Ao adicionar uma foto, o lembrete recorrente avança ou o lembrete único é encerrado.
+photo_station_notice	A scheduled photograph is due.	A data de uma fotografia agendada chegou.
+remove_photo_station	Delete photo point	Excluir ponto fotográfico
+photo_station_delete	Delete this photo point? Its photographs will remain in the general gallery.	Excluir este ponto fotográfico? As fotografias continuarão na galeria geral.

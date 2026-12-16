@@ -329,4 +329,13 @@
     <string name="growth_by_tree">Μετρήσεις ανάπτυξης για αυτό το δέντρο</string>
     <string name="growth_compare_help">Επιλέξτε δύο μετρήσεις για να συγκρίνετε τις τιμές τους με χρονολογική σειρά. Οι διορθωμένες μετρήσεις εξαιρούνται.</string>
     <string name="growth_change">Αλλαγή μεταξύ μετρήσεων</string>
+    <string name="photo_stations">Σταθερά σημεία φωτογραφιών</string>
+    <string name="create_photo_station">Νέο σημείο φωτογραφιών</string>
+    <string name="photo_bearing">Ρουλεμάν καμερών (βαθμοί)</string>
+    <string name="photo_interval">Διάστημα επανάληψης σε ημέρες (προαιρετικό)</string>
+    <string name="photo_next_due">Επόμενη ημερομηνία φωτογραφίας (ΕΕΕΕ-ΜΜ-ΗΗ)</string>
+    <string name="photo_station_help">Αποθήκευση ενός σημείου θέασης και της κατεύθυνσης της κάμερας για επαναλαμβανόμενες φωτογραφίες Η προσθήκη μιας φωτογραφίας προωθεί μια επαναλαμβανόμενη υπενθύμιση ή εκκαθαρίζει μια εφάπαξ υπενθύμιση.</string>
+    <string name="photo_station_notice">Μια προγραμματισμένη φωτογραφία είναι απαραίτητη.</string>
+    <string name="remove_photo_station">Διαγραφή σημείου φωτογραφίας</string>
+    <string name="photo_station_delete">Διαγραφή αυτού του σημείου φωτογραφιών; Οι φωτογραφίες του θα παραμείνουν στη γενική συλλογή.</string>
 </resources>
