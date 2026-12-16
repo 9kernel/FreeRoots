@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_to_play:
+        description: Publish this verified build to Google Play internal testing
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -156,7 +162,7 @@ jobs:
   publish-internal:
     name: Publish verified build to Play internal testing
     needs: signed-bundle
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.signed-bundle.outputs.signed == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_to_play == true && github.ref == 'refs/heads/main' && needs.signed-bundle.outputs.signed == 'true'
     runs-on: ubuntu-24.04
     concurrency:
       group: play-internal-main
