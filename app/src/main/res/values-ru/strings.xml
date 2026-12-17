@@ -345,4 +345,6 @@
     <string name="care_duration">Время ухода (мин.)</string>
     <string name="repeat_help">Следующее действие следует за запланированным интервалом. Даты, уже прошедшие к моменту его выполнения, пропускаются.</string>
     <string name="event_custom">Настраиваемая деятельность</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="privacy_offline_notice">Внешние подключения заблокированы.</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="care_duration">Umhirðutími (mínútur)</string>
     <string name="repeat_help">Næsta aðgerð fylgir áætluðu millibili. Dagsetningar sem þegar eru liðnar þegar þú lýkur henni eru slepptar.</string>
     <string name="event_custom">Sérsniðin virkni</string>
+    <string name="privacy_policy">Persónuverndarstefna</string>
+    <string name="privacy_offline_notice">Það er lokað fyrir ytri tengingar.</string>
 </resources>

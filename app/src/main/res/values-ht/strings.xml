@@ -345,4 +345,6 @@
     <string name="care_duration">Tan swen (minutes)</string>
     <string name="repeat_help">Aktivite kap vini an swiv peryòd planifye a. Dat ki pase lè ou fin fè li a ap pase.</string>
     <string name="event_custom">Atik Custom</string>
+    <string name="privacy_policy">Règleman sou vi prive</string>
+    <string name="privacy_offline_notice">Koneksyon ekstèn yo bloke.</string>
 </resources>

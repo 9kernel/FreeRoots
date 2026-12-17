@@ -345,4 +345,6 @@
     <string name="care_duration">Masa penjagaan (minit)</string>
     <string name="repeat_help">Aktiviti seterusnya mengikuti tempoh yang dijadualkan. Tarikh yang telah lalu apabila anda selesaikan ia dilangkau.</string>
     <string name="event_custom">Aktiviti langganan</string>
+    <string name="privacy_policy">Dasar privasi</string>
+    <string name="privacy_offline_notice">Sambungan luar disekat.</string>
 </resources>

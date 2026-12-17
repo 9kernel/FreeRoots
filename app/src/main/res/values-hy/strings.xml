@@ -345,4 +345,6 @@
     <string name="care_duration">Ժամանակ (րոպեներ)</string>
     <string name="repeat_help">Հաջորդ գործողությունը կհետևի ծրագրված ժամանակահատվածին։ Այն օրերը, որոնք արդեն անցել են, երբ դուք ավարտել եք այն, կանցկացվեն։</string>
     <string name="event_custom">Ընտրյալ գործունեություն</string>
+    <string name="privacy_policy">Գաղտնիության քաղաքականություն</string>
+    <string name="privacy_offline_notice">Արտաքին կապերն արգելափակված են։</string>
 </resources>

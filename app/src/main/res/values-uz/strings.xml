@@ -345,4 +345,6 @@
     <string name="care_duration">Кўриб чиқиш вақти (дақиқаларда)</string>
     <string name="repeat_help">Кейинги ҳаракат режалаштирилган интервалдан кейин бўлади. Уни тугатганингизда ўтган саналар ўчирилади.</string>
     <string name="event_custom">Бошқа фаолият</string>
+    <string name="privacy_policy">Maxfiylik siyosati</string>
+    <string name="privacy_offline_notice">Tashqi ulanishlar bloklangan.</string>
 </resources>

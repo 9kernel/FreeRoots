@@ -345,4 +345,6 @@
     <string name="care_duration">ਦੇਖਭਾਲ ਸਮਾਂ (ਮਿੰਟ)</string>
     <string name="repeat_help">ਅਗਲੀ ਐਕਟਵਿਟੀ ਸ਼ੈਡਿਊਲ ਇੰਟਰਵਲ ਦੇ ਬਾਅਦ ਹੁੰਦੀ ਹੈ । ਜਦੋਂ ਤੁਸੀਂ ਇਹ ਪੂਰਾ ਕਰੋਗੇ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਬੀਤੀਆਂ ਮਿਤੀਆਂ ਛੱਡੀਆਂ ਜਾਣਗੀਆਂ ।</string>
     <string name="event_custom">ਕਸਟਮ ਐਕਟਵਿਟੀ</string>
+    <string name="privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
+    <string name="privacy_offline_notice">ਬਾਹਰੀ ਕਨੈਕਸ਼ਨ ਬਲੌਕ ਹਨ।</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="care_duration">@ label</string>
     <string name="repeat_help">@ info: status</string>
     <string name="event_custom">Propra aktiveco</string>
+    <string name="privacy_policy">Privateca politiko</string>
+    <string name="privacy_offline_notice">Eksternaj konektoj estas blokitaj.</string>
 </resources>

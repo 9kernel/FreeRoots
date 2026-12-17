@@ -345,4 +345,6 @@
     <string name="care_duration">Čas starostlivosti (minúty)</string>
     <string name="repeat_help">Ďalšia aktivita nasleduje po naplánovanom intervale, pričom dátumy, ktoré už uplynuli, sa preskočia.</string>
     <string name="event_custom">Vlastná aktivita</string>
+    <string name="privacy_policy">Zásady ochrany súkromia</string>
+    <string name="privacy_offline_notice">Externé pripojenia sú zablokované.</string>
 </resources>

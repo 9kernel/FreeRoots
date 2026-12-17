@@ -345,4 +345,6 @@
     <string name="care_duration">Thời gian chăm sóc (phút)</string>
     <string name="repeat_help">Hoạt động tiếp theo sẽ theo khoảng thời gian đã lên lịch. Các ngày đã qua khi bạn hoàn thành nó sẽ bị bỏ qua.</string>
     <string name="event_custom">Hoạt động tùy chỉnh</string>
+    <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="privacy_offline_notice">Kết nối bên ngoài đã bị chặn.</string>
 </resources>

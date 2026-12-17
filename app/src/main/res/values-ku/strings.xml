@@ -345,4 +345,6 @@
     <string name="care_duration">کاتی چاودێریکردن (خولەک)</string>
     <string name="repeat_help">چالاکیی داهاتوو دوای کاتی دیاریکراو دێت. کاتێک ئەنجامی دەدەیت، ئەو ڕۆژانەی کە تێپەڕیوون پشتگوێ دەخرێن</string>
     <string name="event_custom">چالاکییەکانی خۆت</string>
+    <string name="privacy_policy">Polîtîkaya nepeniyê</string>
+    <string name="privacy_offline_notice">Girêdanên derve hatine astengkirin.</string>
 </resources>

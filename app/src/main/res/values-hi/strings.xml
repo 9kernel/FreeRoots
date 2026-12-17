@@ -345,4 +345,6 @@
     <string name="care_duration">देखभाल समय (मिनट)</string>
     <string name="repeat_help">अगली क्रिया समय सारणीबद्ध अंतराल के बाद होती है. जब आप इसे पूरा करते हैं तो जो तिथियां पहले ही बीती हों उन्हें छोड़ दिया जाता है.</string>
     <string name="event_custom">मनपसंद क्रिया</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="privacy_offline_notice">बाहरी कनेक्शन अवरुद्ध हैं।</string>
 </resources>

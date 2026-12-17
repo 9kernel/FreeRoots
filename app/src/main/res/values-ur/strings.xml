@@ -345,4 +345,6 @@
     <string name="care_duration">منٹ</string>
     <string name="repeat_help">اگلے عمل کي شائد کيد ے ے فاصلے کے بعد کيے جا تا هے جب آپ اس کو مکمل کريں تو تا ريخوں کو چھوڑ دیا جاتا هے</string>
     <string name="event_custom">ذاتي فعاليت</string>
+    <string name="privacy_policy">رازداری کی پالیسی</string>
+    <string name="privacy_offline_notice">بیرونی رابطے مسدود ہیں۔</string>
 </resources>

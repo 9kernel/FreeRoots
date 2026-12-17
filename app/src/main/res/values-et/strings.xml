@@ -345,4 +345,6 @@
     <string name="care_duration">Hooldusaeg (minutit)</string>
     <string name="repeat_help">Järgmine tegevus järgneb plaanitud intervallile. Kuupäevad, mis on selle tegevuse lõpuleviimise ajal juba möödas, jäetakse vahele.</string>
     <string name="event_custom">Kohandatud tegevus</string>
+    <string name="privacy_policy">Privaatsuspoliitika</string>
+    <string name="privacy_offline_notice">Välised ühendused on blokeeritud.</string>
 </resources>

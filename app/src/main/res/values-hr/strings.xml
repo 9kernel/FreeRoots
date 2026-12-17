@@ -345,4 +345,6 @@
     <string name="care_duration">Vrijeme njege (minute)</string>
     <string name="repeat_help">Sljedeća aktivnost slijedi zakazani interval, a datumi koji su već prošli kada je završite preskaču se.</string>
     <string name="event_custom">Prilagođena aktivnost</string>
+    <string name="privacy_policy">Pravila privatnosti</string>
+    <string name="privacy_offline_notice">Vanjske su veze blokirane.</string>
 </resources>

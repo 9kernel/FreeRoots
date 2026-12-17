@@ -345,4 +345,6 @@
     <string name="care_duration">Amser gofal (munud)</string>
     <string name="repeat_help">Mae\'r weithred nesaf yn dilyn yr amserlen. Mae dyddiadau sydd wedi mynd heibio pan fyddwch yn ei chwblhau yn cael eu hepgor.</string>
     <string name="event_custom">Gweithrediad Addasiedig</string>
+    <string name="privacy_policy">Polisi preifatrwydd</string>
+    <string name="privacy_offline_notice">Mae cysylltiadau allanol wedi’u blocio.</string>
 </resources>

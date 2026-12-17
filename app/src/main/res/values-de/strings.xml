@@ -345,4 +345,6 @@
     <string name="care_duration">Pflegezeit (Minuten)</string>
     <string name="repeat_help">Die nächste Aktivität folgt dem geplanten Intervall, bereits vergangene Termine werden übersprungen.</string>
     <string name="event_custom">Benutzerdefinierte Aktivität</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="privacy_offline_notice">Externe Verbindungen sind gesperrt.</string>
 </resources>

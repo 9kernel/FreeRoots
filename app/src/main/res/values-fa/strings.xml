@@ -345,4 +345,6 @@
     <string name="care_duration">زمان مراقبت (دقیقه)</string>
     <string name="repeat_help">فعالیت بعدی پس از بازه زمان‌بندی شده انجام می‌شود. تاریخ‌هایی که قبلاً گذشته‌اند هنگامی که آن را تکمیل می‌کنید، پرش می‌شوند.</string>
     <string name="event_custom">فعالیت سفارشی</string>
+    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="privacy_offline_notice">اتصالات خارجی مسدود شده‌اند.</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="care_duration">Pag-aalaga oras (minuto)</string>
     <string name="repeat_help">Ang susunod na aktibidad ay sumusunod sa naka-iskedyul na pagitan. Mga petsa na nakalipas kapag nakumpleto mo ito ay skipped.</string>
     <string name="event_custom">Custom na gawain</string>
+    <string name="privacy_policy">Patakaran sa privacy</string>
+    <string name="privacy_offline_notice">Naka-block ang mga panlabas na koneksyon.</string>
 </resources>

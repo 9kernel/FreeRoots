@@ -345,4 +345,6 @@
     <string name="care_duration">ಕಾಳಜಿಯ ಸಮಯ (ನಿಮಿಷಗಳು)</string>
     <string name="repeat_help">ಮುಂದಿನ ಚಟುವಟಿಕೆಯು ನಿಗದಿಗೊಳಿಸಲಾದ ಅಂತರವನ್ನು ಅನುಸರಿಸಲಿದೆ. ನೀವು ಅದನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ ನಂತರ ಕಳೆದುಹೋದ ದಿನಾಂಕಗಳನ್ನು ತ್ಯಜಿಸಲಾಗುವುದು.</string>
     <string name="event_custom">ಗ್ರಾಹಕೀಯ ಚಟುವಟಿಕೆ</string>
+    <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="privacy_offline_notice">ಬಾಹ್ಯ ಸಂಪರ್ಕಗಳನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ.</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="care_duration">Ixesha lokukhathalela (imizuzu)</string>
     <string name="repeat_help">Umsebenzi olandelayo ulandela ixesha elicwangcisiweyo. Amaxesha adluleyo xa ugqiba umsebenzi ulahleka.</string>
     <string name="event_custom">Umsebenzi wesiko</string>
+    <string name="privacy_policy">Umgaqo-nkqubo wabucala</string>
+    <string name="privacy_offline_notice">Unxibelelwano lwangaphandle luvaliwe.</string>
 </resources>

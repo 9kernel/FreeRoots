@@ -103,6 +103,23 @@ internal fun MainActivity.settingsScreen() {
     button(R.string.language) { languagePicker { tag ->
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag.orEmpty()))
     } }
+    button(R.string.privacy_policy) {
+        act {
+            if (settings.data.first()[networkDisabledPref] == true) {
+                message(R.string.privacy_offline_notice)
+            } else {
+                val intent = android.content.Intent(
+                    android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse("https://9kernel.github.io/FreeRoots/privacy.html")
+                ).addCategory(android.content.Intent.CATEGORY_BROWSABLE)
+                try { startActivity(intent) }
+                catch (error: android.content.ActivityNotFoundException) {
+                    android.util.Log.w("FreeRoots", "No browser available", error)
+                    message(R.string.operation_failed)
+                }
+            }
+        }
+    }
     button(R.string.microphone_behavior) { microphoneSettings() }
     paragraph(getString(R.string.speech_unavailable))
     button(R.string.speech_language) { languagePicker { tag ->

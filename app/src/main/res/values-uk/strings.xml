@@ -345,4 +345,6 @@
     <string name="care_duration">Час догляду (хвилини)</string>
     <string name="repeat_help">Наступна дія буде виконано за запланованим інтервалом. Дата, яка вже минула, коли ви завершили цю дію, буде пропущено.</string>
     <string name="event_custom">Нетипова діяльність</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="privacy_offline_notice">Зовнішні з’єднання заблоковано.</string>
 </resources>

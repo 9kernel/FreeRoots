@@ -345,4 +345,6 @@
     <string name="care_duration">රැකබලා ගැනීමේ කාලය (මිනිත්තු)</string>
     <string name="repeat_help">මීළඟ ක්‍රියාව සටහන් කල කාල පරතරය අනුගමනය කරයි. ඔබ එය සම්පූර්ණ කරන විට දැනටමත් පසුගිය දින මඟහැරේ.</string>
     <string name="event_custom">අභිරුචි ක්‍රියාකාරකම්</string>
+    <string name="privacy_policy">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</string>
+    <string name="privacy_offline_notice">බාහිර සම්බන්ධතා අවහිර කර ඇත.</string>
 </resources>

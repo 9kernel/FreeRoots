@@ -416,4 +416,6 @@
     <string name="reminder_time" tools:ignore="MissingTranslation">Preferred summary time</string>
     <string name="reminder_silence" tools:ignore="MissingTranslation">Silence through date</string>
     <string name="group_water_reminder" tools:ignore="MissingTranslation">Tree groups are due for watering.</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_offline_notice">External connections are blocked.</string>
 </resources>

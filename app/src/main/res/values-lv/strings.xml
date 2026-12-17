@@ -345,4 +345,6 @@
     <string name="care_duration">Aprūpes laiks (minūtes)</string>
     <string name="repeat_help">Nākamā darbība seko ieplānotajam intervālam. Datumi, kas jau ir pagājuši, kad jūs to pabeidzat, tiek izlaisti.</string>
     <string name="event_custom">Pielāgota darbība</string>
+    <string name="privacy_policy">Privātuma politika</string>
+    <string name="privacy_offline_notice">Ārējie savienojumi ir bloķēti.</string>
 </resources>

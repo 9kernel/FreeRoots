@@ -345,4 +345,6 @@
     <string name="care_duration">Ápolási idő (perc)</string>
     <string name="repeat_help">A következő tevékenység az ütemezett időközt követi, és a befejezéskor már eltelt dátumokat kihagyja.</string>
     <string name="event_custom">Egyéni tevékenység</string>
+    <string name="privacy_policy">Adatvédelmi szabályzat</string>
+    <string name="privacy_offline_notice">A külső kapcsolatok le vannak tiltva.</string>
 </resources>

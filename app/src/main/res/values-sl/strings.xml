@@ -345,4 +345,6 @@
     <string name="care_duration">Čas nege (minute)</string>
     <string name="repeat_help">Naslednja dejavnost sledi načrtovanemu intervalu, datumi, ki so že pretekli, ko jo dokončate, pa se preskočijo.</string>
     <string name="event_custom">Dejavnost po meri</string>
+    <string name="privacy_policy">Pravilnik o zasebnosti</string>
+    <string name="privacy_offline_notice">Zunanje povezave so blokirane.</string>
 </resources>

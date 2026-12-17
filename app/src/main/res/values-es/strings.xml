@@ -345,4 +345,6 @@
     <string name="care_duration">Tiempo de cuidado (minutos)</string>
     <string name="repeat_help">La siguiente actividad sigue el intervalo programado, y las fechas que ya hayan pasado cuando la complete se omiten.</string>
     <string name="event_custom">Actividad personalizada</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="privacy_offline_notice">Las conexiones externas están bloqueadas.</string>
 </resources>

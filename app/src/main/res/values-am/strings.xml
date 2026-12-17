@@ -345,4 +345,6 @@
     <string name="care_duration">የጊዜ ገደብ (ሚኒቶች)</string>
     <string name="repeat_help">የሚቀጥለው እንቅስቃሴ የተቀመጠውን ጊዜያዊ ክፍተት ይከተላል. ሙሉ በሙሉ ከተሞላ በኋላ ያለፉት ቀኖች ይቀንሳሉ</string>
     <string name="event_custom">የተለመደው እንቅስቃሴ</string>
+    <string name="privacy_policy">የግላዊነት መመሪያ</string>
+    <string name="privacy_offline_notice">ውጫዊ ግንኙነቶች ታግደዋል።</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="care_duration">പരിചരണ സമയം (മിനിറ്റുകള്‍)</string>
     <string name="repeat_help">അടുത്ത പ്രവൃത്തി ക്രമീകരിച്ച ഇടവേളയ്ക്കു് ശേഷം തുടങ്ങുന്നു. നിങ്ങള്‍ അത് പൂര്‍ത്തിയാക്കിയാല്‍ കഴിഞ്ഞ തീയതികള്‍ വിട്ടുകളയുന്നു.</string>
     <string name="event_custom">ഇഷ്ടാനുസൃത പ്രവര്‍ത്തനം</string>
+    <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
+    <string name="privacy_offline_notice">ബാഹ്യ കണക്ഷനുകൾ തടഞ്ഞിരിക്കുന്നു.</string>
 </resources>

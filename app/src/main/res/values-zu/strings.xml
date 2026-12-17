@@ -345,4 +345,6 @@
     <string name="care_duration">Isikhathi sokuphatha (imizuzu)</string>
     <string name="repeat_help">Umsebenzi olandelayo ulandela isikhashana esicwangcisiwe. Amahora adlule lapho uqedela khona adlula.</string>
     <string name="event_custom">Umsebenzi ojwayelekile</string>
+    <string name="privacy_policy">Inqubomgomo yobumfihlo</string>
+    <string name="privacy_offline_notice">Ukuxhumana kwangaphandle kuvinjiwe.</string>
 </resources>

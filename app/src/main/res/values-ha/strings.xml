@@ -345,4 +345,6 @@
     <string name="care_duration">Lokacin kulawa (dakika)</string>
     <string name="repeat_help">@ action</string>
     <string name="event_custom">Aiki na ɗabi\'a</string>
+    <string name="privacy_policy">Manufar sirri</string>
+    <string name="privacy_offline_notice">An toshe haɗin waje.</string>
 </resources>

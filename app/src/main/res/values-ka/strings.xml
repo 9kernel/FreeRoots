@@ -345,4 +345,6 @@
     <string name="care_duration">დრო (წუთებში)</string>
     <string name="repeat_help">შემდეგი მოქმედება მომდევნო დაგეგმილ ინტერვალს მოჰყვება. თარიღები, რომლებიც უკვე გავიდა მისი დასრულების დროს, გადავარდნილი იქნება.</string>
     <string name="event_custom">ინდივიდუალური აქტიურობა</string>
+    <string name="privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
+    <string name="privacy_offline_notice">გარე კავშირები დაბლოკილია.</string>
 </resources>

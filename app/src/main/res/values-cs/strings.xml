@@ -345,4 +345,6 @@
     <string name="care_duration">Doba péče (minuty)</string>
     <string name="repeat_help">Další aktivita následuje po naplánovaném intervalu, data, která již uplynula, když jste ji dokončili, jsou přeskočena.</string>
     <string name="event_custom">Vlastní aktivita</string>
+    <string name="privacy_policy">Zásady ochrany osobních údajů</string>
+    <string name="privacy_offline_notice">Externí připojení jsou blokována.</string>
 </resources>

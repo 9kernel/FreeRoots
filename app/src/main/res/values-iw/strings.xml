@@ -345,4 +345,6 @@
     <string name="care_duration">זמן טיפול (דקות)</string>
     <string name="repeat_help">הפעילות הבאה עוקבת אחר התקופה המתוכננת. תאריך שעבר כבר כשהשלמת אותה נדחה.</string>
     <string name="event_custom">פעילות מותאמת אישית</string>
+    <string name="privacy_policy">מדיניות פרטיות</string>
+    <string name="privacy_offline_notice">חיבורים חיצוניים חסומים.</string>
 </resources>

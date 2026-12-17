@@ -345,4 +345,6 @@
     <string name="care_duration">ケア時間（分）</string>
     <string name="repeat_help">次のアクティビティはスケジュールされた間隔に従います。完了するときに既に過ぎた日付はスキップされます。</string>
     <string name="event_custom">カスタムアクティビティ</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="privacy_offline_notice">外部接続はブロックされています。</string>
 </resources>

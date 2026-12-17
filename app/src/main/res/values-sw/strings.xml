@@ -345,4 +345,6 @@
     <string name="care_duration">Care muda (dakika)</string>
     <string name="repeat_help">shughuli ijayo inafuata muda uliopangwa. Tarehe tayari zamani wakati kukamilisha ni skipped.</string>
     <string name="event_custom">shughuli</string>
+    <string name="privacy_policy">Sera ya faragha</string>
+    <string name="privacy_offline_notice">Miunganisho ya nje imezuiwa.</string>
 </resources>

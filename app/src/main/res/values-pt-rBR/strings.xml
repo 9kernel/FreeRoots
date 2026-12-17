@@ -416,4 +416,6 @@
     <string name="reminder_time">Horário preferido do resumo</string>
     <string name="reminder_silence">Silenciar até a data</string>
     <string name="group_water_reminder">Há grupos de árvores com rega pendente.</string>
+    <string name="privacy_policy">Política de Privacidade</string>
+    <string name="privacy_offline_notice">As conexões externas estão bloqueadas.</string>
 </resources>

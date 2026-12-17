@@ -345,4 +345,6 @@
     <string name="care_duration">Χρόνος φροντίδας (λεπτά)</string>
     <string name="repeat_help">Η επόμενη δραστηριότητα ακολουθεί το προγραμματισμένο διάστημα.Ημερομηνίες που έχουν ήδη παρέλθει όταν την ολοκληρώσετε παραλείπονται.</string>
     <string name="event_custom">Προσαρμοσμένη δραστηριότητα</string>
+    <string name="privacy_policy">Πολιτική απορρήτου</string>
+    <string name="privacy_offline_notice">Οι εξωτερικές συνδέσεις έχουν αποκλειστεί.</string>
 </resources>

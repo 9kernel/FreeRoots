@@ -345,4 +345,6 @@
     <string name="care_duration">وقت الرعاية (بالدقائق)</string>
     <string name="repeat_help">يتبع النشاط التالي الفترة الزمنية المحددة. يتم تخطّي التواريخ التي مضت بالفعل عندما تنتهي من النشاط.</string>
     <string name="event_custom">النشاط الجمركي</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="privacy_offline_notice">الاتصالات الخارجية محظورة.</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="care_duration">যত্ন নেওয়ার সময় (মিনিট)</string>
     <string name="repeat_help">পরবর্তী কার্যক্রম নির্ধারিত সময়ের মধ্যে সম্পন্ন হবে। আপনি যখন কার্যক্রমটি সম্পন্ন করবেন তখন যে সময়ের আগেই তা সম্পন্ন হয়েছে তা উপেক্ষা করা হবে।</string>
     <string name="event_custom">স্বনির্বাচিত কার্যকলাপ</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="privacy_offline_notice">বাহ্যিক সংযোগগুলি অবরুদ্ধ।</string>
 </resources>

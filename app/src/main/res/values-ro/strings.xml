@@ -345,4 +345,6 @@
     <string name="care_duration">Timp de îngrijire (minute)</string>
     <string name="repeat_help">Următoarea activitate urmează intervalul programat, iar datele care au trecut deja când ați finalizat-o sunt ignorate.</string>
     <string name="event_custom">Activitate personalizată</string>
+    <string name="privacy_policy">Politica de confidențialitate</string>
+    <string name="privacy_offline_notice">Conexiunile externe sunt blocate.</string>
 </resources>
