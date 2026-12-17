@@ -345,6 +345,4 @@
     <string name="care_duration">Skötseltid (minuter)</string>
     <string name="repeat_help">Nästa aktivitet följer det schemalagda intervallet, datum som redan har passerat när du slutför den hoppas över.</string>
     <string name="event_custom">Anpassad aktivitet</string>
-    <string name="privacy_policy">Integritetspolicy</string>
-    <string name="privacy_offline_notice">Externa anslutningar är blockerade.</string>
 </resources>

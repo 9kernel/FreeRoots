@@ -345,6 +345,4 @@
     <string name="care_duration">เวลาดูแล (นาที)</string>
     <string name="repeat_help">กิจกรรมถัดไปจะทำตามช่วงเวลาที่กำหนดไว้ หากวันนั้นผ่านไปแล้ว เมื่อคุณทำเสร็จแล้ว จะถูกข้ามไป</string>
     <string name="event_custom">กิจกรรมที่กำหนดเอง</string>
-    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
-    <string name="privacy_offline_notice">การเชื่อมต่อภายนอกถูกบล็อก</string>
 </resources>

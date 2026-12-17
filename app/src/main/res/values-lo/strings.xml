@@ -345,6 +345,4 @@
     <string name="care_duration">ເວລາ​ເບິ່ງແຍງ (ນາທີ)</string>
     <string name="repeat_help">ກິດຈະກຳ​ຕໍ່ໄປ​ຈະ​ປະຕິບັດ​ຕາມ​ໄລຍະເວລາ​ທີ່​ໄດ້​ກຳນົດ​ໄວ້ &amp; # 160; ។ ວັນ​ທີ່​ຜ່ານ​ໄປ​ເມື່ອ​ທ່ານ​ເຮັດ​ໃຫ້​ມັນ​ສຳເລັດ ຈະ​ຖືກ​ຂ້າມ​ໄປ &amp; # 160; ។</string>
     <string name="event_custom">ກິດຈະກໍາ​ផ្ទាល់ខ្លួន</string>
-    <string name="privacy_policy">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
-    <string name="privacy_offline_notice">ການເຊື່ອມຕໍ່ພາຍນອກຖືກບລັອກ.</string>
 </resources>

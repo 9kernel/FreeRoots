@@ -345,6 +345,4 @@
     <string name="care_duration">Temps de soin (minutes)</string>
     <string name="repeat_help">La prochaine activité suit l\'intervalle planifié, les dates déjà passées lorsque vous l\'avez terminée sont ignorées.</string>
     <string name="event_custom">Activité personnalisée</string>
-    <string name="privacy_policy">Politique de confidentialité</string>
-    <string name="privacy_offline_notice">Les connexions externes sont bloquées.</string>
 </resources>

@@ -345,6 +345,4 @@
     <string name="care_duration">စောင့်ရှောက်မှုအချိန် (မိနစ်)</string>
     <string name="repeat_help">နောက်ထပ်လုပ်ဆောင်ချက်သည် စီစဉ်ထားသောအချိန်အကြားကာလကိုလိုက်နာသည်။ သင်ပြီးစီးသောအခါ ပြီးခဲ့သောရက်စွဲများမှာ ဖြတ်ကျော်သွားသည်။</string>
     <string name="event_custom">ကိုယ်ပိုင်လုပ်ဆောင်ချက်</string>
-    <string name="privacy_policy">ကိုယ်ရေးအချက်အလက် မူဝါဒ</string>
-    <string name="privacy_offline_notice">ပြင်ပချိတ်ဆက်မှုများကို ပိတ်ဆို့ထားသည်။</string>
 </resources>

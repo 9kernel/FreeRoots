@@ -345,6 +345,4 @@
     <string name="care_duration">Hoitoaika (minuuttia)</string>
     <string name="repeat_help">Seuraava tehtävä seuraa ajoitettua aikaväliä, ja päivämäärät, jotka ovat jo menneet, kun suoritat tehtävän, ohitetaan.</string>
     <string name="event_custom">Mukautettu aktiviteetti</string>
-    <string name="privacy_policy">Tietosuojakäytäntö</string>
-    <string name="privacy_offline_notice">Ulkoiset yhteydet on estetty.</string>
 </resources>

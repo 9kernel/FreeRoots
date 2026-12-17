@@ -345,6 +345,4 @@
     <string name="care_duration">Versorging tyd (minute)</string>
     <string name="repeat_help">Die volgende aktiwiteit volg die geplaasde interval. Datums wat reeds verby is wanneer jy dit voltooi word oorgeslaan.</string>
     <string name="event_custom">Pasmaak aktiwiteit</string>
-    <string name="privacy_policy">Privaatheidsbeleid</string>
-    <string name="privacy_offline_notice">Eksterne verbindings is geblokkeer.</string>
 </resources>

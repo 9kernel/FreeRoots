@@ -345,6 +345,4 @@
     <string name="care_duration">Bakma zamanı (dakika)</string>
     <string name="repeat_help">Bir sonraki aktivite planlanan aralığı takip eder. Onu tamamladığınızda geçmiş olan tarihler atlatılacaktır.</string>
     <string name="event_custom">Özel Etkinlik</string>
-    <string name="privacy_policy">Gizlilik politikası</string>
-    <string name="privacy_offline_notice">Dış bağlantılar engellendi.</string>
 </resources>

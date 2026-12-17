@@ -345,6 +345,4 @@
     <string name="care_duration">Күту уақыты (минут)</string>
     <string name="repeat_help">Келесі іс- әрекет жоспарланған аралығы бойынша орындалады. Оны орындаған кезде өткен күндер еленбейді.</string>
     <string name="event_custom">Өзінің белсенділігі</string>
-    <string name="privacy_policy">Құпиялық саясаты</string>
-    <string name="privacy_offline_notice">Сыртқы қосылымдар бұғатталған.</string>
 </resources>

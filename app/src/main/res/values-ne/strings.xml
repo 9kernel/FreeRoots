@@ -345,6 +345,4 @@
     <string name="care_duration">हेरचाह समय (मिनेट)</string>
     <string name="repeat_help">पछिल्लो क्रियाकलापले तालिकाबद्ध अन्तराल पालना गर्दछ । तपाईँले यसलाई पूरा गर्दा पहिले नै बितेका मितिहरू फड्किएका हुन्छन् ।</string>
     <string name="event_custom">अनुकूल क्रियाकलाप</string>
-    <string name="privacy_policy">गोपनीयता नीति</string>
-    <string name="privacy_offline_notice">बाह्य जडानहरू रोकिएका छन्।</string>
 </resources>

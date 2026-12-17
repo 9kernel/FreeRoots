@@ -345,6 +345,4 @@
     <string name="care_duration">Czas pielęgnacji (minuty)</string>
     <string name="repeat_help">Następna aktywność następuje po zaplanowanym interwale. Daty, które już minęły, gdy ją ukończysz, są pomijane.</string>
     <string name="event_custom">Aktywność niestandardowa</string>
-    <string name="privacy_policy">Polityka prywatności</string>
-    <string name="privacy_offline_notice">Połączenia zewnętrzne są zablokowane.</string>
 </resources>

@@ -345,6 +345,4 @@
     <string name="care_duration">Temps de cura (minuts)</string>
     <string name="repeat_help">La següent activitat segueix l\' interval planificat. Les dates que ja han passat quan la completeu se salten.</string>
     <string name="event_custom">Activitat personalitzada</string>
-    <string name="privacy_policy">Política de privadesa</string>
-    <string name="privacy_offline_notice">Les connexions externes estan bloquejades.</string>
 </resources>

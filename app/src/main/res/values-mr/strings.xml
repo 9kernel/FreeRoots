@@ -345,6 +345,4 @@
     <string name="care_duration">काळजी घेण्याचा वेळ (मिनिटे)</string>
     <string name="repeat_help">पुढील क्रिया अनुक्रमीत अंतराल नंतर होते. जेव्हा तुम्ही ते पूर्ण कराल तेव्हा आधीच संपलेल्या तारखा वगळल्या जातात.</string>
     <string name="event_custom">इच्छिक क्रिया</string>
-    <string name="privacy_policy">गोपनीयता धोरण</string>
-    <string name="privacy_offline_notice">बाह्य कनेक्शन अवरोधित आहेत.</string>
 </resources>

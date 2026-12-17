@@ -345,6 +345,4 @@
     <string name="care_duration">Wā whakahauhau (meneti)</string>
     <string name="repeat_help">Ka whai te ngohe e whai ake nei i te wā i whakaritea. Kua whakakoretia ngā rā i mua i te otitanga o te mahi.</string>
     <string name="event_custom">He mahi ā-ringa</string>
-    <string name="privacy_policy">Kaupapahere tūmataiti</string>
-    <string name="privacy_offline_notice">Kua āraia ngā hononga o waho.</string>
 </resources>

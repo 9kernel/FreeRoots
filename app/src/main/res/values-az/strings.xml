@@ -345,6 +345,4 @@
     <string name="care_duration">Baxış vaxtı (dəqiqə)</string>
     <string name="repeat_help">Sonrakı fəaliyyət planlaşdırılmış aralığı izləyəcəkdir. Onu tamamladığınız zaman artıq keçən tarixlər keçiləcəkdir.</string>
     <string name="event_custom">Xüsusi fəaliyyət</string>
-    <string name="privacy_policy">Məxfilik siyasəti</string>
-    <string name="privacy_offline_notice">Xarici bağlantılar bloklanıb.</string>
 </resources>

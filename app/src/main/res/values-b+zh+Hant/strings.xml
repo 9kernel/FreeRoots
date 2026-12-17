@@ -345,6 +345,4 @@
     <string name="care_duration">照顧時間</string>
     <string name="repeat_help">下一個活動會在排定的時間間隔內完成。 完成時已過去的日期會被跳過。</string>
     <string name="event_custom">自定義活動</string>
-    <string name="privacy_policy">隱私政策</string>
-    <string name="privacy_offline_notice">外部連線已遭封鎖。</string>
 </resources>

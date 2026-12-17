@@ -345,6 +345,4 @@
     <string name="care_duration">கவனிப்பு நேரம் (நிமிடங்கள்)</string>
     <string name="repeat_help">அடுத்த செயல் திட்டமிடப்பட்ட இடைவெளியை பின்பற்றுகிறது. நீங்கள் முடித்த பிறகு ஏற்கனவே முடிந்த தேதிகள் தவிர்க்கப்படும்.</string>
     <string name="event_custom">தனிப்பயன் செயல்பாடு</string>
-    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
-    <string name="privacy_offline_notice">வெளிப்புற இணைப்புகள் தடுக்கப்பட்டுள்ளன.</string>
 </resources>

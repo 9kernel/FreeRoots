@@ -345,6 +345,4 @@
     <string name="care_duration">Zaintzeko denbora (minutuak)</string>
     <string name="repeat_help">Hurrengo jarduerak programatutako tartea jarraituko du. Amaitzen duzunean jadanik igarotako datak saltatu egingo dira.</string>
     <string name="event_custom">Jarduera pertsonalizatua</string>
-    <string name="privacy_policy">Pribatutasun politika</string>
-    <string name="privacy_offline_notice">Kanpoko konexioak blokeatuta daude.</string>
 </resources>

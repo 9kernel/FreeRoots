@@ -345,6 +345,4 @@
     <string name="care_duration">సంరక్షణ సమయం (నిమిషాలు)</string>
     <string name="repeat_help">తరువాతి కార్యము షెడ్యూల్ చేయబడిన అంతరం తరువాత వస్తుంది. మీరు దానిని పూర్తిచేసినప్పుడు ముందే గడిచిన తేదీలు వదిలివేయబడతాయి.</string>
     <string name="event_custom">మలచుకొనిన క్రియ</string>
-    <string name="privacy_policy">గోప్యతా విధానం</string>
-    <string name="privacy_offline_notice">బాహ్య కనెక్షన్‌లు నిరోధించబడ్డాయి.</string>
 </resources>

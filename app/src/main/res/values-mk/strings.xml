@@ -345,6 +345,4 @@
     <string name="care_duration">Време на грижа (минути)</string>
     <string name="repeat_help">Следната активност го следи закажаниот интервал. Датумите кои веќе поминале кога сте ја завршиле се прескокнуваат.</string>
     <string name="event_custom">Прилагодена активност</string>
-    <string name="privacy_policy">Политика за приватност</string>
-    <string name="privacy_offline_notice">Надворешните врски се блокирани.</string>
 </resources>

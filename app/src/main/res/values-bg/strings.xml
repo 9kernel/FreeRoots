@@ -345,6 +345,4 @@
     <string name="care_duration">Време за грижа (минути)</string>
     <string name="repeat_help">Следващата дейност следва планирания интервал, като датите, които вече са минали, когато я завършите, се пропускат.</string>
     <string name="event_custom">Дейност по избор</string>
-    <string name="privacy_policy">Политика за поверителност</string>
-    <string name="privacy_offline_notice">Външните връзки са блокирани.</string>
 </resources>

@@ -345,6 +345,4 @@
     <string name="care_duration">Koha e kujdesit (minuta)</string>
     <string name="repeat_help">Aktiviteti i ardhshëm ndjek intervalin e planifikuar. Datat që kanë kaluar kur e përfundoni atë do të kalojnë.</string>
     <string name="event_custom">Aktiviteti i personalizuar</string>
-    <string name="privacy_policy">Politika e privatësisë</string>
-    <string name="privacy_offline_notice">Lidhjet e jashtme janë bllokuar.</string>
 </resources>

@@ -345,6 +345,4 @@
     <string name="care_duration">ពេលវេលា​ថែទាំ (នាទី)</string>
     <string name="repeat_help">សកម្មភាព​បន្ទាប់​តាម​ចន្លោះ​ពេល​ដែល​បាន​កំណត់ &amp; # 160; ។ កាលបរិច្ឆេទ​ដែល​បាន​កន្លង​ទៅ​ហើយ ពេល​អ្នក​បញ្ចប់​វា​ត្រូវ​បាន​រំលង &amp; # 160; ។</string>
     <string name="event_custom">សកម្មភាព​ផ្ទាល់ខ្លួន</string>
-    <string name="privacy_policy">គោលការណ៍ឯកជនភាព</string>
-    <string name="privacy_offline_notice">ការតភ្ជាប់ខាងក្រៅត្រូវបានរារាំង។</string>
 </resources>

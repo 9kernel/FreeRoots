@@ -345,6 +345,4 @@
     <string name="care_duration">Waktu perawatan (menit)</string>
     <string name="repeat_help">Aktivitas berikutnya mengikuti interval yang telah dijadwalkan. Tanggal yang sudah berlalu saat Anda menyelesaikannya akan dilewatkan.</string>
     <string name="event_custom">Aktivitas Ubah</string>
-    <string name="privacy_policy">Kebijakan privasi</string>
-    <string name="privacy_offline_notice">Koneksi eksternal diblokir.</string>
 </resources>

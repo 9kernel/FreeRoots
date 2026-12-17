@@ -345,6 +345,4 @@
     <string name="care_duration">护理时间(分钟)</string>
     <string name="repeat_help">下一个 Activity 将按照计划的间隔进行。 完成 Activity 时已过去的日期将被跳过。</string>
     <string name="event_custom">定制活动</string>
-    <string name="privacy_policy">隐私政策</string>
-    <string name="privacy_offline_notice">外部连接已被阻止。</string>
 </resources>

@@ -345,6 +345,4 @@
     <string name="care_duration">કાળજી સમય (મિનિટ)</string>
     <string name="repeat_help">આગળની ક્રિયા સુયોજિત અંતરાલને અનુસરે છે. તમે તેને પૂરુ કરી રહ્યા હોય ત્યારે પહેલાથી જ પસાર થયેલ તારીખો છોડી દેવામાં આવે છે.</string>
     <string name="event_custom">વૈવિધ્યપૂર્ણ ક્રિયા</string>
-    <string name="privacy_policy">ગોપનીયતા નીતિ</string>
-    <string name="privacy_offline_notice">બાહ્ય જોડાણો અવરોધિત છે.</string>
 </resources>

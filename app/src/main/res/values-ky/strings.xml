@@ -345,6 +345,4 @@
     <string name="care_duration">Көлөм (мүнөттөр)</string>
     <string name="repeat_help">Келишим боюнча кийинки иш-аракет белгиленген убакыттын ичинде аткарылат. Иш-аракет аяктаганда өткөн даталар өткөрүлүп жиберилет.</string>
     <string name="event_custom">Өзгөчө иш-аракет</string>
-    <string name="privacy_policy">Купуялык саясаты</string>
-    <string name="privacy_offline_notice">Тышкы туташуулар бөгөттөлгөн.</string>
 </resources>

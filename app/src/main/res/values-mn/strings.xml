@@ -345,6 +345,4 @@
     <string name="care_duration">Хяналтын хугацаа (минут)</string>
     <string name="repeat_help">Дараагийн үйлдэл нь төлөвлөгөөт хугацааны дараа явагдана. Та үүнийг дуусгахын өмнөх хугацааг хасна.</string>
     <string name="event_custom">Өөрийн үйлдэл</string>
-    <string name="privacy_policy">Нууцлалын бодлого</string>
-    <string name="privacy_offline_notice">Гадаад холболтуудыг хаасан.</string>
 </resources>

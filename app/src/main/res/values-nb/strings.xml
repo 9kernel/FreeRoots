@@ -345,6 +345,4 @@
     <string name="care_duration">Pleietid (minutter)</string>
     <string name="repeat_help">Neste aktivitet følger det planlagte intervallet. Datoer som allerede er forbi når du fullfører den, blir hoppet over.</string>
     <string name="event_custom">Tilpasset aktivitet</string>
-    <string name="privacy_policy">Personvernerklæring</string>
-    <string name="privacy_offline_notice">Eksterne tilkoblinger er blokkert.</string>
 </resources>

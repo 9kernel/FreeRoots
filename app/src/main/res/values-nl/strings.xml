@@ -345,6 +345,4 @@
     <string name="care_duration">Verzorgingstijd (minuten)</string>
     <string name="repeat_help">De volgende activiteit volgt het geplande interval, maar datums die al voorbij zijn wanneer u de activiteit voltooit, worden overgeslagen.</string>
     <string name="event_custom">Aangepaste activiteit</string>
-    <string name="privacy_policy">Privacybeleid</string>
-    <string name="privacy_offline_notice">Externe verbindingen zijn geblokkeerd.</string>
 </resources>
