@@ -7,6 +7,7 @@ FreeRoots is an Android field notebook for planting records, care history, photo
 - **Test** with `scripts/test.sh --connected` while an Android device or emulator is connected.
 - **Use the field notebook** with the [user guide](docs/USER_GUIDE.md).
 - **Review the current delivery** in [implementation status](docs/IMPLEMENTATION_STATUS.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [release preparation](docs/RELEASE.md).
+- **Review V2** in the [implementation report](docs/V2_REPORT.md) and [validation results](docs/V2_BENCHMARKS.md).
 
 The core is Kotlin/JVM. The Android app uses XML Views, Material Components, Room, WorkManager, DataStore, and MapLibre. External basemaps, GBIF lookup, and a user-configured HTTPS routing service are optional. Backups and exports use Android's document picker and sharing.
 

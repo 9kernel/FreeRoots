@@ -1,5 +1,7 @@
 # Estado da implementação
 
+Este registro descreve a versão anterior à V2. Consulte [o relatório da V2](V2_REPORT.md) para o estado atual.
+
 **FreeRoots 0.1.0 · 16 de dezembro de 2026**
 
 | Área | Estado | Evidência e escopo |

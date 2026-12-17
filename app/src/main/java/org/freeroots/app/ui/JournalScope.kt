@@ -10,4 +10,3 @@ internal data class JournalScope(
 ) {
     val isGlobal: Boolean get() = tree == null && area == null && project == null
 }
-

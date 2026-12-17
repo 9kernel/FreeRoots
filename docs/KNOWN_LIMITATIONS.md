@@ -1,5 +1,7 @@
 # Known limitations in 0.1.0
 
+This list records the version before V2. The current limitations are in the [V2 report](V2_REPORT.md).
+
 - Translation catalogs need native-speaker review, especially terminology and plural grammar for less tested locales.
 - Removable demo projects remain open. Fixed photo points support local galleries and revisit reminders.
 - Primary field photos use Android's native camera app through a content URI. CameraX preview is outside this build.
