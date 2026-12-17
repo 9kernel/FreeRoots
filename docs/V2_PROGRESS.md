@@ -8,7 +8,7 @@
 
 ## Implementação
 
-- Integrados seletivamente os grupos da referência `origin/codex/tree-groups-wip`, commit `12cf6c7`, com esquema, recursos, agenda, backup e testes. A referência remota permanece intacta.
+- Integrados seletivamente os grupos da antiga branch `codex/tree-groups-wip`, commit `12cf6c7`, com esquema, recursos, agenda, backup e testes. O commit original permanece no histórico da integração.
 - Esquema Room 4, migração explícita, distinção entre plantios e observações, vínculos de projeto, grupos e eventos, correções e exportação com privacidade.
 - Navegação de cinco destinos, painel, cadastro rápido, sessão de plantio persistente, rega rápida e formulários específicos. Diário reúne notas com anexos, linha do tempo, calendário e agenda.
 - Melhorias no mapa, cuidados coletivos, crescimento, rotas, notificações, traduções e análise estática. Rascunhos de mídia têm recuperação e compensação de falhas.
