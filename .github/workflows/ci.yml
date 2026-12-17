@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_to_play:
-        description: Publish this verified build to Google Play internal testing
+        description: Publish this verified build to the latest fully published Play track
         required: true
         type: boolean
         default: false
@@ -28,6 +28,7 @@ jobs:
           FREEROOTS_ACCEPT_ANDROID_LICENSES: '1'
         run: scripts/setup-environment.sh
       - run: scripts/validate-translations.sh
+      - run: python3 -m unittest discover -s scripts/tests
       - run: ./gradlew test lint detekt :app:runtimeDependencyInventory
       - run: python3 scripts/dependency-report.py --fail-on-findings
       - run: scripts/generate-release.sh
@@ -166,8 +167,8 @@ jobs:
           path: app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
 
-  publish-internal:
-    name: Publish verified build to Play internal testing
+  publish-play:
+    name: Publish verified build to the active Play track
     needs: [signed-bundle, device]
     if: >-
       github.ref == 'refs/heads/main' && needs.signed-bundle.outputs.signed == 'true' &&
@@ -176,7 +177,7 @@ jobs:
        (github.event_name == 'push' && vars.PLAY_AUTO_PUBLISH == 'true'))
     runs-on: ubuntu-24.04
     concurrency:
-      group: play-internal-main
+      group: play-release-main
       cancel-in-progress: false
     permissions:
       contents: read
@@ -207,6 +208,7 @@ jobs:
           name: freeroots-signed-aab
           path: play-bundle
       - name: Verify current head and Play version
+        id: route
         if: steps.play.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -216,15 +218,25 @@ jobs:
           set -euo pipefail
           [[ "$GITHUB_RUN_ATTEMPT" == 1 ]]
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$GITHUB_SHA" ]]
-          python3 scripts/check-play-version.py "$VERSION_CODE"
+          track="$(python3 scripts/check-play-version.py "$VERSION_CODE" --select-active)"
+          case "$track" in
+            production|alpha|'') ;;
+            *) echo 'Unexpected Play track'; exit 1 ;;
+          esac
+          echo "track=$track" >> "$GITHUB_OUTPUT"
+          if [[ -z "$track" ]]; then
+            echo '::notice::Play upload skipped. No eligible fully published track is available.'
+          else
+            echo "::notice::Selected Play track: $track"
+          fi
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$GITHUB_SHA" ]]
-      - name: Upload to Google Play internal testing
-        if: steps.play.outputs.ready == 'true'
+      - name: Upload to selected Google Play track
+        if: steps.play.outputs.ready == 'true' && steps.route.outputs.track != ''
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: org.freeroots.app
           releaseFiles: play-bundle/app-release.aab
-          tracks: internal
+          tracks: ${{ steps.route.outputs.track }}
           status: completed
           releaseName: 0.1.0-ci.${{ github.run_number }}

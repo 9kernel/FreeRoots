@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a candidate version against current Play tracks without uploading a bundle."""
+"""Check a Play version and optionally select the latest live release track."""
 import base64
 import json
 import os
@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 
@@ -50,7 +51,48 @@ def highest_code(tracks):
                 for code in release.get("versionCodes", [])), default=0)
 
 
+def select_track(tracks, summaries):
+    """Select only a fully published, non-staged track. Fail closed on ambiguity."""
+    for name in ("production", "alpha"):
+        releases = [release for track in tracks if track.get("track") == name
+                    for release in track.get("releases", [])]
+        states = summaries.get(name, [])
+        if not releases and not states:
+            continue
+        if not releases or not states:
+            return None, f"{name} has inconsistent release information"
+        if any(item.get("releaseLifecycleState") != "RELEASE_LIFECYCLE_STATE_PUBLISHED"
+               for item in states):
+            return None, f"{name} has a release awaiting action or review"
+        if any(release.get("status") != "completed" for release in releases):
+            return None, f"{name} has a draft, staged or halted release"
+        published = {int(artifact["versionCode"]) for item in states
+                     for artifact in item.get("activeArtifacts", []) if "versionCode" in artifact}
+        if not published or any(not release.get("versionCodes") or
+                                not {int(code) for code in release["versionCodes"]} <= published
+                                for release in releases):
+            return None, f"{name} has unconfirmed published artifacts"
+        return name, f"{name} is fully published"
+    return None, "no fully published closed or production track exists"
+
+
+def release_summaries(tracks, token):
+    base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/org.freeroots.app/tracks/"
+    summaries = {}
+    for name in ("production", "alpha"):
+        try:
+            summaries[name] = request(base + name + "/releases", token=token).get("releases", [])
+        except urllib.error.HTTPError as error:
+            empty_track = not any(track.get("track") == name and track.get("releases") for track in tracks)
+            if error.code != 404 or not empty_track:
+                raise
+            summaries[name] = []
+    return summaries
+
+
 def main():
+    if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--select-active"):
+        raise ValueError("Expected a version code and optional --select-active")
     code = int(sys.argv[1])
     if not 1 <= code <= 2_100_000_000:
         raise ValueError("Invalid version code")
@@ -58,8 +100,14 @@ def main():
     token = access_token(credentials)
     base = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/org.freeroots.app/edits"
     edit = request(base, "POST", b"{}", token)["id"]
+    selected = None
     try:
         tracks = request(base + "/" + urllib.parse.quote(edit, safe="") + "/tracks", token=token).get("tracks", [])
+        if len(sys.argv) == 3:
+            selected, reason = select_track(tracks, release_summaries(tracks, token))
+            print("Play routing: " + reason, file=sys.stderr)
+            if selected is None:
+                return
         edit_url = base + "/" + urllib.parse.quote(edit, safe="")
         bundles = request(edit_url + "/bundles", token=token).get("bundles", [])
         apks = request(edit_url + "/apks", token=token).get("apks", [])
@@ -68,7 +116,10 @@ def main():
             raise ValueError("Version code does not exceed existing Play artifacts")
     finally:
         request(base + "/" + urllib.parse.quote(edit, safe=""), "DELETE", token=token)
-    print("Candidate version exceeds existing Play tracks and artifacts.")
+    if len(sys.argv) == 3:
+        print(selected)
+    else:
+        print("Candidate version exceeds existing Play tracks and artifacts.")
 
 
 if __name__ == "__main__":
