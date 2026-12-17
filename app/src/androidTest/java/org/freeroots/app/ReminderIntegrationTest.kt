@@ -33,7 +33,12 @@ class ReminderIntegrationTest {
         }
         val notifications = context.getSystemService(NotificationManager::class.java)
         val parameters = context.getSharedPreferences("display", Application.MODE_PRIVATE)
-        parameters.edit().remove("last_care_notice").commit()
+        val previousTime = parameters.getString("reminder_time", null)
+        val previousSilence = parameters.getString("reminder_silence", null)
+        val previousNotice = parameters.getString("last_care_notice", null)
+        val previousWater = if (parameters.contains("reminder_water")) parameters.getBoolean("reminder_water", true) else null
+        parameters.edit().putString("reminder_time", "00:00").remove("reminder_silence")
+            .putBoolean("reminder_water", true).remove("last_care_notice").commit()
         notifications.cancel(1)
         val model = FieldModel(context)
         val tree = model.saveTree(Tree(name = "Notification test tree", waterDays = 3, nextWater = today()), true)
@@ -48,11 +53,20 @@ class ReminderIntegrationTest {
                 delay(150)
             }
             assertEquals(WorkInfo.State.SUCCEEDED, status?.state)
-            assertTrue(notifications.activeNotifications.any { it.id == 1 })
+            var posted = notifications.activeNotifications.any { it.id == 1 }
+            for (attempt in 1..30) {
+                if (posted) break
+                delay(100)
+                posted = notifications.activeNotifications.any { it.id == 1 }
+            }
+            assertTrue("The due watering notification was not posted", posted)
         } finally {
             model.dao.archive(listOf(tree.id), true)
             notifications.cancel(1)
-            parameters.edit().remove("last_care_notice").apply()
+            parameters.edit().putString("reminder_time", previousTime).putString("reminder_silence", previousSilence)
+                .putString("last_care_notice", previousNotice).apply {
+                    if (previousWater == null) remove("reminder_water") else putBoolean("reminder_water", previousWater)
+                }.commit()
         }
     }
 }
