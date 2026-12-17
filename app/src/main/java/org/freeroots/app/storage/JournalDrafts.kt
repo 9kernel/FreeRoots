@@ -26,7 +26,10 @@ import java.util.UUID
 enum class AttachmentKind { PHOTO, AUDIO }
 
 @Serializable
-data class DraftAttachment(val id: String = newId(), val kind: AttachmentKind)
+data class DraftAttachment(
+    val id: String = newId(), val kind: AttachmentKind,
+    val latitude: Double? = null, val longitude: Double? = null
+)
 
 @Serializable
 data class JournalDraft(
@@ -78,10 +81,10 @@ class JournalDrafts(private val context: Context, private val database: Inventor
         val thumbnail = thumb(draftId, attachment)
         var prepared = false
         try {
-            photos.prepare(uri, image, thumbnail, context.getSharedPreferences("display", Context.MODE_PRIVATE)
+            val point = photos.prepare(uri, image, thumbnail, context.getSharedPreferences("display", Context.MODE_PRIVATE)
                 .getInt("photo_quality", 85))
             prepared = true
-            attachment
+            attachment.copy(latitude = point?.latitude, longitude = point?.longitude)
         } finally {
             if (!prepared) {
                 image.delete()
@@ -169,7 +172,8 @@ class JournalDrafts(private val context: Context, private val database: Inventor
                             }
                         }
                         val photoRows = draft.attachments.filter { it.kind == AttachmentKind.PHOTO }.map {
-                            Photo(id = it.id, treeId = event.treeId, areaId = event.areaId, eventId = event.id, timestamp = event.timestamp)
+                            Photo(id = it.id, treeId = event.treeId, areaId = event.areaId, eventId = event.id,
+                                timestamp = event.timestamp, latitude = it.latitude, longitude = it.longitude)
                         }
                         val audioRows = draft.attachments.filter { it.kind == AttachmentKind.AUDIO }.map {
                             AudioNote(id = it.id, eventId = event.id, timestamp = event.timestamp)

@@ -8,6 +8,7 @@ import org.freeroots.app.data.TreeGroup
 import org.freeroots.app.data.addTreeGroupMembers
 import org.freeroots.app.data.newId
 import org.freeroots.app.data.recordTreeGroupWatering
+import org.freeroots.app.data.recordTreeGroupNotes
 import org.freeroots.app.data.today
 import org.freeroots.app.data.validate
 import java.time.DayOfWeek
@@ -119,7 +120,7 @@ internal fun MainActivity.treeGroupDetails(id: String, back: () -> Unit) {
     }
 }
 
-private fun MainActivity.groupMemberPicker(group: TreeGroup, back: () -> Unit) {
+internal fun MainActivity.groupMemberPicker(group: TreeGroup, back: () -> Unit) {
     page(R.string.add_group_members, back)
     val query = input(R.string.search)
     val selected = linkedSetOf<String>()
@@ -160,7 +161,7 @@ private fun MainActivity.groupMemberPicker(group: TreeGroup, back: () -> Unit) {
     }
 }
 
-private fun MainActivity.recordTreeGroupScreen(group: TreeGroup, back: () -> Unit) {
+internal fun MainActivity.recordTreeGroupScreen(group: TreeGroup, back: () -> Unit) {
     page(R.string.group_water_record, back)
     heading(group.name)
     paragraph(getString(R.string.group_water_confirm))
@@ -179,5 +180,18 @@ private fun MainActivity.recordTreeGroupScreen(group: TreeGroup, back: () -> Uni
                 back()
             }
         }
+    }
+}
+
+internal fun MainActivity.recordTreeGroupNote(group: TreeGroup, after: () -> Unit) {
+    val form = stack()
+    heading(group.name, form, 20f)
+    paragraph(getString(R.string.group_note_help), form)
+    val notes = input(R.string.notes, parent = form, mode = NOTES)
+    formDialog(R.string.quick_note, form) {
+        model.database.recordTreeGroupNotes(group.id, System.currentTimeMillis(), notes.value())
+        message(R.string.record_saved)
+        after()
+        true
     }
 }

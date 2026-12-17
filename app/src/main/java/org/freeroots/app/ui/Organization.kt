@@ -17,53 +17,87 @@ internal val lastBackupPref = longPreferencesKey("last_backup")
 
 internal fun MainActivity.dashboard() {
     page(R.string.dashboard_intro)
-    paragraph(getString(R.string.dashboard_subtitle))
+    fieldLabel(getString(R.string.dashboard_subtitle))
+    val actions = android.widget.LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    content.addView(actions, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+    button(R.string.add_tree, actions, primary = true) { treeEditor(returnTo = { dashboard() }) }
+        .layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(4) }
+    button(R.string.quick_note, actions) { eventEditor { dashboard() } }
+        .layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4) }
     load {
         val totals = dao.totals(today())
         val overview = dao.careOverview(today())
-        val metrics = LinearLayout(this@dashboard).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setBackgroundColor(getColor(R.color.panel))
-            setPadding(dp(10), dp(12), dp(10), dp(12))
-        }
-        content.addView(metrics, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12); bottomMargin = dp(12) })
+        val metrics = fieldCard(color = R.color.panel)
+        val row = LinearLayout(this@dashboard).apply { orientation = LinearLayout.HORIZONTAL }
+        metrics.addView(row)
         val survival = survivalLabel(overview.plantedAlive, overview.plantedDead)
         listOf(R.string.total to count(totals.total), R.string.alive to count(totals.alive), R.string.survival to survival)
             .forEach { (label, value) ->
                 val cell = stack()
-                metrics.addView(cell, LinearLayout.LayoutParams(0, -2, 1f))
-                paragraph(value, cell, 23f, true)
-                paragraph(getString(label), cell, 14f)
+                row.addView(cell, LinearLayout.LayoutParams(0, -2, 1f))
+                heading(value, cell, 25f)
+                fieldLabel(getString(label), cell)
             }
-        button(R.string.add_tree, primary = true) { treeEditor(returnTo = { dashboard() }) }
-        button(R.string.quick_note) { eventEditor { dashboard() } }
-        rowValue(R.string.planted_tree, count(overview.planted))
-        rowValue(R.string.observed_tree, count(overview.observed))
-        rowValue(R.string.today, count(overview.waterToday))
-        rowValue(R.string.late, count(overview.waterLate))
-        rowValue(R.string.maintenance_due, count(totals.maintenanceDue))
-        button(R.string.routes) { routeScreen() }
-        button(R.string.nearby) { nearbyScreen() }
-        val date = settings.data.first()[lastBackupPref]
-        paragraph(date?.let { getString(R.string.last_backup, datetime(it)) } ?: getString(R.string.backup_never))
+        val care = fieldCard()
+        subheading(R.string.field_care, care)
+        listOf(R.string.planted_tree to overview.planted, R.string.observed_tree to overview.observed,
+            R.string.today to overview.waterToday, R.string.late to overview.waterLate,
+            R.string.maintenance_due to totals.maintenanceDue).forEach { (label, value) ->
+            paragraph(getString(R.string.stat_line, getString(label), count(value)), care)
+        }
+        care.setOnClickListener { agendaScreen() }
+        care.isFocusable = true
+        val today = LocalDate.now()
+        val first = today.minusWeeks(51).with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
+        val zone = java.time.ZoneId.systemDefault()
+        val from = first.atStartOfDay(zone).toInstant().toEpochMilli()
+        val until = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val kinds = setOf(EventKind.PLANTING.name, EventKind.WATERING.name, EventKind.NOTE.name, EventKind.PHOTO.name)
+        val days = (dao.journalDays(from, until, null, null, null, null).filter { it.kind in kinds } +
+            dao.photoActivityDays(from, until)).groupBy { it.day }.mapValues { (_, items) -> items.sumOf { it.count } }
+        activityHeatmap(first, today, days)
         subheading(R.string.upcoming)
-        val plans = dao.agenda(false, today(), LocalDate.now().plusDays(14).toString(), 0).take(4)
-        if (plans.isEmpty()) paragraph(getString(R.string.empty_items))
+        val plans = dao.agenda(false, today(), today.plusDays(14).toString(), 0).take(4)
+        if (plans.isEmpty()) fieldLabel(getString(R.string.empty_items))
         for (plan in plans) button(getString(R.string.tree_summary, dates(plan.date), plan.title.ifBlank { getString(plan.kind.label) })) { agendaScreen() }
         subheading(R.string.recent)
         val events = dao.journalEvents(null, null, null, null, null, null, "%", 0, 0).take(4)
-        if (events.isEmpty()) paragraph(getString(R.string.empty_items))
+        if (events.isEmpty()) fieldLabel(getString(R.string.empty_items))
         events.forEach { event ->
             button(getString(R.string.tree_summary, getString(event.kind.label), datetime(event.timestamp))) { openTab(R.string.journal) }
         }
         plantingSessions().resume()?.let { session ->
             button(R.string.resume_planting) { plantingSessionScreen(session) { dashboard() } }
         }
-        val projects = dao.projects().take(4)
-        subheading(R.string.active_projects)
-        if (projects.isEmpty()) paragraph(getString(R.string.empty_items))
-        projects.forEach { project -> button(project.name) { projectDetails(project) } }
     }
+}
+
+private fun MainActivity.activityHeatmap(first: LocalDate, today: LocalDate, days: Map<String, Int>) {
+    val card = fieldCard()
+    subheading(R.string.activity_heatmap, card)
+    fieldLabel(getString(R.string.activity_heatmap_help), card)
+    val scroll = android.widget.HorizontalScrollView(this).apply {
+        isHorizontalScrollBarEnabled = false
+        isFillViewport = false
+    }
+    card.addView(scroll, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+    val grid = ActivityHeatmapView(this, first, today, days) { date -> openJournalCalendar(date) }
+    scroll.addView(grid)
+    grid.post { scroll.scrollTo(grid.width, 0) }
+    val legend = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = android.view.Gravity.CENTER_VERTICAL
+    }
+    card.addView(legend)
+    fieldLabel(getString(R.string.activity_less), legend).layoutParams = LinearLayout.LayoutParams(-2, -2)
+    for (color in listOf(R.color.heat_empty, R.color.heat_low, R.color.heat_medium, R.color.heat_high, R.color.heat_peak)) {
+        val square = android.view.View(this).apply {
+            background = surface(color, 3, false)
+            importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        legend.addView(square, LinearLayout.LayoutParams(dp(12), dp(12)).apply { setMargins(dp(2), 0, dp(2), 0) })
+    }
+    fieldLabel(getString(R.string.activity_more), legend).layoutParams = LinearLayout.LayoutParams(-2, -2)
 }
 
 private fun MainActivity.rowValue(label: Int, value: String) = paragraph(getString(R.string.stat_line, getString(label), value))

@@ -27,8 +27,8 @@ class PhotoFiles(private val context: Context, private val database: InventoryDa
             database.withTransaction {
                 require(database.inventory().photo(photo.id) == null && !image(photo.id).exists() && !thumbnail(photo.id).exists())
                 created = true
-                prepare(uri, image(photo.id), thumbnail(photo.id), quality)
-                database.inventory().add(photo)
+                val point = prepare(uri, image(photo.id), thumbnail(photo.id), quality)
+                database.inventory().add(photo.copy(latitude = point?.latitude, longitude = point?.longitude))
                 if (stationId != null) {
                     val station = requireNotNull(database.inventory().photoStation(stationId))
                     database.inventory().add(StationPhoto(photo.id, stationId))
@@ -76,6 +76,14 @@ class PhotoFiles(private val context: Context, private val database: InventoryDa
             android.graphics.BitmapFactory.decodeFile(source.path, bounds)
             require(bounds.outWidth in 1..12000 && bounds.outHeight in 1..12000 &&
                 bounds.outWidth.toLong() * bounds.outHeight <= 80_000_000)
+            // Only GPS is retained separately. The JPEG is re-encoded without EXIF metadata.
+            val point = runCatching {
+                @Suppress("DEPRECATION")
+                val exif = android.media.ExifInterface(source.path)
+                @Suppress("DEPRECATION")
+                val coordinates = FloatArray(2).takeIf { exif.getLatLong(it) } ?: return@runCatching null
+                org.freeroots.core.Point(coordinates[0].toDouble(), coordinates[1].toDouble())
+            }.getOrNull()
             val bitmap = decode(Uri.fromFile(source))
             try {
                 compress(bitmap, target, quality)
@@ -84,6 +92,7 @@ class PhotoFiles(private val context: Context, private val database: InventoryDa
                     (bitmap.height * ratio).toInt().coerceAtLeast(1), true)
                 try { compress(thumb, thumbnail, 78) } finally { if (thumb !== bitmap) thumb.recycle() }
             } finally { bitmap.recycle() }
+            point
         } finally { source.delete() }
     }
 

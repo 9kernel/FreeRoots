@@ -416,4 +416,30 @@
     <string name="reminder_time" tools:ignore="MissingTranslation">Preferred summary time</string>
     <string name="reminder_silence" tools:ignore="MissingTranslation">Silence through date</string>
     <string name="group_water_reminder" tools:ignore="MissingTranslation">Tree groups are due for watering.</string>
+    <string name="activity_heatmap" tools:ignore="MissingTranslation">Field activity</string>
+    <string name="activity_heatmap_help" tools:ignore="MissingTranslation">Each square shows a day with planting, watering, notes or photos.</string>
+    <string name="activity_day" tools:ignore="MissingTranslation">%1$s · %2$d activities</string>
+    <string name="activity_less" tools:ignore="MissingTranslation">Less</string>
+    <string name="activity_more" tools:ignore="MissingTranslation">More</string>
+    <string name="field_history" tools:ignore="MissingTranslation">History</string>
+    <string name="map_group" tools:ignore="MissingTranslation">Select tree group</string>
+    <string name="map_all_trees" tools:ignore="MissingTranslation">All mapped trees</string>
+    <string name="map_group_order" tools:ignore="MissingTranslation">Numbered by nearby stops, starting at your position when available.</string>
+    <string name="map_download" tools:ignore="MissingTranslation">Download visible map</string>
+    <string name="map_saved" tools:ignore="MissingTranslation">Saved maps</string>
+    <string name="map_offline_help" tools:ignore="MissingTranslation">Download an area while online to use its map without a connection.</string>
+    <string name="map_download_help" tools:ignore="MissingTranslation">The current view and nearby zoom levels will be downloaded.</string>
+    <string name="map_download_complete" tools:ignore="MissingTranslation">Map saved for offline use.</string>
+    <string name="map_download_progress" tools:ignore="MissingTranslation">Downloading map · %1$d%%</string>
+    <string name="map_pin_note" tools:ignore="MissingTranslation">Record a note for this tree.</string>
+    <string name="map_group_empty" tools:ignore="MissingTranslation">Choose or create a group to organize numbered trees.</string>
+    <string name="tree_card_photo" tools:ignore="MissingTranslation">Latest photo of %1$s</string>
+    <string name="tree_card_date" tools:ignore="MissingTranslation">Planted · %1$s</string>
+    <string name="tree_form_intro" tools:ignore="MissingTranslation">Add the essentials now. You can update this record later.</string>
+    <string name="field_care" tools:ignore="MissingTranslation">Care overview</string>
+    <string name="map_zoom_help" tools:ignore="MissingTranslation">Zoom in to the local area before downloading.</string>
+    <string name="map_resume" tools:ignore="MissingTranslation">Resume download</string>
+    <string name="map_select_help" tools:ignore="MissingTranslation">Tap tree pins to select or remove them from the group.</string>
+    <string name="map_save_group" tools:ignore="MissingTranslation">Save tree group</string>
+    <string name="group_note_help" tools:ignore="MissingTranslation">This note will be added to each active tree in the group.</string>
 </resources>

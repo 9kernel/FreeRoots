@@ -2,7 +2,7 @@
 
 ## English
 
-Updated on 16 December 2026
+Updated on 17 December 2026
 
 ### About FreeRoots
 
@@ -18,7 +18,7 @@ When you request a GPS fix, Android asks for location permission. A precise loca
 
 ### Photos and audio
 
-You can capture a photo using your device's camera app or select images through Android's document picker. FreeRoots re-encodes photos locally and does not retain the original EXIF metadata in the stored JPEG. Your camera or document provider may retain its own copy.
+You can capture a photo using your device's camera app or select images through Android's document picker. FreeRoots re-encodes photos locally without the original EXIF metadata in the stored JPEG. If a photo contains GPS coordinates, FreeRoots stores them separately with the photo and can use them to locate its tree on the map. Your camera or document provider may retain its own copy.
 
 With microphone permission, you can record audio notes when you choose. Recordings are stored locally as M4A files. The current app does not provide voice transcription or send recordings to a transcription service.
 
@@ -52,7 +52,7 @@ For privacy questions, use the [FreeRoots project issue tracker](https://github.
 
 ## Português (Brasil)
 
-Atualizada em 16 de dezembro de 2026
+Atualizada em 17 de dezembro de 2026
 
 ### Sobre o FreeRoots
 
@@ -68,7 +68,7 @@ Ao solicitar uma posição GPS, o Android pede permissão de localização. A po
 
 ### Fotos e áudio
 
-Você pode tirar uma foto pelo aplicativo de câmera do dispositivo ou selecionar imagens pelo seletor de documentos do Android. O FreeRoots recodifica as fotos localmente e não mantém os metadados EXIF originais no JPEG armazenado. A câmera ou o provedor de documentos pode manter sua própria cópia.
+Você pode tirar uma foto pelo aplicativo de câmera do dispositivo ou selecionar imagens pelo seletor de documentos do Android. O FreeRoots recodifica as fotos localmente sem os metadados EXIF originais no JPEG armazenado. Se a foto contiver coordenadas GPS, o FreeRoots as armazena separadamente com a foto e pode usá-las para localizar a árvore no mapa. A câmera ou o provedor de documentos pode manter sua própria cópia.
 
 Com permissão de microfone, você pode gravar notas de áudio por iniciativa própria. As gravações ficam locais em arquivos M4A. A versão atual não oferece transcrição de voz nem envia gravações a um serviço de transcrição.
 

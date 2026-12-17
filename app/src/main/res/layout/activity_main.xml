@@ -1,10 +1,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@color/paper">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="12dp" android:orientation="horizontal">
         <ImageView android:layout_width="44dp" android:layout_height="44dp" android:importantForAccessibility="no"
-            android:src="@mipmap/ic_launcher"/>
+            android:src="@drawable/ic_brand_roots"/>
         <TextView android:id="@+id/brand" android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:paddingHorizontal="10dp" android:textAlignment="viewStart" android:text="@string/app_name" android:textSize="25sp"
             android:textStyle="bold" android:textColor="@color/ink"/>
@@ -18,7 +19,8 @@
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/quickAction" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="bottom|end" android:layout_margin="16dp"
-            android:contentDescription="@string/quick_record" android:src="@android:drawable/ic_input_add"/>
+            android:contentDescription="@string/quick_record" android:src="@android:drawable/ic_input_add"
+            app:backgroundTint="@color/accent" app:tint="@color/on_accent"/>
     </FrameLayout>
     <LinearLayout android:id="@+id/primaryActions" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal"

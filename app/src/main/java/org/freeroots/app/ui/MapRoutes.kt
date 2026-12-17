@@ -8,7 +8,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.net.Uri
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -18,8 +17,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.freeroots.app.R
 import org.freeroots.app.data.*
-import org.freeroots.app.field.OfflineRegion
-import org.freeroots.app.field.OfflineRegions
 import org.freeroots.app.field.BRouterProvider
 import org.freeroots.app.field.HttpsBRouterProvider
 import org.freeroots.app.field.LocalMap
@@ -31,190 +28,17 @@ import org.freeroots.core.Stop
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.maps.MapLibreMapOptions
 import org.maplibre.android.maps.MapView
-import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.Style
-import org.maplibre.android.style.expressions.Expression.*
-import org.maplibre.android.style.layers.CircleLayer
-import org.maplibre.android.style.layers.FillLayer
-import org.maplibre.android.style.layers.LineLayer
-import org.maplibre.android.style.layers.PropertyFactory.*
-import org.maplibre.android.style.sources.GeoJsonOptions
-import org.maplibre.android.style.sources.GeoJsonSource
-import org.maplibre.geojson.Feature
-import org.maplibre.geojson.FeatureCollection
-import org.maplibre.geojson.LineString
-import org.maplibre.geojson.Polygon
 import java.time.LocalDate
 import kotlin.math.roundToInt
-import org.maplibre.geojson.Point as GeoPoint
 
 internal val onlinePref = booleanPreferencesKey("online_maps")
 internal val networkDisabledPref = booleanPreferencesKey("network_disabled")
-private const val MAP_LIMIT = 2000
 
 private fun MainActivity.dark() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-private fun Point.geo() = GeoPoint.fromLngLat(longitude, latitude)
 private fun Point.latLng() = LatLng(latitude, longitude)
-
-internal fun MainActivity.mapScreen(region: OfflineRegion? = null) {
-    page(R.string.map)
-    load {
-        val prefs = settings.data.first()
-        val online = region == null && prefs[networkDisabledPref] != true && prefs[onlinePref] == true
-        val mapBox = stack()
-        content.addView(mapBox)
-        if (online || region?.imported == false) {
-            val attribution = paragraph(getString(R.string.map_attribution), size = 13f)
-            attribution.setOnClickListener {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://openfreemap.org/quick_start/#attribution")))
-            }
-        }
-        val controls = stack()
-        content.addView(controls)
-        val filters = stack().apply { visibility = android.view.View.GONE }
-        content.addView(filters)
-        val due = check(R.string.route_due, parent = filters)
-        val health = choices(R.string.health, listOf(getString(R.string.all)) + Health.entries.map { getString(it.label) }, parent = filters)
-        val query = input(R.string.search, parent = filters)
-        val textBox = stack()
-        content.addView(textBox)
-        fun attach() {
-            load {
-                val filter = MapTreeFilter(query.value(), Health.entries.getOrNull(health.selectedItemPosition - 1), due.isChecked)
-                val candidates = when {
-                    query.value().isNotBlank() -> dao.search(filter.pattern, false, filter.health, null, null, true, MAP_LIMIT, 0)
-                    due.isChecked -> dao.dueOnMap(today(), MAP_LIMIT)
-                    else -> dao.mapped(MAP_LIMIT)
-                }
-                val records = candidates.filter(filter::matches)
-                val areas = dao.areas()
-                val route = model.routeShape.ifEmpty { listOfNotNull(model.routeOrigin) + model.routeIds.mapNotNull { dao.tree(it)?.point() } }
-                mapBox.removeAllViews()
-                activeMap?.apply { onPause(); onStop(); onDestroy() }
-                renderMap(online, records, areas, route, mapBox, region, filter)
-                textBox.removeAllViews()
-                paragraph(getString(R.string.map_legend), textBox)
-                if (!model.routeOnRoads && route.size > 1) paragraph(getString(R.string.routing_estimated), textBox)
-                paragraph(getString(R.string.map_limit, MAP_LIMIT), textBox)
-                button(R.string.map_text, textBox) {
-                    page(R.string.map_text) { mapScreen() }
-                    val list = content
-                    var offset = 0
-                    fun next() {
-                        val page = records.drop(offset).take(50)
-                        page.forEach { tree -> treeRow(tree, list) { treeDetails(tree.id) { mapScreen() } } }
-                        offset += page.size
-                        if (offset < records.size) {
-                            val more = button(R.string.next_page, list) {}
-                            more.setOnClickListener { list.removeView(more); next() }
-                        }
-                    }
-                    next()
-                }
-            }
-        }
-        button(R.string.filters, controls) {
-            filters.visibility = if (filters.visibility == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE
-        }
-        button(R.string.search_action, filters) { attach() }
-        button(R.string.offline_regions, controls) {
-            activeMap?.getMapAsync { map ->
-                val bounds = map.projection.visibleRegion.latLngBounds
-                val west = ((bounds.longitudeWest + 540) % 360) - 180
-                val east = ((bounds.longitudeEast + 540) % 360) - 180
-                val area = TileRegion(SearchBounds(bounds.latitudeSouth, bounds.latitudeNorth, west, east),
-                    map.cameraPosition.zoom.toInt().coerceIn(0, 14), (map.cameraPosition.zoom.toInt() + 2).coerceIn(0, 14))
-                offlineScreen(area)
-            } ?: offlineScreen()
-        }
-        button(if (online) R.string.offline_map else R.string.online_map, controls) {
-            fun switch() = act { settings.edit { it[onlinePref] = !online }; mapScreen() }
-            if (prefs[networkDisabledPref] == true) settingsScreen()
-            else if (online) switch() else confirm(R.string.maps_consent, R.string.online_map) { switch() }
-        }
-        button(R.string.current_position, controls) {
-            locate { fix -> activeMap?.getMapAsync { it.animateCamera(CameraUpdateFactory.newLatLngZoom(fix.point().latLng(), 16.0)) } }
-        }
-        attach()
-    }
-}
-
-private fun MainActivity.renderMap(online: Boolean, trees: List<Tree>, areas: List<PlantingArea>, route: List<Point>,
-    parent: LinearLayout, region: OfflineRegion?, filter: MapTreeFilter) {
-    MapLibre.getInstance(this)
-    MapLibre.setConnected(online)
-    val mapView = MapView(this)
-    activeMap = mapView
-    parent.addView(mapView, LinearLayout.LayoutParams(-1, dp(350)))
-    mapView.onCreate(null)
-    mapView.onStart()
-    mapView.onResume()
-    mapView.addOnDidFailLoadingMapListener { message(R.string.map_failed) }
-    mapView.getMapAsync { map ->
-        val center = region?.center() ?: model.lastPosition?.point() ?: trees.firstNotNullOfOrNull(Tree::point) ?: route.firstOrNull()
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom((center ?: Point(0.0, 0.0)).latLng(), region?.minZoom?.toDouble() ?: if (center == null) 1.2 else 14.0))
-        val local = Style.Builder().fromJson(region?.let { OfflineRegions(this).style(it, dark()) } ?: LocalMap.localStyle(dark()))
-        val builder = if (online) Style.Builder().fromUri(OpenFreeMap.style(dark())) else local
-        val overlay = Style.OnStyleLoaded { style ->
-            style.addInventoryLayers(trees, areas)
-            bindTreeViewport(mapView, map, style, filter)
-            style.addRouteLayer(route, model.routeOnRoads)
-            bindMapTreeClicks(map)
-        }
-        if (online) {
-            var fallback = false
-            mapView.addOnDidFailLoadingMapListener {
-                if (!fallback) {
-                    fallback = true
-                    map.setStyle(local, overlay)
-                }
-            }
-        }
-        map.setStyle(builder, overlay)
-    }
-}
-
-private fun Style.addInventoryLayers(trees: List<Tree>, areas: List<PlantingArea>) {
-    val shapes = areas.mapNotNull { area ->
-        val boundary = runCatching { areaPoints(area.geometry) }.getOrNull().orEmpty().map { it.geo() }
-        when {
-            boundary.size >= 3 -> Feature.fromGeometry(Polygon.fromLngLats(listOf(boundary + boundary.first())))
-            boundary.size == 1 -> Feature.fromGeometry(boundary.first())
-            else -> null
-        }
-    }
-    addSource(GeoJsonSource("areas", FeatureCollection.fromFeatures(shapes)))
-    addLayer(FillLayer("area_fill", "areas").withProperties(fillColor("#588D53"), fillOpacity(0.29f)))
-    addLayer(CircleLayer("area_points", "areas").withProperties(circleColor("#588D53"), circleRadius(7f)))
-    addSource(GeoJsonSource("trees", treeFeatures(trees),
-        GeoJsonOptions().withCluster(true).withClusterRadius(38).withClusterMaxZoom(16)))
-    addLayer(CircleLayer("clusters", "trees").withFilter(has("point_count"))
-        .withProperties(circleColor("#365E46"), circleRadius(14f), circleStrokeWidth(2f), circleStrokeColor("#FFFFFF")))
-    addLayer(CircleLayer("due_ring", "trees").withFilter(all(not(has("point_count")), eq(get("due"), true)))
-        .withProperties(circleColor("#096C9A"), circleRadius(14f)))
-    addLayer(CircleLayer("tree_points", "trees").withFilter(not(has("point_count")))
-        .withProperties(circleColor(toColor(get("color"))), circleRadius(toNumber(get("radius"))),
-            circleStrokeWidth(2f), circleStrokeColor("#FFFFFF")))
-}
-
-private fun Style.addRouteLayer(route: List<Point>, onRoads: Boolean) {
-    if (route.size <= 1) return
-    addSource(GeoJsonSource("route", Feature.fromGeometry(LineString.fromLngLats(route.map { it.geo() }))))
-    addLayerBelow(LineLayer("route_line", "route").withProperties(lineColor("#096C9A"), lineWidth(3f),
-        lineDasharray(if (onRoads) arrayOf(1f, 0f) else arrayOf(1f, 2f))), "tree_points")
-}
-
-private fun MainActivity.bindMapTreeClicks(map: MapLibreMap) {
-    map.addOnMapClickListener { point ->
-        val pixel = map.projection.toScreenLocation(point)
-        val tree = map.queryRenderedFeatures(pixel, "tree_points").firstOrNull()?.id()
-        val cluster = map.queryRenderedFeatures(pixel, "clusters").isNotEmpty()
-        if (tree != null) mapTreeActions(tree) { mapScreen() }
-        else if (cluster) map.animateCamera(CameraUpdateFactory.newLatLngZoom(point, map.cameraPosition.zoom + 2))
-        tree != null || cluster
-    }
-}
 
 internal fun MainActivity.pickPoint(initial: Point?, callback: (Point, android.location.Location?) -> Unit) {
     act {
@@ -222,9 +46,10 @@ internal fun MainActivity.pickPoint(initial: Point?, callback: (Point, android.l
         val online = prefs[networkDisabledPref] != true && prefs[onlinePref] == true
         MapLibre.getInstance(this)
         MapLibre.setConnected(online)
+        val saved = if (online) null else preferredOfflineMap()?.definition as? org.maplibre.android.offline.OfflineTilePyramidRegionDefinition
         val form = stack()
         paragraph(getString(R.string.point_help), form)
-        val view = MapView(this)
+        val view = MapView(this, MapLibreMapOptions.createFromAttributes(this).textureMode(true))
         form.addView(view, LinearLayout.LayoutParams(-1, dp(390)))
         val dialog = MaterialAlertDialogBuilder(this).setTitle(R.string.choose_point).setView(form)
             .setNegativeButton(R.string.cancel, null).create()
@@ -234,9 +59,13 @@ internal fun MainActivity.pickPoint(initial: Point?, callback: (Point, android.l
         view.onStart()
         view.onResume()
         view.getMapAsync { map ->
-            val center = initial ?: model.lastPosition?.point()
+            val center = initial ?: model.lastPosition?.point() ?: saved?.bounds?.center?.let { Point(it.latitude, it.longitude) }
             map.moveCamera(CameraUpdateFactory.newLatLngZoom((center ?: Point(0.0, 0.0)).latLng(), if (center == null) 1.1 else 15.0))
-            map.setStyle(if (online) Style.Builder().fromUri(OpenFreeMap.style(dark())) else Style.Builder().fromJson(LocalMap.localStyle(dark())))
+            map.setStyle(when {
+                online -> Style.Builder().fromUri(OpenFreeMap.style(dark()))
+                saved != null -> Style.Builder().fromUri(saved.styleURL ?: OpenFreeMap.style(dark()))
+                else -> Style.Builder().fromJson(LocalMap.localStyle(dark()))
+            })
             map.addOnMapClickListener {
                 callback(Point(it.latitude, it.longitude), null)
                 dialog.dismiss()
@@ -247,7 +76,7 @@ internal fun MainActivity.pickPoint(initial: Point?, callback: (Point, android.l
 }
 
 internal fun MainActivity.nearbyScreen() {
-    page(R.string.nearby) { treeList() }
+    page(R.string.nearby) { mapScreen() }
     val radius = input(R.string.radius, 500, mode = DECIMAL)
     val actions = stack()
     content.addView(actions)
@@ -374,7 +203,7 @@ internal fun MainActivity.routeScreen(initial: List<String> = emptyList()) {
         activeRoute()
         return
     }
-    page(R.string.routes) { openTab(R.string.more) }
+    page(R.string.routes) { if (currentTab == R.string.map) mapScreen() else openTab(R.string.more) }
     var origin: Point? = model.lastPosition?.takeIf {
         android.os.SystemClock.elapsedRealtime() - it.elapsedRealtimeNanos / 1_000_000 < 120_000
     }?.point()

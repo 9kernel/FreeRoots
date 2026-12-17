@@ -9,7 +9,9 @@ import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.datastore.preferences.core.edit
 import org.freeroots.app.ui.MainActivity
+import org.freeroots.app.settings
 import org.hamcrest.Matchers.allOf
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +22,9 @@ class FieldUiTest {
         val context = ApplicationProvider.getApplicationContext<android.app.Application>()
         context.getSharedPreferences("route", android.content.Context.MODE_PRIVATE).edit().clear().commit()
         context.getSharedPreferences("onboarding", android.content.Context.MODE_PRIVATE).edit().putBoolean("seen", true).commit()
+        kotlinx.coroutines.runBlocking {
+            context.settings.edit { it[org.freeroots.app.ui.onlinePref] = false }
+        }
         ActivityScenario.launch(MainActivity::class.java).use {
             shown(R.string.dashboard_intro)
             shown(R.string.add_tree).perform(click())
@@ -34,7 +39,10 @@ class FieldUiTest {
                 androidx.test.espresso.action.ViewActions.scrollTo(), click())
             shown(R.string.current_position)
             tab(R.string.map).perform(click())
-            waitFor { onView(withText(R.string.offline_regions)).perform(androidx.test.espresso.action.ViewActions.scrollTo(), click()) }
+            waitFor { onView(withText(R.string.map_group)).check(matches(isDisplayed())) }
+            onView(withText(R.string.map_saved)).perform(androidx.test.espresso.action.ViewActions.scrollTo(), click())
+            shown(R.string.offline_regions)
+            onView(withText(R.string.offline_regions)).perform(click())
             shown(R.string.import_map)
         }
     }

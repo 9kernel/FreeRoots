@@ -53,6 +53,10 @@ class InventoryScaleTest {
                 val records = dao.spatial(-23.45, -23.449, -46.599, -46.598, 250, 0)
                 assertTrue(records.isNotEmpty())
             }
+            val mapStarted = SystemClock.elapsedRealtimeNanos()
+            val mapped = dao.mappedInBounds(-23.45, -23.449, -46.599, -46.598, null, 250)
+            assertTrue(mapped.isNotEmpty())
+            val mapTime = (SystemClock.elapsedRealtimeNanos() - mapStarted) / 1_000_000.0
             val report = """
                 # Device benchmark
 
@@ -66,6 +70,7 @@ class InventoryScaleTest {
                 - Per-tree timeline: $timeline
                 - General timeline: $global
                 - Indexed spatial candidates: $box
+                - Map viewport with photo fallback: $mapTime ms
 
                 Includes Room dispatch and cursor mapping. Each query uses one first call and five warm samples.
             """.trimIndent()

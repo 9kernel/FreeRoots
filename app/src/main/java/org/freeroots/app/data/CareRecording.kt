@@ -33,7 +33,8 @@ private fun validateCareEvent(event: CareEvent, photos: List<Photo>, audio: List
         .all { it.isFinite() && it >= 0 })
     require((event.latitude == null) == (event.longitude == null))
     if (event.latitude != null) org.freeroots.core.Point(event.latitude, requireNotNull(event.longitude))
-    require(photos.all { it.eventId == event.id })
+    require(photos.all { it.eventId == event.id && (it.latitude == null) == (it.longitude == null) })
+    photos.forEach { it.point() }
     require(audio.all { it.eventId == event.id })
     if (event.kind == EventKind.CUSTOM) require(event.title.isNotBlank())
 }

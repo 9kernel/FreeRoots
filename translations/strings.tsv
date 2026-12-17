@@ -415,3 +415,29 @@ reminder_photos	Photo station reminders	Lembretes de estações fotográficas
 reminder_time	Preferred summary time	Horário preferido do resumo
 reminder_silence	Silence through date	Silenciar até a data
 group_water_reminder	Tree groups are due for watering.	Há grupos de árvores com rega pendente.
+activity_heatmap	Field activity	Atividade em campo
+activity_heatmap_help	Each square shows a day with planting, watering, notes or photos.	Cada quadrado representa um dia com plantios, regas, anotações ou fotos.
+activity_day	%1$s · %2$d activities	%1$s · %2$d atividades
+activity_less	Less	Menos
+activity_more	More	Mais
+field_history	History	Histórico
+map_group	Select tree group	Selecionar grupo de árvores
+map_all_trees	All mapped trees	Todas as árvores no mapa
+map_group_order	Numbered by nearby stops, starting at your position when available.	Numeradas pela proximidade, a partir da sua posição quando disponível.
+map_download	Download visible map	Baixar mapa visível
+map_saved	Saved maps	Mapas salvos
+map_offline_help	Download an area while online to use its map without a connection.	Baixe uma área enquanto estiver on-line para usar o mapa sem conexão.
+map_download_help	The current view and nearby zoom levels will be downloaded.	A área exibida e níveis de zoom próximos serão baixados.
+map_download_complete	Map saved for offline use.	Mapa salvo para uso offline.
+map_download_progress	Downloading map · %1$d%%	Baixando mapa · %1$d%%
+map_pin_note	Record a note for this tree.	Registre uma anotação para esta árvore.
+map_group_empty	Choose or create a group to organize numbered trees.	Escolha ou crie um grupo para organizar as árvores numeradas.
+tree_card_photo	Latest photo of %1$s	Última foto de %1$s
+tree_card_date	Planted · %1$s	Plantio · %1$s
+tree_form_intro	Add the essentials now. You can update this record later.	Informe o essencial agora. Você pode atualizar o registro depois.
+field_care	Care overview	Resumo dos cuidados
+map_zoom_help	Zoom in to the local area before downloading.	Aproxime o mapa da área local antes de baixar.
+map_resume	Resume download	Retomar download
+map_select_help	Tap tree pins to select or remove them from the group.	Toque nos marcadores para adicionar ou remover árvores do grupo.
+map_save_group	Save tree group	Salvar grupo de árvores
+group_note_help	This note will be added to each active tree in the group.	Esta anotação será adicionada a cada árvore ativa do grupo.

@@ -139,8 +139,11 @@ data class CareEvent(
 )
 data class Photo(
     @PrimaryKey val id: String = newId(), val treeId: String?, val eventId: String? = null,
-    val areaId: String? = null, val timestamp: Long = Instant.now().toEpochMilli()
-)
+    val areaId: String? = null, val timestamp: Long = Instant.now().toEpochMilli(),
+    val latitude: Double? = null, val longitude: Double? = null
+) {
+    fun point(): Point? = latitude?.let { lat -> longitude?.let { Point(lat, it) } }
+}
 
 @Serializable
 @Entity(
@@ -198,6 +201,10 @@ data class GroupCount(val label: String, val count: Int)
 data class BatchTotals(val seedlings: Long, val estimate: Long, val estimatedGroups: Int)
 data class LatestWatering(val treeId: String, val timestamp: Long)
 data class JournalDay(val day: String, val kind: String, val count: Int)
+data class MapStop(val id: String, val latitude: Double, val longitude: Double)
+data class MappedTree(@Embedded val tree: Tree, val mapLatitude: Double?, val mapLongitude: Double?) {
+    fun positioned(): Tree = tree.copy(latitude = mapLatitude, longitude = mapLongitude)
+}
 data class ScheduleDay(val day: String, val count: Int)
 data class GrowthMonth(
     val month: String, val meanHeight: Double?, val heightCount: Int,
@@ -279,6 +286,46 @@ interface InventoryDao {
     """)
     suspend fun spatialFiltered(south: Double, north: Double, west: Double, east: Double, query: String,
         health: Health?, due: Boolean, date: String, limit: Int): List<Tree>
+
+    @Query("""
+        SELECT * FROM (
+          SELECT t.*,
+          COALESCE(t.latitude, (SELECT p.latitude FROM Photo p WHERE p.treeId = t.id
+            AND p.latitude IS NOT NULL AND p.longitude IS NOT NULL ORDER BY p.timestamp DESC, p.id LIMIT 1)) AS mapLatitude,
+          COALESCE(t.longitude, (SELECT p.longitude FROM Photo p WHERE p.treeId = t.id
+            AND p.latitude IS NOT NULL AND p.longitude IS NOT NULL ORDER BY p.timestamp DESC, p.id LIMIT 1)) AS mapLongitude
+          FROM Tree t WHERE t.archived = 0
+          AND (:groupId IS NULL OR t.id IN (SELECT treeId FROM TreeGroupMember WHERE groupId = :groupId))
+        ) WHERE mapLatitude BETWEEN :south AND :north AND
+          ((:west <= :east AND mapLongitude BETWEEN :west AND :east) OR
+           (:west > :east AND (mapLongitude >= :west OR mapLongitude <= :east)))
+        ORDER BY sequence, id LIMIT :limit
+    """)
+    suspend fun mappedInBounds(south: Double, north: Double, west: Double, east: Double, groupId: String?, limit: Int): List<MappedTree>
+
+    @Query("""
+        SELECT id, latitude, longitude FROM (
+          SELECT t.id, t.sequence, COALESCE(t.latitude, (SELECT p.latitude FROM Photo p WHERE p.treeId = t.id
+            AND p.latitude IS NOT NULL AND p.longitude IS NOT NULL ORDER BY p.timestamp DESC, p.id LIMIT 1)) AS latitude,
+            COALESCE(t.longitude, (SELECT p.longitude FROM Photo p WHERE p.treeId = t.id
+            AND p.latitude IS NOT NULL AND p.longitude IS NOT NULL ORDER BY p.timestamp DESC, p.id LIMIT 1)) AS longitude
+          FROM Tree t JOIN TreeGroupMember m ON m.treeId = t.id
+          WHERE m.groupId = :groupId AND t.archived = 0
+        ) WHERE latitude IS NOT NULL AND longitude IS NOT NULL ORDER BY sequence, id
+    """)
+    suspend fun groupMapStops(groupId: String): List<MapStop>
+
+    @Query("""
+        SELECT t.*, COALESCE(t.latitude, (SELECT p.latitude FROM Photo p WHERE p.treeId = t.id
+          AND p.latitude IS NOT NULL AND p.longitude IS NOT NULL ORDER BY p.timestamp DESC, p.id LIMIT 1)) AS mapLatitude,
+          COALESCE(t.longitude, (SELECT p.longitude FROM Photo p WHERE p.treeId = t.id
+          AND p.latitude IS NOT NULL AND p.longitude IS NOT NULL ORDER BY p.timestamp DESC, p.id LIMIT 1)) AS mapLongitude
+        FROM Tree t WHERE t.archived = 0
+          AND (:groupId IS NULL OR t.id IN (SELECT treeId FROM TreeGroupMember WHERE groupId = :groupId))
+          AND (t.latitude IS NOT NULL OR t.id IN (SELECT treeId FROM Photo WHERE latitude IS NOT NULL AND longitude IS NOT NULL))
+        ORDER BY t.sequence, t.id LIMIT :limit OFFSET :offset
+    """)
+    suspend fun mappedForGroup(groupId: String?, limit: Int, offset: Int = 0): List<MappedTree>
 
     @Query("SELECT * FROM Tree WHERE archived = 0 AND latitude IS NOT NULL AND longitude IS NOT NULL ORDER BY date DESC, id LIMIT :limit")
     suspend fun mapped(limit: Int): List<Tree>
@@ -378,6 +425,15 @@ interface InventoryDao {
         kind: EventKind?): List<JournalDay>
 
     @Query("""
+        SELECT strftime('%Y-%m-%d', p.timestamp / 1000.0, 'unixepoch', 'localtime') AS day,
+        'PHOTO' AS kind, COUNT(*) AS count FROM Photo p LEFT JOIN CareEvent e ON e.id = p.eventId
+        WHERE p.timestamp >= :from AND p.timestamp < :until AND (e.id IS NULL OR e.kind != 'PHOTO')
+        AND (e.id IS NULL OR e.id NOT IN (SELECT corrects FROM CareEvent WHERE corrects IS NOT NULL))
+        GROUP BY day ORDER BY day
+    """)
+    suspend fun photoActivityDays(from: Long, until: Long): List<JournalDay>
+
+    @Query("""
         SELECT date AS day, COUNT(*) AS count FROM ActivityPlan WHERE done = 0 AND date >= :from AND date < :until
         AND (:tree IS NULL OR treeId = :tree)
         AND (:area IS NULL OR treeId IN (SELECT id FROM Tree WHERE areaId = :area))
@@ -460,6 +516,9 @@ interface InventoryDao {
 
     @Query("SELECT * FROM Photo WHERE (:tree IS NULL OR treeId = :tree) AND (:area IS NULL OR areaId = :area) AND (:event IS NULL OR eventId = :event) ORDER BY timestamp DESC, id LIMIT 50 OFFSET :offset")
     suspend fun photos(tree: String?, area: String?, event: String?, offset: Int): List<Photo>
+
+    @Query("SELECT * FROM Photo WHERE treeId = :tree ORDER BY timestamp DESC, id LIMIT 1")
+    suspend fun latestTreePhoto(tree: String): Photo?
 
     @Query("SELECT * FROM PhotoStation ORDER BY name COLLATE NOCASE, id")
     suspend fun photoStations(): List<PhotoStation>
@@ -680,7 +739,7 @@ interface InventoryDao {
 @Database(
     entities = [Tree::class, Project::class, PlantingArea::class, PlantingBatch::class, Species::class,
         CareEvent::class, Photo::class, ActivityPlan::class, RoutePoint::class, AudioNote::class,
-        PhotoStation::class, StationPhoto::class, TreeGroup::class, TreeGroupMember::class], version = 4
+        PhotoStation::class, StationPhoto::class, TreeGroup::class, TreeGroupMember::class], version = 5
 )
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun inventory(): InventoryDao
@@ -690,7 +749,7 @@ abstract class InventoryDatabase : RoomDatabase() {
 
         fun get(context: Context): InventoryDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, InventoryDatabase::class.java, "inventory.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build().also { instance = it }
         }
     }
 }

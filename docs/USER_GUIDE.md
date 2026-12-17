@@ -1,9 +1,9 @@
 # Field guide
 
 1. Open **New planting** and give the tree a name or field identifier. Use GPS during the visit or fill in coordinates later. Save to retain a permanent UUID and planting event.
-2. From the tree page, add a journal event, record watering or attach a photo. Use a correction in the timeline to preserve the original entry.
-3. Use **Trees** to search, select or archive. Use **Nearby trees** with a radius and the current fix to find mapped records. Distances are straight-line estimates.
-4. Use **Map** for local markers. Enable the online basemap when wanted, or use **Offline regions** to download the visible area within the size limits or import a raster MBTiles file.
+2. From the tree page, add a journal event, record watering or attach a photo. The latest photo appears on the tree card. A photo with GPS can locate a tree without saved coordinates. Use a correction in the timeline to preserve the original entry.
+3. The home screen shows daily field activity. Open **Journal** for the calendar or history. Use **Trees** to search, select or archive. Use **Nearby trees** with a radius and the current fix to find mapped records. Distances are straight-line estimates.
+4. Use **Map** for numbered markers. Select or create a tree group by tapping its markers. Tap a marker to add a note. Use **Current position** to start group ordering from your location. Enable the online basemap and choose **Download visible map** to save a local area. Open **Saved maps** to use it offline. Existing raster MBTiles remain available under **Offline regions**.
 5. In **Routes**, choose an origin, stops, travel mode and stop order. A confirmed activity records watering. Use **Agenda** for scheduled and overdue work.
 6. In **Backup and restore**, create a backup with or without photos. Choose a password for encrypted ZIP data. Use **Merge a backup** to restore into an inventory. Existing UUIDs retain their values.
 

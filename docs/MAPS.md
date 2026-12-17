@@ -1,9 +1,11 @@
 # Maps
 
-Local mode draws the recorded trees, grouped markers, area shapes and the route overlay against a blank style or locally stored regional basemap. The list is an accessible alternative. The displayed overlay uses at most 2,000 recent matching records per refresh.
+The map displays numbered local tree markers. A tree's saved position takes priority. When it has no position, the latest photo with GPS metadata supplies the marker position. The JPEG is re-encoded without its original EXIF metadata. Coordinates are stored separately in the private inventory database.
 
-OpenFreeMap is optional and starts disabled. Its public service provides global vector tiles and permits commercial use. Attribution credits OpenFreeMap, OpenMapTiles and OpenStreetMap contributors. The OSM data is governed by ODbL. Requests reveal selected tile coordinates, time and IP. Tree points and photos are local overlays. Cached requests follow the SDK/provider response headers.
+Select a tree group to number its mapped trees by nearest next stop. The order starts at the last position explicitly requested on the device, or at the first mapped tree when no position is available. No route line is drawn. Tap a marker to record a note. To create a group, enter its name, tap the trees on the map and save the selection. Group watering remains available from the tree selection tools.
 
-Offline downloads use an explicitly chosen map viewport and zoom range, one tile request at a time, a FreeRoots user agent, at most 3,000 tiles and 50,000,000 downloaded tile bytes. Refresh replaces a region after the new package has finished. Each map package is stored in app-private storage. Raster MBTiles may also be imported. Only import cartography you are authorized to use. An imported map title should include its attribution when required. PMTiles is readable by recent MapLibre versions, but app import is limited to raster MBTiles.
+OpenFreeMap is optional and starts disabled. Enabling it sends the requested style and tile information to the provider. Tile requests can reveal the area viewed or downloaded, along with the device's IP address. The app draws inventory markers locally. Attribution credits OpenFreeMap, OpenMapTiles and OpenStreetMap contributors.
+
+To save a map for offline use, enable the online basemap, zoom to the local area and select **Download visible map**. MapLibre stores the chosen viewport and nearby zoom levels in its private offline database. Open **Saved maps** to select or delete a downloaded area. An interrupted download can be resumed there. Existing imported MBTiles remain available under **Offline regions**. Import only cartography you are authorized to use and retain its required attribution.
 
 [OpenFreeMap terms](https://openfreemap.org/tos/) · [OpenFreeMap setup and attribution](https://openfreemap.org/quick_start/) · [OSM data and attribution](https://www.openstreetmap.org/copyright)

@@ -47,9 +47,12 @@ internal fun MainActivity.journalScreen(
     returnTo: () -> Unit = { openTab(R.string.home) }
 ) {
     val scope = JournalScope(tree, area, project)
-    val mode = if (tree == null && area == null && project == null) JournalMode.TODAY else JournalMode.TIMELINE
+    val mode = if (tree == null && area == null && project == null) JournalMode.CALENDAR else JournalMode.TIMELINE
     renderJournal(scope, mode, LocalDate.now(), JournalFilters(), returnTo)
 }
+
+internal fun MainActivity.openJournalCalendar(date: LocalDate) =
+    renderJournal(JournalScope(), JournalMode.CALENDAR, date, JournalFilters()) { openTab(R.string.home) }
 
 private fun MainActivity.renderJournal(
     scope: JournalScope, mode: JournalMode, selected: LocalDate, filters: JournalFilters, back: () -> Unit
@@ -60,13 +63,7 @@ private fun MainActivity.renderJournal(
     listOfNotNull(scope.tree?.name, scope.area?.name, scope.project?.name).firstOrNull()?.let { heading(it, size = 23f) }
     fun redraw(newScope: JournalScope = scope, newMode: JournalMode = mode, date: LocalDate = selected,
         newFilters: JournalFilters = filters) = renderJournal(newScope, newMode, date, newFilters, back)
-    val modes = choices(R.string.journal, JournalMode.entries.map { getString(it.label) }, mode.ordinal)
-    modes.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
-        override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
-            if (position != mode.ordinal) redraw(newMode = JournalMode.entries[position])
-        }
-        override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
-    }
+    journalNavigation(mode) { redraw(newMode = it) }
     if (mode == JournalMode.CALENDAR) {
         button(R.string.quick_note, primary = true) {
             eventEditor(scope.tree, EventKind.NOTE, scope.area, project = scope.project, selectedDate = selected) { redraw() }
@@ -96,6 +93,23 @@ private fun MainActivity.renderJournal(
         showJournalEvents(rows, scope, filters, date, date.plusDays(1)) { redraw() }
         subheading(R.string.planned)
         showScheduled(scope, filters.kind, date, date) { redraw() }
+    }
+}
+
+private fun MainActivity.journalNavigation(mode: JournalMode, select: (JournalMode) -> Unit) {
+    val tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+    content.addView(tabs)
+    listOf(JournalMode.CALENDAR to R.string.calendar, JournalMode.TIMELINE to R.string.field_history).forEach { (tab, label) ->
+        button(label, tabs, primary = mode == tab) { select(tab) }
+            .layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { setMargins(dp(3), dp(4), dp(3), dp(4)) }
+    }
+    if (mode != JournalMode.CALENDAR && mode != JournalMode.TIMELINE) {
+        paragraph(getString(mode.label))
+    }
+    expandSection(R.string.planned) { options ->
+        button(R.string.today, options) { select(JournalMode.TODAY) }
+        button(R.string.pending, options) { select(JournalMode.PENDING) }
+        button(R.string.upcoming, options) { select(JournalMode.UPCOMING) }
     }
 }
 
@@ -192,17 +206,14 @@ private fun MainActivity.calendarCells(
     val firstDay = WeekFields.of(locale).firstDayOfWeek
     val start = month.atDay(1)
     val offset = (start.dayOfWeek.value - firstDay.value + 7) % 7
-    val scroll = android.widget.HorizontalScrollView(this)
-    val grid = stack()
-    grid.minimumWidth = dp(336)
-    scroll.addView(grid)
-    content.addView(scroll)
+    val grid = fieldCard()
+    grid.setPadding(dp(4), dp(8), dp(4), dp(8))
     fun row() = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; grid.addView(this) }
     fun cell(parent: LinearLayout, text: String): android.widget.TextView = android.widget.TextView(this).apply {
         this.text = text
         gravity = android.view.Gravity.CENTER
         textSize = 14f
-        minHeight = dp(48)
+        minHeight = dp(44)
         setTextColor(getColor(R.color.ink))
         parent.addView(this, LinearLayout.LayoutParams(0, -2, 1f))
     }
@@ -221,6 +232,8 @@ private fun MainActivity.calendarCells(
             val date = month.atDay(day)
             val view = cell(line, day.toString())
             view.isSelected = date == selected
+            view.background = surface(if (date == selected) R.color.accent else R.color.card, 10, date == LocalDate.now())
+            if (date == selected) view.setTextColor(getColor(R.color.on_accent))
             view.isFocusable = true
             view.setOnClickListener { select(date) }
             cells[date] = view

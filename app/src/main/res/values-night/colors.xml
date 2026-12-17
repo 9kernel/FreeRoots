@@ -1,9 +1,16 @@
 <resources>
-    <color name="ink">#E9F1DF</color>
-    <color name="muted_ink">#B7C6B6</color>
-    <color name="paper">#15231B</color>
-    <color name="panel">#213328</color>
-    <color name="accent">#B4D6AE</color>
-    <color name="on_accent">#173921</color>
-    <color name="line">#3C5141</color>
+    <color name="ink">#E4F3DE</color>
+    <color name="muted_ink">#B4CBB4</color>
+    <color name="paper">#102119</color>
+    <color name="panel">#1B3426</color>
+    <color name="accent">#A0D694</color>
+    <color name="on_accent">#10351D</color>
+    <color name="line">#36523D</color>
+    <color name="card">#1A2D21</color>
+    <color name="brand_leaf">#A0D694</color>
+    <color name="heat_empty">#294331</color>
+    <color name="heat_low">#3B6946</color>
+    <color name="heat_medium">#55965B</color>
+    <color name="heat_high">#81BF7B</color>
+    <color name="heat_peak">#B8E7A7</color>
 </resources>

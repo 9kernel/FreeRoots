@@ -34,7 +34,7 @@ import javax.crypto.spec.SecretKeySpec
 
 @Serializable
 data class InventorySnapshot(
-    val version: Int = 4, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
+    val version: Int = 5, val trees: List<Tree>, val projects: List<Project>, val areas: List<PlantingArea>,
     val batches: List<PlantingBatch>, val species: List<Species>, val events: List<CareEvent>,
     val plans: List<ActivityPlan>, val photos: List<Photo>, val routePoints: List<RoutePoint> = emptyList(),
     val audio: List<AudioNote> = emptyList(), val stations: List<PhotoStation> = emptyList(),
@@ -165,7 +165,7 @@ class PortableData(private val context: Context, private val database: Inventory
     }
 
     private suspend fun merge(data: InventorySnapshot, entries: Map<String, File>): Pair<Int, Int> {
-        require(data.version in 1..4)
+        require(data.version in 1..5)
         require(data.version >= 4 || data.groups.isEmpty() && data.groupMembers.isEmpty() &&
             data.events.all { it.groupId == null && it.projectId == null && it.planId == null } &&
             data.trees.all { it.recordType == TreeRecordType.PLANTED })
@@ -207,6 +207,11 @@ class PortableData(private val context: Context, private val database: Inventory
             require(station.intervalDays == null || station.intervalDays in 1..3650)
             require(station.intervalDays == null || station.nextDue != null)
             station.nextDue?.let(LocalDate::parse)
+        }
+        data.photos.forEach {
+            require((it.latitude == null) == (it.longitude == null))
+            require(data.version >= 5 || it.latitude == null)
+            it.point()
         }
         val photoIds = data.photos.map(Photo::id).toSet()
         val stationIds = data.stations.map(PhotoStation::id).toSet()

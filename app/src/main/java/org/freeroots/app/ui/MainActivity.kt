@@ -86,6 +86,9 @@ class MainActivity : AppCompatActivity() {
     internal var cameraFile: java.io.File? = null
     internal var cameraUri: Uri? = null
     internal var activeMap: MapView? = null
+    internal var selectedMapGroup: String? = null
+    internal var selectedNativeMap: org.maplibre.android.offline.OfflineRegion? = null
+    internal var mapViewport: Pair<Point, Double>? = null
     internal var screenCleanup: (() -> Unit)? = null
 
     internal val createDocument = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -141,6 +144,10 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         binding.quickAction.setOnClickListener { quickActions(quickScope) }
+        binding.brand.text = android.text.SpannableString(getString(R.string.app_name)).apply {
+            if (length >= 9) setSpan(android.text.style.ForegroundColorSpan(getColor(R.color.brand_leaf)),
+                4, length, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val previous = backAction
@@ -230,7 +237,7 @@ class MainActivity : AppCompatActivity() {
             R.string.more to R.drawable.ic_more
         ).forEach { (label, icon) ->
             val active = label == currentTab
-            val ink = getColor(if (active) R.color.on_accent else R.color.ink)
+            val ink = getColor(if (active) R.color.accent else R.color.ink)
             val entry = TextView(this).apply {
                 text = getString(label)
                 textSize = 11f
@@ -248,7 +255,7 @@ class MainActivity : AppCompatActivity() {
                 compoundDrawablePadding = dp(2)
                 val backgroundShape = android.graphics.drawable.GradientDrawable().apply {
                     cornerRadius = dp(14).toFloat()
-                    setColor(if (active) getColor(R.color.accent) else android.graphics.Color.TRANSPARENT)
+                    setColor(if (active) getColor(R.color.line) else android.graphics.Color.TRANSPARENT)
                 }
                 background = android.graphics.drawable.RippleDrawable(
                     android.content.res.ColorStateList.valueOf(0x303E7550), backgroundShape, null
@@ -327,6 +334,7 @@ class MainActivity : AppCompatActivity() {
             com.google.android.material.R.attr.materialButtonOutlinedStyle
         return MaterialButton(this, null, style).apply {
             this.text = text
+            cornerRadius = dp(14)
             minHeight = dp(48)
             setOnClickListener { action() }
             parent.addView(this, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))

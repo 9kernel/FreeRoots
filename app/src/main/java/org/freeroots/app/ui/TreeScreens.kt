@@ -18,16 +18,16 @@ internal val eventInputFormat = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm", 
 internal fun MainActivity.treeList() {
     page(R.string.trees)
     button(R.string.add_tree, primary = true) { treeEditor(returnTo = { treeList() }) }
-    button(R.string.sequence_planting) {
-        act {
-            val session = plantingSessions().resume()
-            if (session == null) treeEditor(sequence = true, returnTo = { treeList() })
-            else plantingSessionScreen(session) { treeList() }
-        }
-    }
-    button(R.string.nearby) { nearbyScreen() }
     val query = input(R.string.search)
     val filters = stack()
+    expandSection(R.string.more) { options ->
+        button(R.string.sequence_planting, options) {
+            openSequencePlanting()
+        }
+        button(R.string.filters, options) {
+            filters.visibility = if (filters.visibility == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE
+        }
+    }
     content.addView(filters)
     val rows = stack()
     val selected = linkedSetOf<String>()
@@ -71,10 +71,13 @@ internal fun MainActivity.treeList() {
                 }
             }
         }
-        button(R.string.filters, bar) { filters.visibility = if (filters.isShown) android.view.View.GONE else android.view.View.VISIBLE }
-        button(R.string.search_action, bar) { selected.clear(); updateSelection(); refresh(true) }
-        val selectButton = button(R.string.select, bar) {}
-        selectionControls(bar, selectButton, toggle = {
+        val buttons = LinearLayout(this@treeList).apply { orientation = LinearLayout.HORIZONTAL }
+        bar.addView(buttons)
+        button(R.string.search_action, buttons) { selected.clear(); updateSelection(); refresh(true) }
+            .layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(4) }
+        val selectButton = button(R.string.select, buttons) {}
+        selectButton.layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4) }
+        val selectionActions = selectionControls(bar, selectButton, toggle = {
             selecting = !selecting
             selected.clear()
             updateSelection()
@@ -91,7 +94,7 @@ internal fun MainActivity.treeList() {
                 refresh(true)
             }
         }, selection = { selected.toSet() })
-        button(R.string.archive, bar) {
+        button(R.string.archive, selectionActions) {
             if (selected.isNotEmpty()) act {
                 model.database.withTransaction {
                     selected.toList().chunked(500).forEach { dao.archive(it, !archived.isChecked) }
@@ -101,9 +104,21 @@ internal fun MainActivity.treeList() {
                 refresh(true)
             }
         }
-        button(R.string.export, bar) { if (selected.isNotEmpty()) exportScreen(selected.toSet()) { treeList() } }
-        button(R.string.routes, bar) { if (selected.isNotEmpty()) routeScreen(selected.toList()) }
+        button(R.string.export, selectionActions) { if (selected.isNotEmpty()) exportScreen(selected.toSet()) { treeList() } }
+        button(R.string.routes, selectionActions) { routeSelectedTrees(selected) }
         refresh(true)
+    }
+}
+
+private fun MainActivity.routeSelectedTrees(selected: Set<String>) {
+    if (selected.isNotEmpty()) routeScreen(selected.toList())
+}
+
+private fun MainActivity.openSequencePlanting() {
+    act {
+        val session = plantingSessions().resume()
+        if (session == null) treeEditor(sequence = true, returnTo = { treeList() })
+        else plantingSessionScreen(session) { treeList() }
     }
 }
 
@@ -145,7 +160,7 @@ private suspend fun InventoryDao.matchingIds(
 private fun MainActivity.selectionControls(
     parent: LinearLayout, selectButton: com.google.android.material.button.MaterialButton,
     toggle: () -> Boolean, selectAll: () -> Unit, selection: () -> Set<String>
-) {
+): LinearLayout {
     val actions = stack()
     parent.addView(actions)
     actions.visibility = android.view.View.GONE
@@ -159,10 +174,43 @@ private fun MainActivity.selectionControls(
     selectButton.setOnClickListener {
         actions.visibility = if (toggle()) android.view.View.VISIBLE else android.view.View.GONE
     }
+    return actions
 }
 
 internal fun MainActivity.treeRow(tree: Tree, parent: LinearLayout = content, open: () -> Unit) {
-    button(getString(R.string.tree_summary, tree.name, getString(tree.health.label)), parent, action = open)
+    val card = fieldCard(parent)
+    clickableSurface(card)
+    card.setOnClickListener { open() }
+    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.CENTER_VERTICAL }
+    card.addView(row)
+    val image = android.widget.ImageView(this).apply {
+        scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+        background = surface(R.color.panel, 12, false)
+        clipToOutline = true
+        setImageResource(R.drawable.ic_brand_roots)
+        contentDescription = null
+    }
+    row.addView(image, LinearLayout.LayoutParams(dp(72), dp(72)).apply { marginEnd = dp(12) })
+    val info = stack()
+    row.addView(info, LinearLayout.LayoutParams(0, -2, 1f))
+    heading(tree.name, info, 19f)
+    val species = tree.scientific.ifBlank { tree.common }
+    fieldLabel(when {
+        species.isNotBlank() -> species
+        tree.recordType == TreeRecordType.PLANTED -> getString(R.string.tree_card_date, dates(tree.date))
+        else -> dates(tree.date)
+    }, info)
+    paragraph(getString(tree.health.label), info, 14f, true)
+    load {
+        val photo = dao.latestTreePhoto(tree.id) ?: return@load
+        val bitmap = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            android.graphics.BitmapFactory.decodeFile(photoFiles.thumbnail(photo.id).path)
+        }
+        if (bitmap != null) {
+            image.setImageBitmap(bitmap)
+            image.contentDescription = getString(R.string.tree_card_photo, tree.name)
+        }
+    }
 }
 
 internal fun MainActivity.treeEditor(
@@ -171,6 +219,7 @@ internal fun MainActivity.treeEditor(
     page(if (tree == null) if (sequence) R.string.sequence_planting else R.string.add_tree else R.string.edit, returnTo)
     binding.quickAction.visibility = android.view.View.GONE
     val original = tree ?: defaults ?: Tree(name = "")
+    fieldLabel(getString(R.string.tree_form_intro))
     load {
         val projects = dao.projects()
         val areas = dao.areas()
@@ -179,6 +228,9 @@ internal fun MainActivity.treeEditor(
             original.recordType.ordinal)
         val date = dateField(R.string.date_label, original.date)
         val approximation = check(R.string.approximate, original.approximate)
+        val popular = input(R.string.common, original.common)
+        val scientific = input(R.string.scientific, original.scientific)
+        val health = choices(R.string.health, Health.entries.map { getString(it.label) }, original.health.ordinal)
         val advanced = stack().apply { visibility = android.view.View.GONE }
         val lat = input(R.string.latitude, original.latitude, advanced, DECIMAL)
         val lon = input(R.string.longitude, original.longitude, advanced, DECIMAL)
@@ -211,8 +263,6 @@ internal fun MainActivity.treeEditor(
             advanced.visibility = if (advanced.visibility == android.view.View.VISIBLE) android.view.View.GONE else android.view.View.VISIBLE
         }
         content.addView(advanced)
-        val popular = input(R.string.common, original.common, advanced)
-        val scientific = input(R.string.scientific, original.scientific, advanced)
         val height = input(R.string.height, units.height.display(original.heightCm), advanced, DECIMAL, labelUnit(R.string.height_label, units.height))
         val diameter = input(R.string.diameter, units.height.display(original.diameterCm), advanced, DECIMAL, labelUnit(R.string.diameter_label, units.height))
         val origin = input(R.string.origin, original.origin, advanced)
@@ -222,7 +272,6 @@ internal fun MainActivity.treeEditor(
             projects.indexOfFirst { it.id == original.projectId } + 1, advanced)
         val area = choices(R.string.area, listOf(getString(R.string.none)) + areas.map(PlantingArea::name),
             areas.indexOfFirst { it.id == original.areaId } + 1, advanced)
-        val health = choices(R.string.health, Health.entries.map { getString(it.label) }, original.health.ordinal, advanced)
         val soil = input(R.string.soil, original.soil, advanced)
         val light = input(R.string.light, original.light, advanced)
         val selectedDays = original.wateringWeekdays.split(',').mapNotNull(String::toIntOrNull).toMutableSet()

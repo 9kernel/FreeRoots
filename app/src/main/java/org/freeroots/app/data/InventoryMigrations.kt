@@ -67,3 +67,10 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_CareEvent_planId` ON `CareEvent` (`planId`)")
     }
 }
+
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `Photo` ADD COLUMN `latitude` REAL")
+        db.execSQL("ALTER TABLE `Photo` ADD COLUMN `longitude` REAL")
+    }
+}
